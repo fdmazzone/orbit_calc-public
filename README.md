@@ -19,7 +19,7 @@ orbit_calc retoma el proyecto original desarrollado en MATLAB y lo amplía en Py
 En [Descargas](https://github.com/fdmazzone/orbit_calc-public/releases/tag/v3.0-preview4) se encuentran los instaladores autónomos y sus sumas SHA-256:
 
 - Windows 10/11 (x64): ejecutar el instalador .exe. Vista previa sin firma digital, pendiente de más pruebas en equipos de observadores.
-- Linux Mint 21.3 / Ubuntu 22.04 (amd64): ejecutar `sudo apt install ./orbit-calc_3.0~preview4_amd64.deb` desde la carpeta de descarga.
+- Linux Mint 21.3 / Ubuntu 22.04 (amd64): ejecutar `sudo apt install ./orbit-calc_3.0.preview4_amd64.deb` desde la carpeta de descarga.
 
 No se requiere Python ni MATLAB para los instaladores. En el primer inicio se elige español o inglés y la carpeta de datos. Los catálogos no están incluidos: usar Configuración para descargarlos o elegir archivos existentes. Las efemérides y el filtrado se calculan localmente con los datos disponibles; ciertas funciones, como las cartas Gaia y la obtención de covarianzas JPL, necesitan conexión.
 
@@ -40,7 +40,7 @@ orbit_calc revives the original MATLAB project in Python. It includes three tool
 [Download installers and SHA-256 checksums](https://github.com/fdmazzone/orbit_calc-public/releases/tag/v3.0-preview4).
 
 - Windows 10/11 (x64): run the unsigned .exe preview installer. More testing on observers' machines is needed.
-- Linux Mint 21.3 / Ubuntu 22.04 (amd64): run `sudo apt install ./orbit-calc_3.0~preview4_amd64.deb` from the download folder.
+- Linux Mint 21.3 / Ubuntu 22.04 (amd64): run `sudo apt install ./orbit-calc_3.0.preview4_amd64.deb` from the download folder.
 
 Standalone installers do not require Python or MATLAB. Choose a language and a data directory on first launch. Catalogues are not included; use Settings to download them or select existing files. Ephemerides and filtering run locally once data are available. Some features, such as Gaia charts and retrieving JPL covariances, require Internet access.
 

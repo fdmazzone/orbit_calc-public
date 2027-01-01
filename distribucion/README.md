@@ -2,6 +2,8 @@
 
 ## Linux Mint 21.3 / Ubuntu 22.04, x86-64
 
+GitHub Releases uses the filename `orbit-calc_3.0.preview4_amd64.deb` (without the tilde); use the downloaded filename if installing from GitHub. The original local build filename and internal Debian version still use `~preview4`.
+
 Preliminary standalone release: no Python or Conda installation is needed
 for running the application.
 
