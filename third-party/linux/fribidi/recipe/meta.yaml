@@ -1,0 +1,91 @@
+# This file created by conda-build 26.7.0
+# meta.yaml template originally from:
+# /home/conda/recipe_root, last modified Wed Aug  5 06:46:16 2026
+# ------------------------------------------------
+
+package:
+  name: fribidi
+  version: 1.0.16
+source:
+  url: https://github.com/fribidi/fribidi/releases/download/v1.0.16/fribidi-1.0.16.tar.xz
+  sha256: 1b1cde5b235d40479e91be2f0e88a309e3214c8ab470ec8a2744d82a5a9ea05c
+build:
+  number: '1'
+  run_exports:
+    - fribidi >=1.0.16,<2.0a0
+  string: hb03c661_1
+requirements:
+  build:
+    - _openmp_mutex 4.5 20_gnu
+    - binutils_impl_linux-64 2.46.1 default_hfdba357_102
+    - binutils_linux-64 2.46.1 default_h4852527_102
+    - bzip2 1.0.8 hda65f42_10
+    - ca-certificates 2026.7.22 hbd8a1cb_0
+    - gcc_impl_linux-64 14.4.0 h9711763_1
+    - gcc_linux-64 14.4.0 hc469d41_0
+    - icu 78.3 h54a6638_2
+    - kernel-headers_linux-64 3.10.0 he073ed8_18
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_102
+    - libexpat 2.8.1 hecca717_1
+    - libffi 3.5.2 h3435931_0
+    - libgcc 16.1.0 ha9f2e26_1
+    - libgcc-devel_linux-64 14.4.0 hd9a9cd0_101
+    - libgomp 16.1.0 he0feb66_1
+    - liblzma 5.8.3 hb03c661_0
+    - libmpdec 4.0.0 hb03c661_1
+    - libsanitizer 14.4.0 hf39dbba_1
+    - libsqlite 3.53.4 hf4e2dac_0
+    - libstdcxx 16.1.0 h934c35e_1
+    - libstdcxx-devel_linux-64 14.4.0 ha5b54cb_101
+    - libuuid 2.42.2 h5347b49_0
+    - libzlib 1.3.2 h25fd6f3_3
+    - meson 1.11.2 pyhcf101f3_0
+    - ncurses 6.6 hdb14827_0
+    - ninja 1.13.2 h171cf75_0
+    - openssl 3.6.3 h35e630c_0
+    - python 3.14.6 habeac84_101_cp314
+    - python_abi 3.14 8_cp314
+    - readline 8.3 h853b02a_0
+    - sysroot_linux-64 2.17 h0157908_18
+    - tk 8.6.13 noxft_hd70dff1_3
+    - tzdata 2026c h151e31d_0
+    - zstd 1.5.7 hb78ec9c_6
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - libgcc 16.1.0 ha9f2e26_1
+    - libgomp 16.1.0 he0feb66_1
+  run:
+    - __glibc >=2.17,<3.0.a0
+    - libgcc >=14
+test:
+  commands:
+    - fribidi -h
+about:
+  home: https://github.com/fribidi/fribidi
+  license: LGPL-2.1-or-later
+  license_file: COPYING
+  summary: The Free Implementation of the Unicode Bidirectional Algorithm.
+  description: 'One of the missing links stopping the penetration of free software
+    in Middle
+
+    East is the lack of support for the Arabic and Hebrew alphabets. In order to
+
+    have proper Arabic and Hebrew support, the bidi algorithm needs to be
+
+    implemented. It is our hope that this library will stimulate more free
+
+    software in the Middle Eastern countries.
+
+    '
+  doc_url: https://github.com/fribidi/fribidi
+  dev_url: https://github.com/fribidi/fribidi
+extra:
+  recipe-maintainers:
+    - h-vetinari
+    - mariusvniekerk
+    - msarahan
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_30982503594
+  remote_url: https://github.com/conda-forge/fribidi-feedstock
+  sha: 5f9c4c6f9574ba3a587a60a106dc2ed397ce873e

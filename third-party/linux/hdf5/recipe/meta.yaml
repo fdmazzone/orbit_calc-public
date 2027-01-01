@@ -1,0 +1,176 @@
+# This file created by conda-build 26.5.0
+# meta.yaml template originally from:
+# /home/conda/recipe_root, last modified Thu Jun  4 13:45:20 2026
+# ------------------------------------------------
+
+package:
+  name: hdf5
+  version: 1.14.6
+source:
+  url: https://support.hdfgroup.org/releases/hdf5/v1_14/v1_14_6/downloads/hdf5-1.14.6.tar.gz
+  sha256: e4defbac30f50d64e1556374aa49e574417c9e72c6b1de7a4ff88c4b1bea6e9b
+  patches:
+    - patches/0001-skip-testphdf5.patch
+build:
+  number: '110'
+  string: nompi_h19486de_110
+  run_exports:
+    - hdf5 >=1.14.6,<1.14.7.0a0
+  ignore_run_exports:
+    - libacl
+  script_env:
+    - FI_PROVIDER=tcp
+requirements:
+  build:
+    - _openmp_mutex 4.5 20_gnu
+    - autoconf 2.72 pl5321hbb4ee43_1
+    - automake 1.17 pl5321ha770c72_0
+    - binutils_impl_linux-64 2.45.1 default_hfdba357_102
+    - binutils_linux-64 2.45.1 default_h4852527_102
+    - bzip2 1.0.8 hda65f42_9
+    - c-ares 1.34.6 hb03c661_0
+    - ca-certificates 2026.5.20 hbd8a1cb_0
+    - cmake 4.3.3 hc85cc9f_0
+    - diffutils 3.12 h73b1eb8_0
+    - gcc_impl_linux-64 14.3.0 h235f0fe_19
+    - gcc_linux-64 14.3.0 h50e9bb6_25
+    - gfortran_impl_linux-64 14.3.0 h1a219da_19
+    - gfortran_linux-64 14.3.0 h8bb2d51_25
+    - gnuconfig 2025.07.09 hd8ed1ab_0
+    - gxx_impl_linux-64 14.3.0 h2185e75_19
+    - gxx_linux-64 14.3.0 h72ca5df_25
+    - kernel-headers_linux-64 3.10.0 he073ed8_18
+    - keyutils 1.6.3 hb9d3cd8_0
+    - krb5 1.22.2 ha1258a1_0
+    - ld_impl_linux-64 2.45.1 default_hbd61a6d_102
+    - libcurl 8.20.0 hcf29cc6_0
+    - libedit 3.1.20250104 pl5321h7949ede_0
+    - libev 4.33 hd590300_2
+    - libexpat 2.8.1 hecca717_0
+    - libgcc 15.2.0 he0feb66_19
+    - libgcc-devel_linux-64 14.3.0 hf649bbc_119
+    - libgcc-ng 15.2.0 h69a702a_19
+    - libgfortran5 15.2.0 h68bc16d_19
+    - libgomp 15.2.0 he0feb66_19
+    - libltdl 2.4.3a h5888daf_0
+    - liblzma 5.8.3 hb03c661_0
+    - libnghttp2 1.68.1 h877daf1_0
+    - libsanitizer 14.3.0 h8f1669f_19
+    - libssh2 1.11.1 hcf80075_0
+    - libstdcxx 15.2.0 h934c35e_19
+    - libstdcxx-devel_linux-64 14.3.0 h9f08a49_119
+    - libtool 2.5.4 h5888daf_0
+    - libuv 1.52.1 h280c20c_0
+    - libxcrypt 4.4.36 hd590300_1
+    - libzlib 1.3.2 h25fd6f3_2
+    - m4 1.4.21 hb03c661_0
+    - make 4.4.1 hb9d3cd8_2
+    - ncurses 6.6 hdb14827_0
+    - openssl 3.5.6 h35e630c_0
+    - perl 5.32.1 7_hd590300_perl5
+    - rhash 1.4.6 hb9d3cd8_1
+    - sysroot_linux-64 2.17 h0157908_18
+    - tzdata 2025c hc9c84f9_1
+    - zstd 1.5.7 hb78ec9c_6
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - attr 2.5.2 hb03c661_1
+    - c-ares 1.34.6 hb03c661_0
+    - ca-certificates 2026.5.20 hbd8a1cb_0
+    - keyutils 1.6.3 hb9d3cd8_0
+    - krb5 1.22.2 ha1258a1_0
+    - libacl 2.3.2 h0f662aa_0
+    - libaec 1.1.5 h088129d_0
+    - libattr 2.5.2 hb03c661_1
+    - libcurl 8.20.0 hcf29cc6_0
+    - libedit 3.1.20250104 pl5321h7949ede_0
+    - libev 4.33 hd590300_2
+    - libgcc 15.2.0 he0feb66_19
+    - libgcc-ng 15.2.0 h69a702a_19
+    - libgfortran 15.2.0 h69a702a_19
+    - libgfortran5 15.2.0 h68bc16d_19
+    - libgomp 15.2.0 he0feb66_19
+    - libnghttp2 1.68.1 h877daf1_0
+    - libssh2 1.11.1 hcf80075_0
+    - libstdcxx 15.2.0 h934c35e_19
+    - libzlib 1.3.2 h25fd6f3_2
+    - ncurses 6.6 hdb14827_0
+    - openssl 3.5.6 h35e630c_0
+    - zlib 1.3.2 h25fd6f3_2
+    - zstd 1.5.7 hb78ec9c_6
+  run:
+    - __glibc >=2.17,<3.0.a0
+    - libaec >=1.1.5,<2.0a0
+    - libcurl >=8.20.0,<9.0a0
+    - libgcc >=14
+    - libgfortran
+    - libgfortran5 >=14.3.0
+    - libstdcxx >=14
+    - libzlib >=1.3.2,<2.0a0
+    - openssl >=3.5.6,<4.0a0
+test:
+  requires:
+    - cmake
+    - gcc_linux-64 14.*
+    - gfortran_linux-64 14.*
+    - gxx_linux-64 14.*
+    - libgfortran5 >=13.3.0
+    - make
+    - pkg-config
+    - zlib
+  files:
+    - test
+  commands:
+    - command -v h5c++
+    - command -v h5cc
+    - command -v h5fc
+    - command -v h5redeploy
+    - command -v h5perf_serial
+    - command -v gif2h5
+    - command -v h52gif
+    - command -v h5copy
+    - command -v h5debug
+    - command -v h5diff
+    - command -v h5dump
+    - command -v h5import
+    - command -v h5jam
+    - command -v h5ls
+    - command -v h5mkgrp
+    - command -v h5repack
+    - command -v h5repart
+    - command -v h5stat
+    - command -v h5unjam
+    - test -f $PREFIX/lib/libhdf5${SHLIB_EXT}
+    - test -f $PREFIX/lib/libhdf5_cpp${SHLIB_EXT}
+    - test -f $PREFIX/lib/libhdf5_hl${SHLIB_EXT}
+    - test -f $PREFIX/lib/libhdf5_hl_cpp${SHLIB_EXT}
+    - h5dump --filedriver=ros3 "http://s3.amazonaws.com/hdfgroup/data/hdf5demo/tall.h5"
+      | grep '^HDF5'
+about:
+  home: https://www.hdfgroup.org/solutions/hdf5/
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file: COPYING
+  summary: HDF5 is a data model, library, and file format for storing and managing
+    data
+  dev_url: https://github.com/HDFGroup/hdf5
+  doc_url: https://portal.hdfgroup.org/display/HDF5/HDF5
+extra:
+  recipe-maintainers:
+    - SylvainCorlay
+    - astrofrog
+    - davidbrochart
+    - gillins
+    - groutr
+    - hmaarrfk
+    - jakirkham
+    - marcelotrevisani
+    - ocefpaf
+    - scopatz
+    - varlackc
+    - zklaus
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_26955709296
+  remote_url: https://github.com/conda-forge/hdf5-feedstock
+  sha: e38e5b2bd8adf4f538e7055f3ab0529eb0e7af89

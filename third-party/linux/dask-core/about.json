@@ -1,0 +1,29 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "dev_url": "https://github.com/dask/dask",
+  "doc_url": "https://dask.org/",
+  "extra": {
+    "flow_run_id": "github_45241140845",
+    "recipe-maintainers": [
+      "jakirkham",
+      "jcrist",
+      "martindurant",
+      "mrocklin",
+      "pitrou",
+      "shoyer",
+      "sinhrks",
+      "tomaugspurger",
+      "jrbourbeau",
+      "charlesbluca",
+      "fjetter",
+      "jacobtomlinson"
+    ],
+    "remote_url": "https://github.com/conda-forge/dask-core-feedstock",
+    "sha": "e2e6b88a1647511ef2548447f5993f8ead9a7a77"
+  },
+  "home": "https://github.com/dask/dask/",
+  "license": "BSD-3-Clause",
+  "summary": "Parallel PyData with Task Scheduling"
+}

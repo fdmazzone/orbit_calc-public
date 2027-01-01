@@ -1,0 +1,17 @@
+{
+  "arch": "x86_64",
+  "build": "h0d788c3_1",
+  "build_number": 1,
+  "depends": [
+    "__glibc >=2.17,<3.0.a0",
+    "libgcc >=14",
+    "xorg-libice >=1.1.2,<2.0a0",
+    "libuuid >=2.42.2,<3.0a0"
+  ],
+  "license": "MIT",
+  "name": "xorg-libsm",
+  "platform": "linux",
+  "subdir": "linux-64",
+  "timestamp": 1786545374265,
+  "version": "1.2.6"
+}

@@ -1,0 +1,29 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "description": "Qt helps you create connected devices, UIs & applications that run\nanywhere on any device, on any operating system at any time.",
+  "dev_url": "https://github.com/qt",
+  "doc_url": "https://doc.qt.io/",
+  "extra": {
+    "flow_run_id": "github_32126782743",
+    "recipe-maintainers": [
+      "traversaro",
+      "andfoy",
+      "ccordoba12",
+      "gillins",
+      "mingwandroid",
+      "msarahan",
+      "ocefpaf",
+      "stuarteberg",
+      "Tobias-Fischer",
+      "matthiasdiener",
+      "jschueller"
+    ],
+    "remote_url": "https://github.com/conda-forge/qt-main-feedstock",
+    "sha": "f5620d9f676339075309eb167bc3bda5e641384f"
+  },
+  "home": "https://qt.io/",
+  "license": "LGPL-3.0-only",
+  "summary": "Qt is a cross-platform application and UI framework."
+}

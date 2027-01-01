@@ -1,0 +1,11 @@
+{
+  "c_compiler_version": "15",
+  "target_platform": "linux-64",
+  "use_noarch": "false",
+  "c_compiler": "gcc",
+  "c_stdlib": "sysroot",
+  "channel_targets": "conda-forge main",
+  "python": "3.11.* *_cpython",
+  "c_stdlib_version": "2.17",
+  "__glibc": "__glibc >=2.17,<3.0.a0"
+}

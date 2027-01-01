@@ -1,0 +1,210 @@
+# This file created by conda-build 26.5.0
+# ------------------------------------------------
+
+package:
+  name: matplotlib-base
+  version: 3.11.1
+source:
+  url: https://github.com/matplotlib/matplotlib/archive/v3.11.1.tar.gz
+  sha256: b8a1eae79e86021624b43484bd07cb318ee83aa5f4ed4c3044dcfdcea63b07fe
+build:
+  number: '2'
+  script: build_base.sh
+  noarch: false
+  noarch_python: false
+  python_version_independent: false
+  string: py311he401cf6_2
+requirements:
+  build:
+    - _openmp_mutex 4.5 20_gnu
+    - binutils_impl_linux-64 2.46.1 default_hfdba357_102
+    - binutils_linux-64 2.46.1 default_h4852527_102
+    - gcc_impl_linux-64 14.3.0 h054831b_20
+    - gcc_linux-64 14.3.0 h50e9bb6_28
+    - gxx_impl_linux-64 14.3.0 h99ea42b_20
+    - gxx_linux-64 14.3.0 h3ba8f88_28
+    - kernel-headers_linux-64 3.10.0 he073ed8_18
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_102
+    - libgcc 15.2.0 he0feb66_20
+    - libgcc-devel_linux-64 14.3.0 hf649bbc_120
+    - libgcc-ng 15.2.0 h69a702a_20
+    - libgomp 15.2.0 he0feb66_20
+    - libltdl 2.4.3a h5888daf_0
+    - libsanitizer 14.3.0 h91d2232_20
+    - libstdcxx 15.2.0 h934c35e_20
+    - libstdcxx-devel_linux-64 14.3.0 h9f08a49_120
+    - libtool 2.5.4 h5888daf_0
+    - libzlib 1.3.2 h25fd6f3_2
+    - ninja 1.13.2 h171cf75_0
+    - pkg-config 0.29.2 h4bc722e_1009
+    - sysroot_linux-64 2.17 h0157908_18
+    - tzdata 2026c h151e31d_0
+    - zstd 1.5.7 hb78ec9c_6
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - bzip2 1.0.8 hda65f42_9
+    - ca-certificates 2026.7.22 hbd8a1cb_0
+    - cairo 1.18.4 he90730b_1
+    - certifi 2026.7.22 pyhd8ed1ab_0
+    - colorama 0.4.6 pyhd8ed1ab_1
+    - font-ttf-dejavu-sans-mono 2.37 hab24e00_0
+    - font-ttf-inconsolata 3.000 h77eed37_0
+    - font-ttf-source-code-pro 2.038 h77eed37_0
+    - font-ttf-ubuntu 0.83 h77eed37_3
+    - fontconfig 2.18.2 h27c8c51_0
+    - fonts-conda-ecosystem 1 0
+    - fonts-conda-forge 1 hc364b38_1
+    - freetype 2.14.3 ha770c72_0
+    - fribidi 1.0.16 hb03c661_0
+    - graphite2 1.3.15 hecca717_0
+    - icu 78.3 h54a6638_2
+    - importlib-metadata 9.0.0 pyhcf101f3_0
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_102
+    - libblas 3.11.0 8_h4a7cf45_openblas
+    - libcblas 3.11.0 8_h0358290_openblas
+    - libexpat 2.8.1 hecca717_1
+    - libffi 3.5.2 h3435931_0
+    - libfreetype 2.14.3 ha770c72_0
+    - libfreetype6 2.14.3 h73754d4_0
+    - libgcc 15.2.0 he0feb66_20
+    - libgcc-ng 15.2.0 h69a702a_20
+    - libgfortran 15.2.0 h69a702a_20
+    - libgfortran5 15.2.0 h68bc16d_20
+    - libglib 2.88.2 h0d30a3d_0
+    - libgomp 15.2.0 he0feb66_20
+    - libharfbuzz 14.2.1 h17a8019_1
+    - libharfbuzz-devel 14.2.1 h17a8019_1
+    - libiconv 1.18 h3b78370_2
+    - liblapack 3.11.0 8_h47877c9_openblas
+    - liblzma 5.8.3 hb03c661_0
+    - libnsl 2.0.1 hb9d3cd8_1
+    - libopenblas 0.3.33 pthreads_h94d23a6_0
+    - libpng 1.6.58 h421ea60_0
+    - libraqm 0.11.0 h6406941_0
+    - libraqm-devel 0.11.0 h7e63f31_0
+    - libsqlite 3.53.4 hf4e2dac_0
+    - libstdcxx 15.2.0 h934c35e_20
+    - libstdcxx-ng 15.2.0 hdf11a46_20
+    - libuuid 2.42.2 h5347b49_0
+    - libxcb 1.17.0 h8a09558_0
+    - libxcrypt 4.4.36 hd590300_1
+    - libzlib 1.3.2 h25fd6f3_2
+    - meson 1.11.2 pyhcf101f3_0
+    - meson-python 0.20.0 pyh7e86bf3_0
+    - ncurses 6.6 hdb14827_0
+    - ninja 1.13.2 h171cf75_0
+    - numpy 2.4.6 py311h2e04523_0
+    - openssl 3.6.3 h35e630c_0
+    - packaging 26.2 pyhc364b38_0
+    - pcre2 10.47 haa7fec5_0
+    - pip 26.1.2 pyh8b19718_0
+    - pixman 0.46.4 h54a6638_2
+    - pthread-stubs 0.4 hb9d3cd8_1002
+    - pybind11 3.0.3 pyhfe8187e_0
+    - pybind11-global 3.0.3 pyh648e204_0
+    - pyproject-metadata 0.12.1 pyhd8ed1ab_0
+    - pyproject_hooks 1.2.0 pyhd8ed1ab_1
+    - python 3.11.15 h7508c33_1_cpython
+    - python-build 1.5.0 pyhc364b38_0
+    - python_abi 3.11 8_cp311
+    - qhull 2020.2 h434a139_5
+    - readline 8.3 h853b02a_0
+    - setuptools 83.0.0 pyh332efcf_0
+    - setuptools-scm 9.2.2 pyhd8ed1ab_0
+    - setuptools_scm 9.2.2 hd8ed1ab_0
+    - setuptools_scm_git_archive 1.4.1 pyhd8ed1ab_0
+    - tk 8.6.13 noxft_hd70dff1_3
+    - tomli 2.4.1 pyhcf101f3_0
+    - typing-extensions 4.16.0 h69aa097_0
+    - typing_extensions 4.16.0 pyhcf101f3_0
+    - tzdata 2026c h151e31d_0
+    - wheel 0.47.0 pyhd8ed1ab_0
+    - xorg-libice 1.1.2 hb9d3cd8_0
+    - xorg-libsm 1.2.6 he73a12e_0
+    - xorg-libx11 1.8.13 he1eb515_0
+    - xorg-libxau 1.0.12 hb03c661_1
+    - xorg-libxdmcp 1.1.5 hb03c661_1
+    - xorg-libxext 1.3.7 hb03c661_0
+    - xorg-libxrender 0.9.12 hb9d3cd8_0
+    - zipp 4.1.0 pyhcf101f3_0
+    - zstd 1.5.7 hb78ec9c_6
+  run:
+    - __glibc >=2.17,<3.0.a0
+    - contourpy >=1.0.1
+    - cycler >=0.10
+    - fonttools >=4.28.2
+    - freetype
+    - kiwisolver >=1.3.1
+    - libfreetype >=2.14.3
+    - libfreetype6 >=2.14.3
+    - libgcc >=14
+    - libraqm >=0.11.0,<0.12.0a0
+    - libstdcxx >=14
+    - numpy >=1.23,<3
+    - numpy >=1.25
+    - packaging >=20.0
+    - pillow >=9
+    - pyparsing >=3
+    - python >=3.11,<3.12.0a0
+    - python-dateutil >=2.7
+    - python_abi 3.11.* *_cp311
+    - qhull >=2020.2,<2020.3.0a0
+    - tk >=8.6.13,<8.7.0a0
+test:
+  requires:
+    - xorg-libx11
+  imports:
+    - matplotlib
+    - matplotlib._c_internal_utils
+    - matplotlib._image
+    - matplotlib._path
+    - matplotlib._qhull
+    - matplotlib._tri
+    - matplotlib.backends._backend_agg
+    - matplotlib.backends._tkagg
+    - matplotlib.ft2font
+    - matplotlib.pyplot
+    - mpl_toolkits
+    - pylab
+about:
+  home: http://matplotlib.org/
+  license: PSF-2.0
+  license_url: http://matplotlib.sourceforge.net/users/license.html
+  license_family: PSF
+  license_file:
+    - LICENSE/LICENSE
+    - LICENSE/LICENSE_AMSFONTS
+    - LICENSE/LICENSE_BAKOMA
+    - LICENSE/LICENSE_COLORBREWER
+    - LICENSE/LICENSE_COURIERTEN
+    - LICENSE/LICENSE_LAST_RESORT_FONT
+    - LICENSE/LICENSE_QT4_EDITOR
+    - LICENSE/LICENSE_SOLARIZED
+    - LICENSE/LICENSE_STIX
+    - LICENSE/LICENSE_YORICK
+  summary: Publication quality figures in Python
+  description: 'matplotlib is a python 2D plotting library which produces publication
+
+    quality figures in a variety of hardcopy formats and interactive
+
+    environments across platforms. matplotlib can be used in Python scripts,
+
+    the Python and IPython shell (ala MATLAB or Mathematica), web
+
+    application servers, and six graphical user interface toolkits.
+
+    '
+  dev_url: https://github.com/matplotlib/matplotlib/
+  doc_url: http://matplotlib.org/contents.html
+extra:
+  recipe-maintainers:
+    - dopplershift
+    - mdboom
+    - ocefpaf
+    - pelson
+    - tacaswell
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_30327191088
+  remote_url: https://github.com/conda-forge/matplotlib-feedstock
+  sha: 77fa93af10c14b75732c08ac77eeea1f883faa4f

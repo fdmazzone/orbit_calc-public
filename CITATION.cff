@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use orbit_calc in your work, please cite this software."
+title: "orbit_calc"
+type: software
+authors:
+  - family-names: Mazzone
+    given-names: Fernando Dario
+version: "3.0-preview4"
+date-released: 2027-01-01
+license: BSD-3-Clause
+repository-code: "https://github.com/fdmazzone/orbit_calc-public"
+url: "https://github.com/fdmazzone/orbit_calc-public/releases/tag/v3.0-preview4"

@@ -1,0 +1,329 @@
+# This file created by conda-build 26.1.0
+# meta.yaml template originally from:
+# /home/conda/recipe_root, last modified Thu Mar 19 19:17:03 2026
+# ------------------------------------------------
+
+package:
+  name: qt-main
+  version: 5.15.15
+source:
+  - url: https://download.qt.io/archive/qt/5.15/5.15.15/single/qt-everywhere-opensource-src-5.15.15.tar.xz
+    sha256: b423c30fe3ace7402e5301afbb464febfb3da33d6282a37a665be1e51502335e
+    patches:
+      - patches/0001-qtbase-osx-allow-any-xcrun-in-PATH.patch
+      - patches/0002-qtbase-use-better-clang-optimize-size.patch
+      - patches/0003-qtbase-never-enable-new-dtags.patch
+      - patches/0004-qtbase-fix-harcoded-sysroot-paths.patch
+      - patches/0005-qtbase-fix-internal-mimetypes-db-on-windows.patch
+      - patches/0012-include-utility-in-mbgl-util-unique_any.patch
+      - patches/0013-upstream-fixes-to-support-OpenSSL-3.0.patch
+      - patches/0014-remove-usage-of-unary-operator.patch
+      - patches/0015-remove-deleted-xkb-keys.patch
+      - patches/0016-qmake-xcode15.patch
+      - patches/0017-Backport-fixes-for-compatibility-with-mysql-8.3.patch
+      - patches/0018-Avoid-usage-of-mysql_ssl_set.patch
+      - patches/0019-use-cxx17-for-icu-config-tests.patch
+      - patches/0020-compile-mapbox-gl-native-with-cxx17-for-icu75-compat.patch
+      - patches/0021-unvendor-boost-from-mapbox-gl-native.patch
+      - patches/0022-gcc_13.patch
+      - patches/0023-work-around-pyside2-llvm16.patch
+      - patches/0024-fix-mapbox-gl-native-with-clang-18.patch
+      - patches/0025-support-macos-tahoe.patch
+      - patches/fix-touch-input-crash.diff
+build:
+  number: '8'
+  detect_binary_files_with_prefix: true
+  run_exports:
+    - qt-main >=5.15.15,<5.16.0a0
+  string: h0c412b5_8
+requirements:
+  build:
+    - _openmp_mutex 4.5 20_gnu
+    - binutils_impl_linux-64 2.45.1 default_hfdba357_101
+    - binutils_linux-64 2.45.1 default_h4852527_101
+    - bison 3.8.2 h59595ed_0
+    - ca-certificates 2026.2.25 hbd8a1cb_0
+    - flex 2.6.4 h58526e2_1004
+    - gcc_impl_linux-64 13.4.0 he2fa53e_18
+    - gcc_linux-64 13.4.0 h0a5b801_21
+    - gmp 6.3.0 hac33072_2
+    - gperf 3.3 hecca717_0
+    - gxx_impl_linux-64 13.4.0 h6a38259_18
+    - gxx_linux-64 13.4.0 h587059e_21
+    - kernel-headers_linux-64 3.10.0 he073ed8_18
+    - ld_impl_linux-64 2.45.1 default_hbd61a6d_101
+    - libffi 3.5.2 h3435931_0
+    - libgcc 15.2.0 he0feb66_18
+    - libgcc-devel_linux-64 13.4.0 hd1d28cc_118
+    - libgcc-ng 15.2.0 h69a702a_18
+    - libgomp 15.2.0 he0feb66_18
+    - libsanitizer 13.4.0 h2a15e64_18
+    - libstdcxx 15.2.0 h934c35e_18
+    - libstdcxx-devel_linux-64 13.4.0 h6963c3b_118
+    - libstdcxx-ng 15.2.0 hdf11a46_18
+    - libxcrypt 4.4.36 hd590300_1
+    - libzlib 1.3.1 hb9d3cd8_2
+    - m4 1.4.21 hb03c661_0
+    - make 4.4.1 hb9d3cd8_2
+    - ncurses 6.5 h2d0b736_3
+    - ninja 1.13.2 h171cf75_0
+    - openssl 3.5.5 h35e630c_1
+    - perl 5.32.1 7_hd590300_perl5
+    - pkg-config 0.29.2 h4bc722e_1009
+    - readline 8.3 h853b02a_0
+    - ruby 4.0.2 h95e6935_0
+    - sysroot_linux-64 2.17 h0157908_18
+    - tzdata 2025c hc9c84f9_1
+    - yaml 0.2.5 h280c20c_3
+    - zstd 1.5.7 hb78ec9c_6
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - alsa-lib 1.2.15.3 hb03c661_0
+    - attr 2.5.2 hb03c661_1
+    - binutils 2.45.1 default_h4852527_101
+    - binutils_impl_linux-64 2.45.1 default_hfdba357_101
+    - bzip2 1.0.8 hda65f42_9
+    - ca-certificates 2026.2.25 hbd8a1cb_0
+    - cairo 1.18.4 he90730b_1
+    - clang 22.1.0 default_cfg_hcbb2b3e_0
+    - clang-22 22.1.0 default_h99862b1_0
+    - clang-format 22.1.0 default_h99862b1_0
+    - clang-format-22 22.1.0 default_h99862b1_0
+    - clang-tools 22.1.0 default_h99862b1_0
+    - clang_impl_linux-64 22.1.0 default_h0a60c25_0
+    - clangdev 22.1.0 default_h99862b1_0
+    - clangxx 22.1.0 default_cfg_h9f82b57_0
+    - clangxx_impl_linux-64 22.1.0 default_h0a60c25_0
+    - compiler-rt 22.1.0 ha770c72_0
+    - compiler-rt22 22.1.0 hb700be7_0
+    - compiler-rt22_linux-64 22.1.0 hffcefe0_0
+    - compiler-rt_linux-64 22.1.0 ha770c72_0
+    - cyrus-sasl 2.1.28 hac629b4_1
+    - dbus 1.16.2 h24cb091_1
+    - expat 2.7.4 hecca717_0
+    - font-ttf-dejavu-sans-mono 2.37 hab24e00_0
+    - font-ttf-inconsolata 3.000 h77eed37_0
+    - font-ttf-source-code-pro 2.038 h77eed37_0
+    - font-ttf-ubuntu 0.83 h77eed37_3
+    - fontconfig 2.17.1 h27c8c51_0
+    - fonts-conda-ecosystem 1 0
+    - fonts-conda-forge 1 hc364b38_1
+    - freetype 2.14.2 ha770c72_0
+    - fribidi 1.0.16 hb03c661_0
+    - glib 2.86.4 h5192d8d_1
+    - glib-tools 2.86.4 hf516916_1
+    - graphite2 1.3.14 hecca717_2
+    - gst-plugins-base 1.26.10 h0363672_0
+    - gstreamer 1.26.10 h17cb667_0
+    - harfbuzz 13.2.0 h6083320_0
+    - icu 78.3 h33c6efd_0
+    - kernel-headers_linux-64 5.14.0 he073ed8_3
+    - keyutils 1.6.3 hb9d3cd8_0
+    - krb5 1.22.2 ha1258a1_0
+    - lame 3.100 h166bdaf_1003
+    - ld_impl_linux-64 2.45.1 default_hbd61a6d_101
+    - libattr 2.5.2 hb03c661_1
+    - libboost-headers 1.88.0 ha770c72_7
+    - libcap 2.77 h3ff7636_0
+    - libclang 22.1.0 default_h99862b1_0
+    - libclang-cpp 22.1.0 default_h99862b1_0
+    - libclang-cpp22.1 22.1.0 default_h99862b1_0
+    - libclang13 22.1.0 default_h746c552_0
+    - libcompiler-rt 22.1.0 hb700be7_0
+    - libcups 2.3.3 h7a8fb5f_6
+    - libdrm 2.4.125 hb03c661_1
+    - libedit 3.1.20250104 pl5321h7949ede_0
+    - libegl 1.7.0 ha4b6fd6_2
+    - libegl-devel 1.7.0 ha4b6fd6_2
+    - libevent 2.1.12 hf998b51_1
+    - libexpat 2.7.4 hecca717_0
+    - libffi 3.5.2 h3435931_0
+    - libflac 1.5.0 he200343_1
+    - libfreetype 2.14.2 ha770c72_0
+    - libfreetype6 2.14.2 h73754d4_0
+    - libgcc 15.2.0 he0feb66_18
+    - libgcc-devel_linux-64 15.2.0 hcc6f6b0_118
+    - libgcc-ng 15.2.0 h69a702a_18
+    - libgl 1.7.0 ha4b6fd6_2
+    - libgl-devel 1.7.0 ha4b6fd6_2
+    - libglib 2.86.4 h6548e54_1
+    - libglvnd 1.7.0 ha4b6fd6_2
+    - libglx 1.7.0 ha4b6fd6_2
+    - libglx-devel 1.7.0 ha4b6fd6_2
+    - libgomp 15.2.0 he0feb66_18
+    - libiconv 1.18 h3b78370_2
+    - libjpeg-turbo 3.1.2 hb03c661_0
+    - libllvm22 22.1.0 hf7376ad_0
+    - liblzma 5.8.2 hb03c661_0
+    - libmpdec 4.0.0 hb03c661_1
+    - libntlm 1.8 hb9d3cd8_0
+    - libogg 1.3.5 hd0c01bc_1
+    - libopus 1.6.1 h280c20c_0
+    - libpciaccess 0.18 hb9d3cd8_0
+    - libpng 1.6.55 h421ea60_0
+    - libpq 18.3 h9abb657_0
+    - libsndfile 1.2.2 hc7d488a_2
+    - libsqlite 3.52.0 hf4e2dac_0
+    - libstdcxx 15.2.0 h934c35e_18
+    - libstdcxx-devel_linux-64 15.2.0 hd446a21_118
+    - libsystemd0 260 h6569c3e_0
+    - liburing 2.14 hb700be7_0
+    - libuuid 2.41.3 h5347b49_0
+    - libvorbis 1.3.7 h54a6638_2
+    - libxcb 1.17.0 h8a09558_0
+    - libxcrypt 4.4.36 hd590300_1
+    - libxkbcommon 1.13.1 hca5e8e5_0
+    - libxml2 2.14.6 he237659_3
+    - libxml2-16 2.14.6 hca6bf5a_3
+    - libxml2-devel 2.14.6 he237659_3
+    - libxslt 1.1.43 h711ed8c_1
+    - libzlib 1.3.1 hb9d3cd8_2
+    - llvm 22.1.0 h24cfb1f_0
+    - llvm-openmp 22.1.0 h4922eb0_0
+    - llvm-tools 22.1.0 hb700be7_0
+    - llvm-tools-22 22.1.0 h3b15d91_0
+    - llvmdev 22.1.0 h3b15d91_0
+    - lz4-c 1.10.0 h5888daf_1
+    - mpg123 1.32.9 hc50e24c_0
+    - ncurses 6.5 h2d0b736_3
+    - nspr 4.38 h29cc59b_0
+    - nss 3.118 h445c969_0
+    - openldap 2.6.10 hbde042b_1
+    - openssl 3.5.5 h35e630c_1
+    - packaging 26.0 pyhcf101f3_0
+    - pango 1.56.4 hadf4263_0
+    - pcre2 10.47 haa7fec5_0
+    - pixman 0.46.4 h54a6638_1
+    - postgresql 18.3 h9d31465_0
+    - pthread-stubs 0.4 hb9d3cd8_1002
+    - pulseaudio-client 17.0 h9a6aba3_3
+    - python 3.14.3 h32b2ec7_101_cp314
+    - python_abi 3.14 8_cp314
+    - readline 8.3 h853b02a_0
+    - sysroot_linux-64 2.34 h087de78_3
+    - tk 8.6.13 noxft_h366c992_103
+    - tzcode 2026a h280c20c_0
+    - tzdata 2025c hc9c84f9_1
+    - xcb-util 0.4.1 h4f16b4b_2
+    - xcb-util-image 0.4.0 hb711507_2
+    - xcb-util-keysyms 0.4.1 hb711507_0
+    - xcb-util-renderutil 0.3.10 hb711507_0
+    - xcb-util-wm 0.4.2 hb711507_0
+    - xkeyboard-config 2.47 hb03c661_0
+    - xorg-libice 1.1.2 hb9d3cd8_0
+    - xorg-libsm 1.2.6 he73a12e_0
+    - xorg-libx11 1.8.13 he1eb515_0
+    - xorg-libxau 1.0.12 hb03c661_1
+    - xorg-libxdamage 1.1.6 hb9d3cd8_0
+    - xorg-libxdmcp 1.1.5 hb03c661_1
+    - xorg-libxext 1.3.7 hb03c661_0
+    - xorg-libxfixes 6.0.2 hb03c661_0
+    - xorg-libxrender 0.9.12 hb9d3cd8_0
+    - xorg-libxshmfence 1.3.3 hb9d3cd8_0
+    - xorg-libxxf86vm 1.1.7 hb03c661_0
+    - xorg-xorgproto 2025.1 hb03c661_0
+    - zlib 1.3.1 hb9d3cd8_2
+    - zstd 1.5.7 hb78ec9c_6
+  run:
+    - __glibc >=2.17,<3.0.a0
+    - alsa-lib >=1.2.15.3,<1.3.0a0
+    - dbus >=1.16.2,<2.0a0
+    - fontconfig >=2.17.1,<3.0a0
+    - fonts-conda-ecosystem
+    - gst-plugins-base >=1.26.10,<1.27.0a0
+    - gstreamer >=1.26.10,<1.27.0a0
+    - harfbuzz >=13.2.0
+    - icu >=78.3,<79.0a0
+    - krb5 >=1.22.2,<1.23.0a0
+    - libclang-cpp22.1 >=22.1.0,<22.2.0a0
+    - libclang13 >=22.1.0
+    - libcups >=2.3.3,<2.4.0a0
+    - libdrm >=2.4.125,<2.5.0a0
+    - libegl >=1.7.0,<2.0a0
+    - libevent >=2.1.12,<2.1.13.0a0
+    - libexpat >=2.7.4,<3.0a0
+    - libfreetype >=2.14.2
+    - libfreetype6 >=2.14.2
+    - libgcc >=13
+    - libgl >=1.7.0,<2.0a0
+    - libglib >=2.86.4,<3.0a0
+    - libjpeg-turbo >=3.1.2,<4.0a0
+    - libllvm22 >=22.1.0,<22.2.0a0
+    - libpng >=1.6.55,<1.7.0a0
+    - libpq >=18.3,<19.0a0
+    - libsqlite >=3.52.0,<4.0a0
+    - libstdcxx >=13
+    - libxcb >=1.17.0,<2.0a0
+    - libxkbcommon >=1.13.1,<2.0a0
+    - libxml2
+    - libxml2-16 >=2.14.6
+    - libzlib >=1.3.1,<2.0a0
+    - nspr >=4.38,<5.0a0
+    - nss >=3.118,<4.0a0
+    - openssl >=3.5.5,<4.0a0
+    - pulseaudio-client >=17.0,<17.1.0a0
+    - xcb-util >=0.4.1,<0.5.0a0
+    - xcb-util-image >=0.4.0,<0.5.0a0
+    - xcb-util-keysyms >=0.4.1,<0.5.0a0
+    - xcb-util-renderutil >=0.3.10,<0.4.0a0
+    - xcb-util-wm >=0.4.2,<0.5.0a0
+    - xorg-libice >=1.1.2,<2.0a0
+    - xorg-libsm >=1.2.6,<2.0a0
+    - xorg-libx11 >=1.8.13,<2.0a0
+    - xorg-libxdamage >=1.1.6,<2.0a0
+    - xorg-libxext >=1.3.7,<2.0a0
+    - xorg-libxxf86vm >=1.1.7,<2.0a0
+    - zstd >=1.5.7,<1.6.0a0
+  run_constrained:
+    - qt 5.15.15
+test:
+  requires:
+    - gxx_linux-64 13.*
+    - libegl-devel
+    - libgl-devel
+    - make
+    - xcb-util
+    - xorg-libxdamage
+    - xorg-libxxf86vm
+  files:
+    - test/hello.pro
+    - test/main-qtwebengine.cpp
+    - test/main.cpp
+    - test/main.qml
+    - test/qml.qrc
+    - test/qrc_qml.cpp
+    - test/qtwebengine.pro
+    - test/test_qmimedatabase.cpp
+    - test/test_qmimedatabase.pro
+    - xcodebuild
+    - xcrun
+about:
+  home: https://qt.io
+  license: LGPL-3.0-only
+  license_file: LICENSE.LGPLv3
+  summary: Qt is a cross-platform application and UI framework.
+  description: 'Qt helps you create connected devices, UIs & applications that run
+
+    anywhere on any device, on any operating system at any time.
+
+    '
+  doc_url: https://doc.qt.io/
+  dev_url: https://github.com/qt
+extra:
+  recipe-maintainers:
+    - Tobias-Fischer
+    - andfoy
+    - ccordoba12
+    - gillins
+    - jschueller
+    - matthiasdiener
+    - mingwandroid
+    - msarahan
+    - ocefpaf
+    - stuarteberg
+    - traversaro
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20260319.1.1
+  remote_url: https://github.com/conda-forge/qt-main-feedstock
+  sha: d9ef6c6cd043c0e1403d90ea58c8206f3b4b8b81

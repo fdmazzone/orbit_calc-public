@@ -1,0 +1,17 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "dev_url": "https://github.com/HOST-Oman/libraqm",
+  "extra": {
+    "flow_run_id": "github_30054050121",
+    "recipe-maintainers": [
+      "h-vetinari"
+    ],
+    "remote_url": "https://github.com/conda-forge/libraqm-feedstock",
+    "sha": "f49d7700fd13618c4dabc8843d4515b0d2d2d67a"
+  },
+  "home": "https://github.com/HOST-Oman/libraqm",
+  "license": "MIT",
+  "summary": "A library for complex text layout"
+}

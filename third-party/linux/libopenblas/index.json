@@ -1,0 +1,20 @@
+{
+  "arch": "x86_64",
+  "build": "pthreads_hcf972fe_1",
+  "build_number": 1,
+  "constrains": [
+    "openblas >=0.3.34,<0.3.35.0a0"
+  ],
+  "depends": [
+    "__glibc >=2.17,<3.0.a0",
+    "libgcc >=15",
+    "libgfortran",
+    "libgfortran5 >=15.3.0"
+  ],
+  "license": "BSD-3-Clause",
+  "name": "libopenblas",
+  "platform": "linux",
+  "subdir": "linux-64",
+  "timestamp": 1788056652715,
+  "version": "0.3.34"
+}

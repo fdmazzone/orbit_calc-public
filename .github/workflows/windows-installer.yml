@@ -1,0 +1,42 @@
+name: Windows installer (preview)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Native Python x64
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install scientific libraries and tools
+        shell: pwsh
+        run: |
+          python -m pip install --only-binary=:all: -r distribucion/requirements-windows.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip check
+      - name: Build and verify native Windows installer
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File distribucion/crear_windows.ps1 -SmokeTest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Store test installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbit-calc-windows-preview4
+          path: |
+            dist/orbit-calc_3.0-preview4_windows_x64.exe
+            dist/orbit-calc_3.0-preview4_windows_x64.exe.sha256
+          if-no-files-found: error
+          retention-days: 14

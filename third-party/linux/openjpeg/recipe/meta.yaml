@@ -1,0 +1,99 @@
+# This file created by conda-build 26.7.1
+# meta.yaml template originally from:
+# /home/conda/recipe_root, last modified Tue Sep  1 08:40:45 2026
+# ------------------------------------------------
+
+package:
+  name: openjpeg
+  version: 2.5.4
+source:
+  url: https://github.com/uclouvain/openjpeg/archive/v2.5.4.tar.gz
+  sha256: a695fbe19c0165f295a8531b1e4e855cd94d0875d2f88ec4b61080677e27188a
+build:
+  number: '1'
+  run_exports:
+    - openjpeg >=2.5.4,<3.0a0
+  string: h55e1f5c_1
+requirements:
+  build:
+    - _openmp_mutex 4.5 20_gnu
+    - binutils_impl_linux-64 2.46.1 default_hfdba357_102
+    - binutils_linux-64 2.46.1 default_h4852527_102
+    - bzip2 1.0.8 hda65f42_10
+    - c-ares 1.34.8 hebe6cf0_2
+    - ca-certificates 2026.7.22 hbd8a1cb_0
+    - cmake 4.4.3 hff7ac6b_0
+    - gcc_impl_linux-64 15.3.0 h6f13dc8_4
+    - gcc_linux-64 15.3.0 h7df7c86_1
+    - gxx_impl_linux-64 15.3.0 h90d9265_4
+    - gxx_linux-64 15.3.0 h8c4937a_1
+    - icu 78.3 py310h44b86e0_2
+    - kernel-headers_linux-64 3.10.0 he073ed8_18
+    - keyutils 1.6.3 h7cc23a3_1
+    - krb5 1.22.2 hbc21106_2
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_102
+    - libcurl 8.21.0 ha042cf0_5
+    - libedit 3.1.20250104 pl5321h373387f_1
+    - libev 4.33 h280c20c_3
+    - libexpat 2.8.1 hecca717_1
+    - libgcc 16.2.0 ha9f2e26_4
+    - libgcc-devel_linux-64 15.3.0 h2b852eb_104
+    - libgomp 16.2.0 he0feb66_4
+    - liblzma 5.8.3 hb03c661_1
+    - libnghttp2 1.68.1 h74cf4be_1
+    - libpsl 0.23.1 hd9e3e90_1
+    - libsanitizer 15.3.0 h54950a5_4
+    - libssh2 1.11.1 h6154650_1
+    - libstdcxx 16.2.0 h934c35e_4
+    - libstdcxx-devel_linux-64 15.3.0 hb2c5482_104
+    - libuv 1.52.1 h280c20c_1
+    - libzlib 1.3.2 h25fd6f3_3
+    - make 4.4.1 hb03c661_3
+    - ncurses 6.6 hdb14827_1
+    - openssl 3.6.4 h781a0a9_0
+    - rhash 1.4.6 hb03c661_2
+    - sysroot_linux-64 2.17 h0157908_18
+    - tzdata 2026c h151e31d_0
+    - zstd 1.5.7 hb78ec9c_7
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - lerc 4.2.0 hdb68285_0
+    - libdeflate 1.25 hd45a770_1
+    - libgcc 16.2.0 ha9f2e26_4
+    - libgomp 16.2.0 he0feb66_4
+    - libjpeg-turbo 3.2.0 hb03c661_1
+    - liblzma 5.8.3 hb03c661_1
+    - libpng 1.6.58 h922cc85_1
+    - libstdcxx 16.2.0 h934c35e_4
+    - libtiff 4.7.2 hcc2c06a_1
+    - libwebp-base 1.6.0 hd42ef1d_1
+    - libzlib 1.3.2 h25fd6f3_3
+    - zlib 1.3.2 h25fd6f3_3
+    - zstd 1.5.7 hb78ec9c_7
+  run:
+    - __glibc >=2.17,<3.0.a0
+    - libgcc >=15
+    - libpng >=1.6.58,<1.7.0a0
+    - libstdcxx >=15
+    - libtiff >=4.7.2,<4.8.0a0
+    - libzlib >=1.3.2,<2.0a0
+test:
+  files:
+    - p0_01.j2k
+  commands:
+    - opj_dump -i p0_01.j2k
+about:
+  home: http://www.openjpeg.org/
+  license: BSD-2-Clause
+  license_file: LICENSE
+  summary: An open-source JPEG 2000 codec written in C
+extra:
+  recipe-maintainers:
+    - gillins
+    - mingwandroid
+    - ocefpaf
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_33488256829
+  remote_url: https://github.com/conda-forge/openjpeg-feedstock
+  sha: 8f42b23dc472b4d4199ae6c05822ffaa1a2d3bbe

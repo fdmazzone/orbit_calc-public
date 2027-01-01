@@ -1,0 +1,25 @@
+{
+  "arch": "x86_64",
+  "build": "py311h364832d_1",
+  "build_number": 1,
+  "depends": [
+    "python",
+    "aiohappyeyeballs >=2.5.0",
+    "aiosignal >=1.4.0",
+    "attrs >=17.3.0",
+    "frozenlist >=1.1.1",
+    "multidict >=4.5,<8.0",
+    "propcache >=0.2.0",
+    "yarl >=1.25.1,<2.0",
+    "typing_extensions >=4.4",
+    "__glibc >=2.17,<3.0.a0",
+    "libgcc >=15",
+    "python_abi 3.11.* *_cp311"
+  ],
+  "license": "MIT AND Apache-2.0",
+  "name": "aiohttp",
+  "platform": "linux",
+  "subdir": "linux-64",
+  "timestamp": 1794518206962,
+  "version": "3.14.5"
+}

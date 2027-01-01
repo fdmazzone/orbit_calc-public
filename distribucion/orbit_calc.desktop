@@ -1,0 +1,16 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=orbit_calc
+GenericName=Asteroid ephemerides and photometry
+GenericName[es]=Efemérides y fotometría de asteroides
+Comment=Compute ephemerides, select targets and analyze light curves
+Comment[es]=Calcular efemérides, seleccionar objetos y analizar curvas de luz
+Exec=orbit-calc
+Icon=orbit_calc
+Terminal=false
+Categories=Science;Astronomy;
+Keywords=asteroids;ephemerides;photometry;astronomy;
+Keywords[es]=asteroides;efemérides;fotometría;astronomía;
+StartupNotify=true
+StartupWMClass=orbit_calc

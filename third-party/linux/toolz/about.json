@@ -1,0 +1,22 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "extra": {
+    "flow_run_id": "github_37606014600",
+    "recipe-maintainers": [
+      "hendrikmakait",
+      "jrbourbeau",
+      "mrocklin",
+      "eriknw",
+      "jcrist",
+      "jakirkham",
+      "ocefpaf"
+    ],
+    "remote_url": "https://github.com/conda-forge/toolz-feedstock",
+    "sha": "302be83480356a80aa81b7ae9b277c5341d03fbb"
+  },
+  "home": "https://pypi.org/project/toolz/",
+  "license": "BSD-3-Clause",
+  "summary": "List processing tools and functional utilities"
+}

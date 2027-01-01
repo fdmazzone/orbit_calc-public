@@ -1,0 +1,14 @@
+{
+  "c_compiler": "gcc",
+  "zlib": "1",
+  "fontconfig": "2",
+  "c_compiler_version": "15",
+  "libuuid": "2",
+  "c_stdlib": "sysroot",
+  "expat": "2",
+  "target_platform": "linux-64",
+  "freetype": "2",
+  "c_stdlib_version": "2.17",
+  "channel_targets": "conda-forge main",
+  "__glibc": "__glibc >=2.17,<3.0.a0"
+}

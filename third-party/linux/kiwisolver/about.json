@@ -1,0 +1,22 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "extra": {
+    "flow_run_id": "github_33195115465",
+    "recipe-maintainers": [
+      "blink1073",
+      "licode",
+      "MatthieuDartiailh",
+      "sccolbert",
+      "tacaswell",
+      "ocefpaf",
+      "fhoehle"
+    ],
+    "remote_url": "https://github.com/conda-forge/kiwisolver-feedstock",
+    "sha": "1f47837bbb65c54d09dac7187211aa78f3b30a21"
+  },
+  "home": "https://github.com/nucleic/kiwi",
+  "license": "BSD-3-Clause",
+  "summary": "A fast implementation of the Cassowary constraint solver"
+}

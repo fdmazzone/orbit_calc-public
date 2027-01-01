@@ -1,0 +1,22 @@
+{
+  "build": "pyhc364b38_0",
+  "build_number": 0,
+  "depends": [
+    "python >=3.10",
+    "click >=8.1",
+    "cloudpickle >=3.0.0",
+    "fsspec >=2021.9.0",
+    "packaging >=20.0",
+    "partd >=1.4.0",
+    "pyyaml >=5.4.1",
+    "toolz >=0.12.0",
+    "importlib-metadata >=4.13.0",
+    "python"
+  ],
+  "license": "BSD-3-Clause",
+  "name": "dask-core",
+  "noarch": "python",
+  "subdir": "noarch",
+  "timestamp": 1795459375020,
+  "version": "2026.11.0"
+}

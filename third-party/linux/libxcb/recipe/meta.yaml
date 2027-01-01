@@ -1,0 +1,133 @@
+# This file created by conda-build 26.7.1
+# meta.yaml template originally from:
+# /home/conda/recipe_root, last modified Fri Aug 28 02:52:52 2026
+# ------------------------------------------------
+
+package:
+  name: libxcb
+  version: 1.17.0
+source:
+  url: https://xorg.freedesktop.org/archive/individual/lib/libxcb-1.17.0.tar.gz
+  sha256: 2c69287424c9e2128cb47ffe92171e10417041ec2963bceafb65cb3fcf8f0b85
+  patches: null
+build:
+  number: '2'
+  detect_binary_files_with_prefix: true
+  run_exports:
+    - libxcb >=1.17.0,<2.0a0
+  string: hb83e432_2
+requirements:
+  build:
+    - _openmp_mutex 4.5 20_gnu
+    - autoconf 2.72 pl5321hbb4ee43_1
+    - automake 1.17 pl5321ha770c72_0
+    - binutils_impl_linux-64 2.46.1 default_hfdba357_102
+    - binutils_linux-64 2.46.1 default_h4852527_102
+    - gcc_impl_linux-64 15.3.0 h6f13dc8_4
+    - gcc_linux-64 15.3.0 h7df7c86_1
+    - gettext 0.25.1 h3f43e3d_1
+    - gettext-tools 0.25.1 h3f43e3d_1
+    - gnuconfig 2025.07.09 hd8ed1ab_0
+    - kernel-headers_linux-64 3.10.0 he073ed8_18
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_102
+    - libasprintf 0.25.1 h3f43e3d_1
+    - libasprintf-devel 0.25.1 h3f43e3d_1
+    - libgcc 16.2.0 ha9f2e26_4
+    - libgcc-devel_linux-64 15.3.0 h2b852eb_104
+    - libgcc-ng 16.2.0 h69a702a_4
+    - libgettextpo 0.25.1 h3f43e3d_1
+    - libgettextpo-devel 0.25.1 h3f43e3d_1
+    - libgomp 16.2.0 he0feb66_4
+    - libiconv 1.18 h0cb94f2_3
+    - libltdl 2.4.3a h5888daf_0
+    - libsanitizer 15.3.0 h54950a5_4
+    - libstdcxx 16.2.0 h934c35e_4
+    - libstdcxx-devel_linux-64 15.3.0 hb2c5482_104
+    - libtool 2.5.4 h5888daf_0
+    - libxcrypt 4.4.38 h280c20c_0
+    - libzlib 1.3.2 h25fd6f3_3
+    - m4 1.4.21 hb03c661_0
+    - make 4.4.1 hb03c661_3
+    - perl 5.32.1 7_hd590300_perl5
+    - pkg-config 0.29.2 h7c397b8_1011
+    - sysroot_linux-64 2.17 h0157908_18
+    - tzdata 2026c h151e31d_0
+    - zstd 1.5.7 hb78ec9c_7
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - bzip2 1.0.8 hda65f42_10
+    - ca-certificates 2026.7.22 hbd8a1cb_0
+    - icu 78.3 py310h44b86e0_2
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_102
+    - libexpat 2.8.1 hecca717_1
+    - libffi 3.7.0 h81df57d_1
+    - libgcc 16.2.0 ha9f2e26_4
+    - libgomp 16.2.0 he0feb66_4
+    - liblzma 5.8.3 hb03c661_1
+    - libmpdec 4.0.0 hb03c661_2
+    - libpython 3.14.7 hdc7f604_101_cp314
+    - libsqlite 3.53.4 h13e7031_1
+    - libstdcxx 16.2.0 h934c35e_4
+    - libuuid 2.42.2 h5347b49_0
+    - libzlib 1.3.2 h25fd6f3_3
+    - ncurses 6.6 hdb14827_1
+    - openssl 3.6.4 h781a0a9_0
+    - pthread-stubs 0.4 hb03c661_1003
+    - python 3.14.7 hcd007b5_101_cp314
+    - python_abi 3.14 8_cp314
+    - readline 8.3 hd6e31c0_1
+    - tk 8.6.13 noxft_h1df4ec4_4
+    - tzdata 2026c h151e31d_0
+    - xcb-proto 1.17.0 pyhe2f4e13_5
+    - xorg-libxau 1.0.12 hb03c661_2
+    - xorg-libxdmcp 1.1.5 hb03c661_2
+    - xorg-util-macros 1.20.2 hb03c661_1
+    - xorg-xorgproto 2025.1 h280c20c_1
+    - zstd 1.5.7 hb78ec9c_7
+  run:
+    - __glibc >=2.17,<3.0.a0
+    - libgcc >=15
+    - pthread-stubs
+    - xorg-libxau >=1.0.12,<2.0a0
+    - xorg-libxdmcp >=1.1.5,<2.0a0
+test:
+  commands:
+    - test -f $PREFIX/lib/libxcb.so
+    - test -f $PREFIX/lib/libxcb-composite.so
+    - test -f $PREFIX/lib/libxcb-damage.so
+    - test -f $PREFIX/lib/libxcb-dpms.so
+    - test -f $PREFIX/lib/libxcb-dri2.so
+    - test -f $PREFIX/lib/libxcb-glx.so
+    - test -f $PREFIX/lib/libxcb-present.so
+    - test -f $PREFIX/lib/libxcb-randr.so
+    - test -f $PREFIX/lib/libxcb-record.so
+    - test -f $PREFIX/lib/libxcb-res.so
+    - test -f $PREFIX/lib/libxcb-screensaver.so
+    - test -f $PREFIX/lib/libxcb-shape.so
+    - test -f $PREFIX/lib/libxcb-shm.so
+    - test -f $PREFIX/lib/libxcb-sync.so
+    - test -f $PREFIX/lib/libxcb-xf86dri.so
+    - test -f $PREFIX/lib/libxcb-xfixes.so
+    - test -f $PREFIX/lib/libxcb-xinerama.so
+    - test -f $PREFIX/lib/libxcb-xkb.so
+    - test -f $PREFIX/lib/libxcb-xtest.so
+    - test -f $PREFIX/lib/libxcb-xv.so
+    - test -f $PREFIX/lib/libxcb-xvmc.so
+    - test -f $PREFIX/lib/libxcb-dri3.so
+    - test -f $PREFIX/lib/libxcb-render.so
+    - test -f $PREFIX/lib/libxcb-xinput.so
+about:
+  home: http://xcb.freedesktop.org/
+  license: MIT
+  license_family: MIT
+  license_file: COPYING
+  summary: This is the C-language Binding (XCB) package to the X Window System protocol
+extra:
+  recipe-maintainers:
+    - ccordoba12
+    - pkgw
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_33137232701
+  remote_url: https://github.com/conda-forge/libxcb-feedstock
+  sha: 3c698030838a932106c913a828e935c4a8f0e897

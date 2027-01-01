@@ -1,0 +1,104 @@
+# This file created by conda-build 26.9.1
+# meta.yaml template originally from:
+# /home/conda/recipe_root, last modified Wed Nov 18 12:03:43 2026
+# ------------------------------------------------
+
+package:
+  name: libaec
+  version: 1.1.8
+source:
+  url: https://github.com/Deutsches-Klimarechenzentrum/libaec/archive/refs/tags/v1.1.8.tar.gz
+  sha256: 7f99d00fdc3217de5204f40a1eb35ba24b7efac4321df5ed1967f0c34f486c09
+build:
+  number: '1'
+  run_exports:
+    - libaec >=1.1.8,<2.0a0
+  string: h659bb9a_1
+requirements:
+  build:
+    - _openmp_mutex 4.5 20_gnu
+    - binutils_impl_linux-64 2.46.1 default_hfdba357_103
+    - binutils_linux-64 2.46.1 default_h4852527_103
+    - bzip2 1.0.8 hda65f42_10
+    - c-ares 1.34.9 hebe6cf0_0
+    - ca-certificates 2026.10.23 hbd8a1cb_0
+    - cmake 4.5.0 hff7ac6b_0
+    - gcc_impl_linux-64 15.3.0 h6ad849d_7
+    - gcc_linux-64 15.3.0 h7df7c86_4
+    - gxx_impl_linux-64 15.3.0 h90d9265_7
+    - gxx_linux-64 15.3.0 h64b5e61_4
+    - icu 79.1 py314hb486520_0
+    - kernel-headers_linux-64 3.10.0 he073ed8_18
+    - keyutils 1.6.3 h7cc23a3_1
+    - krb5 1.22.2 hbc21106_2
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_103
+    - libcurl 8.23.0 ha042cf0_0
+    - libedit 3.1.20260512 pl5321h373387f_0
+    - libev 4.33 h280c20c_3
+    - libexpat 2.9.0 hd2095e1_0
+    - libgcc 16.2.0 ha9f2e26_7
+    - libgcc-devel_linux-64 15.3.0 h2b852eb_107
+    - libgomp 16.2.0 he0feb66_7
+    - liblzma 5.8.3 hb03c661_1
+    - libnghttp2 1.71.0 hc5e5977_0
+    - libpsl 0.23.1 h7fe8442_2
+    - libsanitizer 15.3.0 h54950a5_7
+    - libssh2 1.11.1 h6154650_1
+    - libstdcxx 16.2.0 h934c35e_7
+    - libstdcxx-devel_linux-64 15.3.0 hb2c5482_107
+    - libuv 1.52.1 h280c20c_1
+    - libzlib 1.3.2 h25fd6f3_3
+    - make 4.4.1 h1114479_4
+    - ncurses 6.6 hdb14827_1
+    - openssl 3.6.5 h781a0a9_0
+    - rhash 1.4.6 hb03c661_2
+    - sysroot_linux-64 2.17 h0157908_18
+    - tzdata 2026e h5d301ff_0
+    - zstd 1.5.7 hb78ec9c_7
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - libgcc 16.2.0 ha9f2e26_7
+    - libgomp 16.2.0 he0feb66_7
+    - libstdcxx 16.2.0 h934c35e_7
+  run:
+    - __glibc >=2.17,<3.0.a0
+    - libgcc >=15
+    - libstdcxx >=15
+test:
+  commands:
+    - test -f ${PREFIX}/lib/libaec${SHLIB_EXT}
+    - test -f ${PREFIX}/lib/libsz${SHLIB_EXT}
+about:
+  home: https://github.com/Deutsches-Klimarechenzentrum/libaec
+  license: BSD-2-Clause
+  license_family: BSD
+  license_file: LICENSE.txt
+  summary: Adaptive Entropy Coding library
+  description: 'Libaec provides fast lossless compression of 1 up to 32 bit wide signed
+    or unsigned integers (samples).
+
+    The library achieves best results for low entropy data as often encountered in
+    space imaging instrument
+
+    data or numerical model output from weather or climate simulations. While floating
+    point representations
+
+    are not directly supported, they can also be efficiently coded by grouping exponents
+    and mantissa.
+
+    Libaec implements Golomb-Rice coding as defined in the Space Data System Standard
+    documents 121.0-B-2
+
+    and 120.0-G-2.
+
+    '
+  dev_url: https://github.com/Deutsches-Klimarechenzentrum/libaec
+extra:
+  recipe-maintainers:
+    - hmaarrfk
+    - kmuehlbauer
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_44300320504
+  remote_url: https://github.com/conda-forge/libaec-feedstock
+  sha: a3be3a46fdad099db82bcda7296205291b2c9af9

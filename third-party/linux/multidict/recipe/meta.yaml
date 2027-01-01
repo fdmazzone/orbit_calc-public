@@ -1,0 +1,113 @@
+# This file created by conda-build 26.11.0
+# meta.yaml template originally from:
+# /home/conda/recipe_root, last modified Tue Dec 15 20:32:02 2026
+# ------------------------------------------------
+
+package:
+  name: multidict
+  version: 7.3.0
+source:
+  url: https://files.pythonhosted.org/packages/source/m/multidict/multidict-7.3.0.tar.gz
+  sha256: 585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c
+  patches:
+    - patches/0001-Do-not-build-with-Werror.patch
+build:
+  number: '0'
+  force_use_keys:
+    - is_freethreading
+    - python
+    - use_noarch
+  track_features: null
+  script:
+    - /home/conda/feedstock_root/build_artifacts/multidict_1797366783556/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_p/bin/python
+      -m pip install . --no-deps -vv
+  string: py311h5f194a9_0
+requirements:
+  build:
+    - _openmp_mutex 4.5 20_gnu
+    - binutils_impl_linux-64 2.46.1 default_hfdba357_103
+    - binutils_linux-64 2.46.1 default_h4852527_103
+    - gcc_impl_linux-64 15.3.0 h56f04ad_8
+    - gcc_linux-64 15.3.0 h7df7c86_4
+    - kernel-headers_linux-64 3.10.0 he073ed8_18
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_103
+    - libgcc 16.2.0 ha9f2e26_8
+    - libgcc-devel_linux-64 15.3.0 h2b852eb_108
+    - libgomp 16.2.0 he0feb66_8
+    - libsanitizer 15.3.0 h54950a5_8
+    - libstdcxx 16.2.0 h934c35e_8
+    - libstdcxx-devel_linux-64 15.3.0 hb2c5482_108
+    - libzlib 1.3.2 hc0fcb76_4
+    - sysroot_linux-64 2.17 h0157908_18
+    - tzdata 2026e h5d301ff_0
+    - zstd 1.5.7 hb78ec9c_7
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - bzip2 1.0.8 hda65f42_10
+    - ca-certificates 2026.11.20 hbd8a1cb_0
+    - cython 3.3.2 py311hb880519_0
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_103
+    - libexpat 2.11.0 hd2095e1_0
+    - libffi 3.7.0 h81df57d_1
+    - libgcc 16.2.0 ha9f2e26_8
+    - libgomp 16.2.0 he0feb66_8
+    - liblzma 5.8.5 h7cc23a3_0
+    - libnsl 2.0.1 hb9d3cd8_1
+    - libpython 3.11.18 ha57cdbe_0_cpython
+    - libsqlite 3.55.0 h0737f62_100
+    - libstdcxx 16.2.0 h934c35e_8
+    - libuuid 2.42.4 hcfc3c73_1
+    - libxcrypt 4.4.38 h280c20c_0
+    - libzlib 1.3.2 hc0fcb76_4
+    - ncurses 6.6 hdb14827_1
+    - openssl 3.6.5 h781a0a9_0
+    - packaging 26.4 pyhc364b38_0
+    - pip 26.3.1 pyh8b19718_0
+    - python 3.11.18 h5f976f7_0_cpython
+    - python_abi 3.11 9_cp311
+    - readline 8.3 h45f7bd0_2
+    - setuptools 84.2.1 pyhe730653_0
+    - tk 8.6.13 noxft_h1df4ec4_4
+    - tzdata 2026e h5d301ff_0
+    - wheel 0.48.0 pyhd8ed1ab_0
+    - zstd 1.5.7 hb78ec9c_7
+  run:
+    - __glibc >=2.17,<3.0.a0
+    - libgcc >=15
+    - python >=3.11,<3.12.0a0
+    - python_abi 3.11.* *_cp311
+test:
+  source_files:
+    - benchmarks
+    - tests
+  requires:
+    - coverage
+    - objgraph
+    - pip
+    - psutil
+    - pytest
+    - pytest-codspeed >=4.0
+  commands:
+    - py.test tests --c-extensions --ignore=tests/test_release_notes_md.py
+    - pip check
+about:
+  home: http://github.com/aio-libs/multidict
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: multidict implementation
+  description: 'Multidicts are useful for working with HTTP headers, URL query args
+    etc.
+
+    '
+  doc_url: http://multidict.readthedocs.io/
+  dev_url: http://github.com/aio-libs/multidict
+extra:
+  recipe-maintainers:
+    - kszucs
+    - sodre
+    - xhochy
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_49640560986
+  remote_url: https://github.com/conda-forge/multidict-feedstock
+  sha: e03927d52ffdd7cd5a91f0580dbbe33dc964a5b6

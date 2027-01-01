@@ -1,0 +1,28 @@
+{
+  "arch": "x86_64",
+  "build": "py311hbcd594d_0",
+  "build_number": 0,
+  "depends": [
+    "python",
+    "qt6-main 6.11.2.*",
+    "libstdcxx >=15",
+    "libgcc >=15",
+    "__glibc >=2.17,<3.0.a0",
+    "libopengl >=1.7.0,<2.0a0",
+    "libgl >=1.7.0,<2.0a0",
+    "libegl >=1.7.0,<2.0a0",
+    "qt6-main >=6.11.2,<7.0a0",
+    "python_abi 3.11.* *_cp311",
+    "libclang13 >=22.1.8",
+    "libxml2",
+    "libxml2-16 >=2.14.6",
+    "libxslt >=1.1.43,<2.0a0",
+    "libvulkan-loader >=1.4.357.0,<2.0a0"
+  ],
+  "license": "LGPL-3.0-only",
+  "name": "pyside6",
+  "platform": "linux",
+  "subdir": "linux-64",
+  "timestamp": 1787219436409,
+  "version": "6.11.2"
+}

@@ -1,0 +1,80 @@
+# This file created by conda-build 26.11.0
+# meta.yaml template originally from:
+# /opt/conda-bld/recipe_root, last modified Mon Dec 28 19:27:31 2026
+# ------------------------------------------------
+
+package:
+  name: astropy-iers-data
+  version: 0.2026.12.28.0.32.20
+source:
+  url: https://files.pythonhosted.org/packages/source/a/astropy-iers-data/astropy_iers_data-0.2026.12.28.0.32.20.tar.gz
+  sha256: 3113920ea2d2150a1629241fb38904e10c249aea61f1468fd69e6bbf9336325a
+build:
+  noarch: python
+  script: /opt/conda-bld/feedstock_root/build_artifacts/astropy-iers-data_1798486102850/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_/bin/python
+    -m pip install . -vv --no-deps --no-build-isolation
+  number: '0'
+  string: pyhd8ed1ab_0
+requirements:
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - bzip2 1.0.8 hda65f42_10
+    - ca-certificates 2026.11.20 hbd8a1cb_0
+    - editables 0.6 pyhcf101f3_0
+    - hatch-vcs 0.5.0 pyhd8ed1ab_0
+    - hatchling 1.33.0 pyh5ded981_0
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_103
+    - libexpat 2.11.0 hd2095e1_0
+    - libffi 3.7.0 h81df57d_1
+    - libgcc 16.2.0 ha9f2e26_10
+    - libgomp 16.2.0 he0feb66_10
+    - liblzma 5.8.5 h7cc23a3_0
+    - libnsl 2.0.1 hb9d3cd8_1
+    - libpython 3.11.18 ha57cdbe_0_cpython
+    - libsqlite 3.55.0 h0737f62_100
+    - libuuid 2.42.4 hcfc3c73_1
+    - libxcrypt 4.5.2 hebe6cf0_0
+    - libzlib 1.3.2 hc0fcb76_4
+    - ncurses 6.6 hdb14827_1
+    - openssl 3.6.5 h781a0a9_0
+    - packaging 26.4 pyhc364b38_0
+    - pathspec 1.1.1 pyhd8ed1ab_0
+    - pip 26.3.1 pyh8b19718_0
+    - pluggy 1.7.0 pyh5ded981_0
+    - python 3.11.18 h5f976f7_0_cpython
+    - readline 8.3 h45f7bd0_2
+    - setuptools 84.2.1 pyhe730653_0
+    - setuptools-scm 10.3.4 pyh5ded981_0
+    - tk 8.6.13 noxft_h1df4ec4_4
+    - tomli 2.5.0 pyh5ded981_0
+    - tomlkit 0.15.3 pyh5ded981_0
+    - trove-classifiers 2026.9.21.13 pyh5ded981_0
+    - typing_extensions 4.16.0 pyhcf101f3_0
+    - tzdata 2026e h5d301ff_0
+    - vcs_versioning 2.6.0 pyh5ded981_0
+    - wheel 0.48.0 pyhd8ed1ab_0
+    - zstd 1.5.7 hb78ec9c_7
+  run:
+    - python >=3.11
+test:
+  imports:
+    - astropy_iers_data
+  commands:
+    - pip check
+  requires:
+    - pip
+    - python 3.11.*
+about:
+  home: https://github.com/astropy/astropy-iers-data/
+  summary: IERS Earth Rotation and Leap Second tables for the astropy core package
+  license: BSD-3-Clause
+  license_file: LICENSE.rst
+extra:
+  recipe-maintainers:
+    - astrofrog
+    - mwcraig
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_52368588545
+  remote_url: https://github.com/conda-forge/astropy-iers-data-feedstock
+  sha: b654c79c8449c1bdaeda93ea964f9029190f4730

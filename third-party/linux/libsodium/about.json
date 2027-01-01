@@ -1,0 +1,21 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "description": "Sodium is a new, easy-to-use software library for encryption, decryption,\nsignatures, password hashing and more. It is a portable, cross-compilable,\ninstallable, packageable fork of NaCl, with a compatible API, and an\nextended API to improve usability even further. Its goal is to provide all\nof the core operations needed to build higher-level cryptographic tools.",
+  "dev_url": "https://github.com/jedisct1/libsodium",
+  "doc_url": "https://download.libsodium.org/doc",
+  "extra": {
+    "flow_run_id": "github_32364468428",
+    "recipe-maintainers": [
+      "jakirkham",
+      "minrk",
+      "luhenry"
+    ],
+    "remote_url": "https://github.com/conda-forge/libsodium-feedstock",
+    "sha": "3acae3aad907ad6f2cc054a9bc1f9c4d1e7fd702"
+  },
+  "home": "https://libsodium.org/",
+  "license": "ISC",
+  "summary": "A modern and easy-to-use crypto library"
+}

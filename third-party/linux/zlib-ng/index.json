@@ -1,0 +1,17 @@
+{
+  "arch": "x86_64",
+  "build": "hce19668_1",
+  "build_number": 1,
+  "depends": [
+    "__glibc >=2.17,<3.0.a0",
+    "libgcc >=15",
+    "libstdcxx >=15"
+  ],
+  "license": "Zlib",
+  "license_family": "Other",
+  "name": "zlib-ng",
+  "platform": "linux",
+  "subdir": "linux-64",
+  "timestamp": 1786736890973,
+  "version": "2.3.3"
+}

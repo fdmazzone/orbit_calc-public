@@ -1,0 +1,2381 @@
+% Compilar desde manual/ con XeLaTeX (dos pasadas) o latexmk -xelatex.
+% Clase propia del autor, incluida junto al manual para una compilación autónoma.
+\PassOptionsToPackage{spanish,es-nodecimaldot,es-noshorthands}{babel}
+\documentclass[oneside,openany]{apunte}
+\usepackage{microtype,tabularx, fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small,breaklines=true,breakanywhere=true}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{2em}
+\definecolor{astro}{HTML}{155575}
+\hypersetup{pdftitle={orbit\_calc 3.0 - Manual de usuario},pdfauthor={Fernando Mazzone}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\LTpre}{0.35em}
+\setlength{\LTpost}{0.35em}
+\renewcommand{\arraystretch}{1.14}
+\setcounter{tocdepth}{1}
+\makeatletter
+\let\manualchapter\chapter
+\RenewDocumentCommand\chapter{s o m}{%
+  \IfBooleanTF{#1}{\manualchapter*{#3}\markboth{#3}{}}{%
+    \IfNoValueTF{#2}{\manualchapter{#3}\chaptermark{#3}}{\manualchapter[#2]{#3}\chaptermark{#2}}}}
+\makeatother
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\thepage}
+\newcommand{\oc}{\texttt{orbit\_calc}}
+\newcommand{\ui}[1]{\textbf{#1}}
+\newcommand{\campo}[2]{\textbf{#1} & #2 \\[2pt]}
+\newenvironment{campos}{%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}%
+     >{\raggedright\arraybackslash}p{.66\linewidth}@{}}
+  \toprule Campo & Significado y uso \\ \midrule\endhead
+}{\bottomrule\end{longtable}}
+\newcommand{\captura}[3]{%
+ \begin{center}
+ \includegraphics[width=#2\linewidth,keepaspectratio]{figuras/#1}
+ \par\small\textit{#3}
+ \end{center}}
+\newcommand{\apendice}[2]{\clearpage\phantomsection\chapter*{Apéndice #1. #2}%
+\addcontentsline{toc}{chapter}{Apéndice #1. #2}}
+\newcommand{\aparte}[1]{\phantomsection\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\arcsec}{^{\prime\prime}}
+\newcommand{\arcmin}{^{\prime}}
+
+\title{\textcolor{astro}{\oc\ 3.0}\\[0.3em]\large Manual de usuario}
+\author{Fernando Mazzone}
+\date{Edición en desarrollo --- 31 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{flushright}
+\textit{«Todos estos mundos son suyos, excepto Europa. No intenten aterrizar allí»}\\[0.3em]
+Arthur C. Clarke, \textit{2010: Odyssey Two}
+\end{flushright}
+
+
+\medskip
+Este manual presenta la aplicación de escritorio para calcular efemérides,
+seleccionar asteroides, planificar su recuperación y preparar cartas
+estelares con imágenes CCD sintéticas. Los ejemplos se han elegido para
+ilustrar el uso de la versión Python; no constituyen predicciones
+actualizadas de una campaña de observación.
+{\small\tableofcontents}
+
+\clearpage
+\chapter{Descripción general}
+
+Encontrar un asteroide en el cielo puede ser una tarea sencilla si se
+conoce bien su órbita. Para un objeto recién descubierto, observado pocas
+noches o perdido durante años, en cambio, una única posición predicha
+puede no bastar. Además de saber hacia dónde apuntar el telescopio,
+interesa conocer cuándo será visible, cuánto se desplazará durante la
+exposición y cómo reconocerlo entre las estrellas del campo.
+
+\oc\ nació para asistir al observador en esas decisiones. La versión
+3.0 recupera el programa original de MATLAB en Python, combina su
+método de integración de colocación adaptativa con las efemérides
+planetarias modernas de JPL y aprovecha catálogos astronómicos públicos.
+\oc\ es autónomo: el cálculo de efemérides de asteroides y cometas,
+el filtrado, la propagación de incertidumbre a partir de una solución
+local y el análisis de curvas de luz se realizan íntegramente en la
+computadora del usuario. No delega los cálculos orbitales a Horizons
+ni requiere una conexión permanente. Descargue previamente los catálogos
+y las efemérides planetarias DE440/DE440s. Se puede trabajar, por
+ejemplo, en un observatorio sin acceso a Internet.
+Las consultas a archivos estelares, soluciones de covarianza o fichas
+externas y la actualización de catálogos son acciones explícitas;
+las cartas también admiten fuentes estelares guardadas localmente.
+Para la orientación terrestre se utilizan los datos locales de IERS
+distribuidos con Astropy, sin descargas automáticas. Actualice
+\texttt{astropy-iers-data} periódicamente; usar predicciones antiguas
+o fechas fuera de su cobertura reduce la precisión topocéntrica.
+
+\section{Qué ofrece la versión actual}
+
+\begin{itemize}
+\item \textbf{Efemérides perturbadas.} Calcule posiciones de uno o muchos
+asteroides para las fechas de una campaña, desde un observatorio MPC,
+un sitio de coordenadas conocidas o el centro de la Tierra. Consulte
+magnitud, movimiento angular, horizonte, fase y geometría solar y lunar.
+\item \textbf{Selección de objetivos.} Explore el catálogo MPCORB con
+Filtro: visibilidad aproximada, clases dinámicas, historial
+astrométrico, número de oposiciones, arcos de observación, elementos
+orbitales y tamaño. Es una herramienta para encontrar candidatos a
+seguimiento y recuperación sin integrar toda la base.
+\item \textbf{Regiones de incertidumbre.} Partiendo de la órbita y
+covarianza de una misma solución JPL, calcule una elipse por
+propagación lineal o una nube de órbitas alternativas (clones) por
+Monte Carlo. Visualice la orientación y extensión de la región.
+\item \textbf{Cartas estelares y CCD.} Consulte Gaia DR3, corrija el
+movimiento propio y el paralaje de las estrellas y simule la imagen
+del campo telescópico. Superponga el asteroide, su movimiento, sus
+posiciones alternativas y las aproximaciones a estrellas que pueden
+dificultar la observación.
+\item \textbf{Curvas de luz.} Combine fotometrías de distintas sesiones,
+realice correcciones geométricas y busque períodos de rotación mediante
+Fourier y ajuste de offsets.
+\item \textbf{Mecánica celeste y exportación.} Obtenga vectores posición
+y velocidad en marcos baricéntricos, heliocéntricos y rotantes respecto
+de un planeta; exporte resultados para análisis, gráficos, animaciones
+y programas astronómicos externos.
+\end{itemize}
+
+\section{Un recorrido de observación}
+
+\begin{enumerate}
+\item Abra \ui{Filtro}, seleccione fecha, observatorio y criterios;
+obtenga una lista de objetivos.
+\item Pase los candidatos a \ui{Efemérides}. Refine las posiciones
+y examine magnitud, altura, elongación y movimiento.
+\item Si se trata de un objeto de órbita poco determinada, calcule
+su \ui{Incertidumbre}. Use la elipse o los clones para orientar la búsqueda.
+\item Seleccione una fila y abra \ui{Carta estelar / CCD}. Ajuste
+el campo a su cámara, compruebe la trayectoria respecto de las estrellas
+y exporte una carta PNG o una imagen FITS sintética.
+\end{enumerate}
+
+También puede comenzar directamente en Efemérides si ya conoce el
+objeto. La ventana principal reúne Filtro, Efemérides y Periodos,
+y permite configurar preferencias compartidas. El análisis de
+regiones de impacto forma parte de la hoja de ruta.
+
+\clearpage
+\section{Historia de orbit\_calc y Períodos}
+
+\oc\ nació a partir de las necesidades de la observación astrométrica
+de asteroides desde el Observatorio Astronómico Salvador (I20), en
+Río Cuarto, Argentina. Las primeras versiones se desarrollaron en
+MATLAB y se difundieron junto con sus manuales. La versión 2.0 (2011)
+incluía integración de las ecuaciones de los $N$ cuerpos mediante
+colocación adaptativa, efemérides, filtros de objetos y cartas
+estelares, además de experiencias de recuperación con clones y
+predicción de impactos.
+
+\textit{Períodos} surgió como herramienta complementaria para
+estimar períodos de rotación a partir de curvas de luz, combinando
+sesiones fotométricas con offsets y reducciones basadas en efemérides.
+Como antecedente de este trabajo, el primer artículo de la AOACM
+(Asociación Observatorios Argentinos de Cuerpos Menores) publicó
+los períodos de (1996) Adams y (2699) Kalinin
+(\hyperref[ref:aoacm]{Ambrosioni et al., 2011}).
+
+Tras varios años de interrupción, en diciembre de 2026 se inició
+la migración a Python mediante una colaboración entre el autor y
+ChatGPT (OpenAI). La nueva versión conserva el integrador de
+colocación, incorpora las efemérides planetarias de JPL y bibliotecas
+científicas abiertas, y actualiza las interfaces, los catálogos y las
+herramientas de fotometría. La revisión humana, las pruebas numéricas
+y la comparación con referencias independientes guían el desarrollo.
+Aunque el observatorio fue desmantelado, el proyecto continúa
+como herramienta de apoyo a la comunidad observacional.
+
+\section{Planes futuros}
+\begin{itemize}
+\item \textbf{Determinación de órbitas.} Incorporar la estimación de
+órbitas a partir de observaciones astrométricas, ajuste de elementos
+y estados cartesianos, análisis de residuos y covarianzas y
+recuperación de objetos con arcos cortos. Evaluar la interoperabilidad
+con Find\_Orb y otros programas de determinación orbital.
+\item \textbf{Conexión con monturas.} Permitir el envío de objetivos
+desde las efemérides y las cartas a monturas motorizadas, con un
+procedimiento explícito de conexión, verificación del objetivo y
+confirmación del movimiento. Se evaluará ASCOM Alpaca
+(\url{https://ascom-standards.org/}), la interfaz de red
+multiplataforma de ASCOM, y la compatibilidad con sistemas clásicos
+ASCOM/EQMOD (\url{https://eq-mod.sourceforge.net/}). El objetivo
+es facilitar el apuntado y el seguimiento de cuerpos menores sin
+reemplazar los límites de seguridad de la montura.
+\end{itemize}
+Estas funciones son objetivos de desarrollo, no prestaciones
+disponibles en la versión actual.
+
+\clearpage
+
+\chapter{Requerimientos}
+
+\section{Software}
+
+La distribución standalone incluye el intérprete y las bibliotecas necesarias. Se prepara por plataforma; el primer paquete de prueba corresponde a Linux. No requiere Conda ni una instalación separada de Python. La versión de código fuente, cuya instalación se describe en el apéndice~1, sigue disponible.
+ 
+En Linux Mint y Ubuntu de 64 bits se puede instalar el paquete
+\texttt{.deb} desde el gestor gráfico de paquetes (si está disponible)
+o desde una terminal, situada en la carpeta de descarga:
+\begin{verbatim}
+sudo apt install ./orbit-calc_3.0~preview4_amd64.deb
+\end{verbatim}
+Después de instalarlo, busque \oc\ en el menú de aplicaciones, en
+Ciencia/Educación, o ejecútelo con \texttt{orbit-calc}. El lanzador
+también permite añadirlo al panel o al escritorio según el entorno.
+La edición es preliminar y se ha construido para sistemas x86-64
+compatibles con Linux Mint 21.3. Para quitar sólo la aplicación use
+\texttt{sudo apt remove orbit-calc}; los catálogos y las preferencias
+de cada observador permanecen en sus carpetas de usuario.
+
+
+\begin{campos}
+\campo{Python 3.11}{Entorno de referencia. No se requiere MATLAB ni
+licencias de sus toolboxes.}
+\campo{NumPy y SciPy}{Cálculo vectorizado, archivos de matrices y
+métodos de integración.}
+\campo{Astropy y jplephem}{Escalas temporales, sistemas de referencia,
+orientación terrestre, WCS/FITS y lectura de efemérides SPK.}
+\campo{PySide6 y Matplotlib}{Interfaz gráfica y representación de
+cartas e incertidumbre.}
+\campo{PyArrow (opcional)}{Lectura y escritura de Parquet. En máquinas
+incompatibles se recomienda el formato NumPy; no es necesario
+instalar PyArrow, Pandas ni un motor SQL para usar el programa.}
+\end{campos}
+
+\section{Archivos de datos}
+
+En el primer inicio se eligen el idioma (español o inglés) y la carpeta de datos. La aplicación conserva estas preferencias por separado de los ejecutables. No se requieren descargas para iniciar; las funciones que necesitan catálogos locales informan cuando faltan. Se puede conservar una carpeta de datos existente, elegir un MPCORB preparado o importar el archivo oficial \texttt{MPCORB.DAT} (también comprimido en \texttt{.gz}) sin descargarlo nuevamente. El kernel SPK puede seleccionarse o descargarse desde Configuración. En la versión standalone inicial se usa el formato NumPy; Parquet queda reservado a instalaciones Python compatibles.
+
+\begin{campos}
+\campo{\texttt{de440s.bsp}}{Kernel planetario local de JPL/NAIF; se
+admite también DE440 con los segmentos necesarios. El intervalo
+disponible depende del kernel elegido; DE440s cubre aproximadamente
+1849--2150. Tanto las épocas iniciales de las órbitas como las fechas
+de propagación deben estar dentro de la cobertura.}
+\campo{\texttt{MPCORB.DAT.gz}}{Catálogo de elementos orbitales del
+Minor Planet Center (MPC), comprimido. Filtro puede leerlo directamente.}
+\campo{\texttt{mpcorb.npy} o \texttt{mpcorb.parquet}}{Catálogo
+preparado por \texttt{actualizar\_mpcorb.py}. Se recomienda NPY
+con memoria mapeada. Se conserva la época de cada órbita y la fuente
+del catálogo. Efemérides también admite el MAT histórico, para
+objetos numerados.}
+\campo{\texttt{ObsCodes.html}}{Códigos y constantes de paralaje de los
+observatorios publicados por el MPC. Se descarga con
+\texttt{actualizar\_observatorios.py}.}
+\campo{\texttt{gaia\_dr3/}}{Caché de regiones estelares, creada
+automáticamente. No es necesario descargar todo Gaia.}
+\end{campos}
+
+Conviene mantener actualizado MPCORB, especialmente al trabajar con
+descubrimientos recientes. Un catálogo antiguo puede no contener el
+objeto o contener una solución muy diferente de la actual. Los
+procedimientos para preparar y actualizar los datos se detallan en el
+apéndice~1.
+
+\paragraph{Conexión a Internet.}
+Efemérides y Filtro funcionan con datos locales. Internet permite
+actualizar las tablas IERS, descargar datos y consultar covarianzas
+JPL SBDB y regiones Gaia no guardadas. Las soluciones JPL y regiones Gaia descargadas se reutilizan desde
+la caché local; se admite un CSV Gaia importado y, por línea de
+comandos o API, un JSON de covarianza para reproducir experimentos.
+
+\clearpage
+\section{Ventana principal y configuración}
+
+Abra el programa desde la carpeta del proyecto:
+\begin{verbatim}
+conda activate ciencia
+python gui_orbit_calc.py
+\end{verbatim}
+La ventana principal permite abrir Efemérides, Filtro y Periodos
+independientemente, además del manual y la configuración. Si falta
+el catálogo de asteroides o el kernel planetario, se indica abajo.
+
+\captura{inicio.png}{.67}{Ventana principal de orbit\_calc.}
+
+Pulse \ui{Configuración} para establecer las preferencias de trabajo.
+Los cambios se guardan al pulsar \ui{Guardar} en el archivo local
+\texttt{configuracion.json}, ubicado en la carpeta de configuración de la instalación (en el proyecto fuente, \texttt{datos/}).
+No se envían los datos personales a ningún servidor. Los nuevos
+módulos y cartas que se abran utilizarán las preferencias guardadas;
+las ventanas de cálculo ya abiertas conservan sus entradas.
+
+\captura{configuracion.png}{.67}{Configuración del observador y del sitio.}
+
+\clearpage
+\paragraph{Pestaña Observador.}
+\begin{campos}
+\campo{Nombre del observador y del observatorio}{Datos opcionales
+del perfil local.}
+\campo{Ubicación predeterminada}{Geocentro (500), código MPC o
+coordenadas manuales. En una instalación nueva se usa geocentro.
+Seleccione su propio observatorio, no el I20 de los ejemplos.}
+\campo{Código MPC}{Tres caracteres. \ui{Consultar código} verifica
+el código y recupera su nombre del catálogo local de observatorios.
+Efemérides y Filtro toman automáticamente este código.}
+\campo{Coordenadas manuales}{Latitud positiva al norte, longitud
+positiva al este (grados) y elevación en metros. Use esta opción si
+su sitio no tiene código asignado.}
+\end{campos}
+Periodos conserva el código de cada sesión fotométrica; para importar
+archivos por columnas sugiere el código del perfil, sin alterar los
+datos históricos.
+
+\paragraph{Pestaña Aplicación.}
+Permite cambiar el idioma y elegir la carpeta de datos. Los cambios se aplican al reiniciar todos los módulos. No se trasladan automáticamente archivos de una carpeta a otra.
+
+\paragraph{Pestaña Cámara.}
+Indique el ancho y el alto del campo en minutos de arco y las dimensiones
+del detector en píxeles. Se calculan ambas escalas angulares en segundos
+de arco por píxel. Las cartas estelares emplean esas dimensiones como
+valores iniciales. Filtro utiliza la menor de las dos escalas para
+estimar exposiciones compatibles con el movimiento aparente.
+
+\paragraph{Pestaña Catálogos y efemérides.}
+\begin{campos}
+\campo{Catálogo MPCORB preparado}{Ruta de la base principal NPY o
+Parquet. La versión NumPy se recomienda para instalaciones normales.}
+\campo{Kernel JPL}{Ruta del archivo DE440s o DE440 en formato SPK
+(\texttt{.bsp}); puede seleccionarse un archivo existente o descargarse DE440s desde esta pestaña.}
+\campo{Importar MPCORB existente}{Permite seleccionar el archivo oficial \texttt{.DAT} o \texttt{.gz} ya descargado y convertirlo localmente a NPY sin modificar el original.}
+\campo{Formato de descarga}{NumPy (standalone y fuente) o Parquet (sólo instalaciones fuente compatibles con PyArrow).}
+\campo{Descargar y actualizar MPCORB}{Descarga el archivo comprimido
+oficial completo del MPC y lo convierte por bloques, con indicación
+del progreso. El catálogo anterior se conserva si falla la descarga
+o la conversión. Se necesita espacio libre adicional para la copia
+nueva. La ruta preparada se propone al terminar; pulse Guardar para
+adoptarla como predeterminada. No se sobrescriben subconjuntos
+personalizados.}
+\campo{Actualizar códigos de observatorios MPC}{Descarga la lista
+oficial de sitios para la consulta por código.}
+\campo{Descargar / actualizar cometas JPL (recomendado)}{Obtiene el catálogo SBDB completo a precisión publicada y prepara \texttt{datos/cometas\_jpl.npy}, con épocas TDB, fotometría y leyes de actividad verificadas. La primera actualización de los modelos puede tardar varios minutos. Posteriormente se reutilizan los modelos de las soluciones que no cambiaron. Si lo desea, pulse Finalizar con las leyes NG verificadas hasta ahora: se conserva la base completa con las leyes pendientes claramente identificadas. No se requieren consultas durante el cálculo.}
+\campo{Catálogo alternativo MPC (cometas)}{Obtiene \texttt{CometEls.txt} y prepara \texttt{datos/cometas.npy}, en TT, sin coeficientes de desgasificación. No se emplea automáticamente como sustituto de JPL.}
+\campo{Actualizar MP3C / JPL SBDB / ALCDEF}{Descarga las tablas de períodos y el archivo de series fotométricas. Prepara índices locales para Filtro; conserva las versiones y no modifica MPCORB.}
+\end{campos}
+
+\clearpage
+\chapter{Diferencias con la versión 2.0 (MATLAB)}
+
+\begin{itemize}
+\item \textbf{Independencia de MATLAB.} El núcleo está escrito en
+Python; NumPy permite conservar el tratamiento vectorizado de los
+asteroides y grandes catálogos. Las ventanas recuperan el flujo de
+trabajo conocido, con nuevos controles y exportaciones.
+\item \textbf{Efemérides de los planetas.} En el modelo observacional
+actual ya no se integran las órbitas planetarias. Se leen estados
+DE440/DE440s y se integran los cuerpos menores como partículas de
+prueba. Se conserva por separado el núcleo histórico de integración
+del sistema de $N$ cuerpos para experimentación.
+\item \textbf{Modelo dinámico.} Tierra y Luna por separado; corrección
+cuadrupolar terrestre $J_2$ y relatividad solar de primer orden (1PN)
+activadas por defecto. La colocación adaptativa de la versión original
+se mantiene y se adapta a fuerzas dependientes del tiempo y de la
+velocidad. DOP853 de SciPy ofrece una alternativa.
+\item \textbf{Catálogos.} Gaia DR3 sustituye a los antiguos catálogos
+estelares usados para las cartas. MPCORB puede procesarse por bloques
+de 50.000 registros, sin cargar toda la base en memoria. Se conservan
+las opciones de selección del Filtro histórico y se incorporan nuevos
+criterios observacionales y orbitales.
+\item \textbf{Incertidumbre.} La generación de clones y la propagación
+lineal se automatizan a partir de covarianzas JPL. No se requiere
+generar previamente órbitas alternativas con un programa externo.
+La integración con Find\_Orb está prevista, pero aún no se ofrece
+como importación general de clones.
+\item \textbf{Formatos de salida.} CSV para tablas; NPZ para matrices,
+estados y la información de incertidumbre; PNG y FITS para cartas;
+HTML y subconjuntos de MPCORB/NPY para Filtro. La exportación MPCORB
+está pensada para importar en Cartes du Ciel (SkyChart).
+\end{itemize}
+
+\textbf{Alcance de la precisión.} Disponer de efemérides planetarias
+de alta precisión no convierte automáticamente los resultados de
+\oc\ en los de Horizons. Las condiciones iniciales, el modelo de fuerzas,
+la dinámica no modelada y la orientación terrestre también intervienen.
+En especial, los acercamientos fuertes a la Tierra y las órbitas mal
+determinadas requieren cautela. La concordancia entre dos integradores
+no mide el error orbital respecto de observaciones reales.
+
+\clearpage
+\chapter{Efemérides: interfaz gráfica}
+
+\section{Abrir la ventana}
+
+Con el entorno y los datos preparados, ejecute desde la raíz del
+proyecto:
+\begin{verbatim}
+conda activate ciencia
+python gui_efemerides.py
+\end{verbatim}
+La ventana reúne las entradas en cinco grupos. En el ejemplo se
+seleccionan Ceres y Apophis, con una fecha de inicio común. Es posible
+dejar abierta una ventana de resultados y efectuar después otro cálculo.
+
+\captura{efemerides.png}{.93}{Ventana de Efemérides: fechas UTC, método,
+observatorio, salidas y objetos.}
+
+\section{Épocas de las efemérides}
+
+\begin{campos}
+\campo{Fecha y Hora}{Instante de inicio en UTC. Use el calendario
+o escriba la fecha y hora. \ui{Ahora (UTC)} recupera la hora actual.
+No introduzca la hora civil local sin convertirla a UTC.}
+\campo{Separación}{Intervalo positivo entre fechas de salida. No es
+el paso interno del integrador.}
+\campo{Cantidad}{Número de fechas, incluida la inicial. Con cantidad
+1 se obtiene una única posición.}
+\campo{Unidades de tiempo}{Segundos, minutos, horas, días o años
+julianos de 365,25 días. Por ejemplo, separación 15 minutos y cantidad
+9 genera dos horas de efemérides, desde la primera hasta la última.}
+\end{campos}
+
+\section{Método de integración}
+
+\begin{campos}
+\campo{Método}{Colocación adaptativa (predeterminado) o DOP853
+(SciPy). Ambos integran el mismo modelo de fuerzas y ajustan el paso
+internamente.}
+\campo{Orden}{Parámetro de la colocación, entre 4 y 16; valor
+inicial 12. Controla el número de nodos y el grado del polinomio.
+No es una garantía de exactitud de la órbita.}
+\campo{Tolerancia $10^{-k}$}{Exponente $k$ del parámetro de
+adaptación; inicialmente $k=21$. No expresa un error global
+de $10^{-21}$ UA.}
+\campo{Iteraciones mín.}{Al menos este número de iteraciones de
+punto fijo por intento de paso (2 por defecto). El método comprueba
+además la convergencia.}
+\campo{\texttt{rtol} y \texttt{atol}}{En DOP853, los exponentes de
+tolerancia relativa y absoluta: $10^{-12}$ y $10^{-14}$ inicialmente
+(en unidades internas para la absoluta).}
+\campo{Paso máx. (d)}{Límite del paso de DOP853 en días, inicialmente
+5. No cambia el intervalo entre filas de la efeméride.}
+\campo{$J_2$ terrestre}{Incluye la contribución del achatamiento
+terrestre a la aceleración del asteroide. Activada por defecto.}
+\campo{Relatividad solar 1PN}{Añade la corrección relativista solar
+dependiente de posición y velocidad. Activada por defecto.}
+\end{campos}
+
+Para planificar observaciones, comience con los valores predeterminados.
+Para estudiar la sensibilidad numérica, compare métodos manteniendo
+idénticas las condiciones iniciales y las fuerzas. Las correcciones
+$J_2$ y 1PN pueden desactivarse para estudiar su contribución, no para
+suponer que un modelo simplificado es más preciso.
+
+\section{Observatorio y opciones de salida}
+
+Seleccione \ui{Datos observacionales} para obtener las direcciones
+y demás cantidades vistas desde un observador. Hay tres modalidades:
+\begin{itemize}
+\item \ui{Geocentro}: receptor en el centro de la Tierra (equivalente
+a 500); no hay horizonte local ni ángulo horario.
+\item \ui{Código MPC}: código de tres caracteres de un sitio con
+constantes de paralaje publicadas. El valor inicial I20 corresponde al
+Observatorio Astronómico Salvador, Río Cuarto; sustitúyalo por su sitio.
+\item \ui{Coordenadas manuales}: latitud y longitud geodésicas WGS84
+en grados, longitud positiva hacia el este (negativa al oeste) y
+elevación en metros sobre el elipsoide.
+\end{itemize}
+
+Además de la tabla observacional se puede marcar cualquiera de los
+marcos cartesianos:
+\begin{campos}
+\campo{Baricéntrico eclíptico J2000}{Origen en el baricentro del
+Sistema Solar, ejes eclípticos de referencia J2000.}
+\campo{Baricéntrico ICRF}{Mismo origen, ejes ecuatoriales ICRF.}
+\campo{Heliocéntrico eclíptico J2000}{Origen en el Sol, ejes
+eclípticos de referencia J2000.}
+\campo{Heliocéntrico ICRF}{Origen en el Sol, ejes ICRF.}
+\campo{Heliocéntrico rotante}{Origen en el Sol; el planeta que
+se elija en el desplegable permanece sobre el semieje $+X$.
+Las distancias no se reescalan; la velocidad es la derivada de las
+coordenadas en ese marco, no sólo una proyección inercial.}
+\end{campos}
+
+Es posible seleccionar varios marcos simultáneamente sin repetir la
+integración. Para obtener sólo el Sol, los planetas, la Luna y Plutón,
+desmarque Datos observacionales, elija al menos un marco y deje vacío
+el campo de objetos: se leen los estados de JPL sin integrar asteroides.
+Para Marte, los planetas exteriores y Plutón se muestran los baricentros
+de sus sistemas, con las masas correspondientes.
+
+\section{Objetos, catálogo y cálculo}
+
+\begin{campos}
+\campo{Tipo}{Asteroides (MPCORB) o Cometas (JPL SBDB por defecto). Cambia el catálogo y los identificadores.}
+\campo{Objeto/s}{Número MPC (por ejemplo, \texttt{1} o
+\texttt{99942}), nombre exacto (\texttt{Ceres}), designación
+provisional (\texttt{2026 YN}) o código compacto MPC
+(\texttt{K26Y00N}, sensible a mayúsculas y minúsculas). Separe los
+objetos con comas.}
+\campo{\texttt{*}}{Todos los objetos de un catálogo preparado.
+En general se usa sobre un subconjunto pequeño guardado con Filtro,
+no sobre el MPCORB completo.}
+\campo{Catálogo}{Ruta al NPY, Parquet o MAT histórico. El último
+se utiliza para buscar por número. Puede elegir el archivo con
+\ui{Archivo\ldots}.}
+\campo{JPL}{Ruta al archivo SPK, habitualmente
+\texttt{datos/de440s.bsp}.}
+\campo{Obtener efemérides}{Lanza el cálculo local en segundo plano
+y abre las ventanas de resultados según las salidas seleccionadas.}
+\campo{Incertidumbre\ldots}{Abre el diálogo de covarianza JPL
+para un único asteroide (capítulo~\ref{sec:incertidumbre}). No disponible aún para cometas.}
+\end{campos}
+
+\textbf{Lotes.} El programa agrupa automáticamente los objetos por
+época osculadora e integra cada grupo de forma vectorizada, tanto hacia
+el futuro como hacia el pasado. No es necesario que las épocas coincidan.
+El límite actual
+es 100.000 filas objeto--fecha por cálculo; para salidas cartesianas,
+1.000.000 de filas sumando los marcos seleccionados.
+
+\paragraph{Ejemplo.} Para planificar un seguimiento de Ceres desde
+I20 durante dos horas, escriba \texttt{1}, indique una fecha inicial
+UTC, separación 15 minutos, cantidad 9 y Datos observacionales.
+Pulse Obtener efemérides y examine altura, magnitud y movimiento antes
+de elegir las exposiciones. Elija su propio código de observatorio
+si observa desde otro sitio.
+
+\section{Cometas: de la selección a las efemérides}
+
+La planificación cometaria de MATLAB se recupera a partir de
+\texttt{base\_com.m} y \texttt{plancometas.m}. Desde Configuración,
+descargue el catálogo de cometas JPL. En Efemérides elija \ui{Cometas}
+en Tipo. Escriba, por ejemplo, \texttt{12P} (Pons--Brooks),
+\texttt{2P} (Encke) o \texttt{3I/ATLAS}. Puede separar varios
+objetos con comas y solicitar las mismas salidas observacionales
+y cartesianas que para asteroides. El catálogo incluye también
+objetos con designaciones A e I; respete la designación publicada.
+
+Los elementos cometarios describen la distancia de perihelio $q$,
+la excentricidad $e$, instante de perihelio y orientación orbital.
+Se admiten elipses ($e<1$), parábolas ($e=1$) e hipérbolas ($e>1$).
+Cada órbita se inicia en su época osculadora publicada, no en una
+época arbitraria; si falta esa fecha se usa el perihelio y se avisa.
+El integrador elegido emplea el mismo modelo de fuerzas de
+las efemérides de asteroides. La agrupación de épocas está automatizada.
+
+\textbf{Magnitud m1.} Es la magnitud total estimada del cometa, incluida
+la coma; no equivale al brillo de una estrella puntual ni garantiza
+su detectabilidad. El brillo real puede variar por actividad,
+estallidos, tamaño de apertura o condiciones de observación.
+Los valores faltantes quedan vacíos. En una carta estelar se marca
+la posición y el movimiento nominal, sin simular la coma.
+
+\textbf{Catálogo cometario local.} Por defecto se usa
+\texttt{datos/cometas\_jpl.npy}, preparado en Configuración a partir de
+SBDB (Small-Body Database). Contiene 4099 registros en la edición
+probada del 31/12/2026, incluidos objetos históricos, perdidos y
+fragmentos. No todos corresponden a ajustes realizados por JPL;
+la referencia de cada órbita identifica su procedencia.
+El directorio de datos conserva la respuesta masiva original y las
+leyes de actividad descargadas durante la actualización.
+No se consulta SBDB al calcular una efeméride. Para comparar con
+MPC, elija explícitamente su catálogo local \texttt{datos/cometas.npy}
+mediante el botón Archivo del campo Catálogo. No se cambia de
+fuente automáticamente ni se mezclan elementos de diferentes ajustes.
+Los resultados y el CSV indican la fuente, referencia, época,
+escala temporal y estado del modelo dinámico utilizado.
+
+\textbf{Desgasificación (Marsden).} Se activa cuando la solución
+JPL contiene parámetros no nulos y se verificó su ley de actividad durante la actualización. La casilla permite desactivarla y
+comparar los dos modelos con los mismos elementos orbitales. No se
+mezclan coeficientes JPL con los elementos MPC, pues se ajustaron
+conjuntamente; CometEls no los incluye. Se admiten leyes generalizadas
+y un retraso de actividad DT (aproximado por la cónica osculadora
+instantánea, véase apéndice 2). SBDB Query suministra los coeficientes
+$A_i$ y DT, pero no todas las constantes de la ley de actividad
+generalizada. El actualizador obtiene esos valores adicionales,
+comprueba que pertenecen al mismo ajuste y los incorpora al catálogo.
+Si una descarga queda incompleta o la ley no es compatible, se
+indica que está pendiente y se calcula sólo con gravedad; no se
+supone una ley estándar sin verificar ni se realizan consultas ocultas.
+Las posiciones se integran localmente.
+No se modelan todavía fragmentación, presión de radiación separada
+sobre el núcleo ni regiones de incertidumbre cometarias.
+
+\textbf{Contraste con Horizons.} El 31/12/2026, 03:00 UTC,
+desde geocentro, se compararon tres alternativas:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Cometa & MPC & JPL sin NG & JPL con NG \\
+\midrule
+2P/Encke & $0,3645''$ & $0,0147''$ & $0,00282''$\\
+12P/Pons--Brooks & $4,7727''$ & $0,000087''$ & $0,000087''$\\
+3I/ATLAS & $5,1926''$ & $0,00265''$ & $0,0000014''$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Se trata de diferencias nominales respecto a la referencia, no
+errores observacionales garantizados. JPL es la fuente recomendada
+para cometas porque en estos tres experimentos sus condiciones
+iniciales, conservadas a precisión completa y con su propia época
+osculadora, produjeron efemérides más próximas a Horizons; además,
+permite incluir modelos no gravitatorios ajustados conjuntamente con
+los elementos. La comparación con Horizons favorece naturalmente
+las soluciones del mismo proveedor y no demuestra que JPL sea
+siempre más exacto frente a observaciones independientes. Tampoco
+implica que una órbita con época más reciente sea necesariamente
+mejor: importan el ajuste astrométrico y las fuerzas modeladas. JPL no ajustó coeficientes NG
+en la solución de 12P; para 3I publicó una ley inversa al cuadrado
+con retraso de 28,47 días. El cambio de condiciones iniciales
+explica gran parte de la discrepancia anterior; la desgasificación
+también mejora la comparación de los cometas activos. Fuentes:
+\url{https://www.minorplanetcenter.net/iau/MPCORB/CometEls.txt},
+\url{https://ssd-api.jpl.nasa.gov/doc/sbdb.html} y\newline\url{https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html}.
+En objetos activos o épocas alejadas conviene contrastar con Horizons.
+
+\textbf{Contraste con el propio MPC.} Para separar las diferencias
+entre soluciones orbitales de las del cálculo dinámico, se comparó
+también \oc\ con Minor Planet Ephemeris Service (MPES), desde
+el geocentro, en cinco fechas entre el 31/12/2026 y el 1/3/2027.
+Partiendo del catálogo CometEls local, las separaciones angulares RMS
+fueron $1{,}08''$ (2P), $0{,}58''$ (12P) y $2{,}70''$ (3I).
+Al utilizar los elementos impresos por MPES, la separación RMS
+de 3I se redujo a $0{,}57''$; la referencia de ajuste era distinta.
+La resolución de las coordenadas publicadas por MPES (0,1 segundos
+de tiempo en AR y $1''$ en DE) limita esta comparación. Por tanto,
+la discrepancia anterior de 12P respecto a Horizons no debe
+atribuirse exclusivamente al modelo dinámico de \oc.
+Este ensayo no demuestra que un catálogo sea intrínsecamente
+más preciso que otro.
+El código y las referencias de la prueba se conservan en el
+directorio de desarrollo del proyecto.
+
+\textbf{Experimento de larga duración: 12P/Pons--Brooks hasta 2100.}
+En una prueba realizada por el autor desde la interfaz de Efemérides
+se seleccionó 12P/Pons--Brooks, el observatorio I20 (Observatorio
+Astronómico Salvador, Río Cuarto), el catálogo local JPL SBDB
+y el método de colocación adaptativa, con DE440/DE440s, masas
+puntuales, $J_2$ terrestre y relatividad solar de primer orden.
+La solución de 12P del catálogo local de esa edición es JPL K242/85,
+con época osculadora 24/09/2023 TDB y sin coeficientes de
+desgasificación. La integración hasta el 1/1/2100 abarca unos
+76,27 años, es decir, aproximadamente una revolución cometaria.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Coordenada al 1/1/2100, 00:00 UTC & Horizons & \oc \\
+\midrule
+AR (h m s) & $17\,00\,20{,}37$ & $17\,00\,20{,}37$ \\
+DE ($^\circ\,{}'\,{}''$) & $-26\,04\,30{,}1$ & $-26\,04\,30{,}12$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La ascensión recta coincide a la resolución mostrada y la
+declinación de \oc\ redondeada a una décima de segundo de arco
+coincide con la de Horizons. La captura de la prueba registra un
+tiempo de ejecución de 49,99 s para un objeto y diez fechas;
+sólo se documenta aquí la comparación de la primera fila visible.
+El equipo de ejecución no está especificado. Esta es una validación
+numérica nominal de largo plazo, no una certificación de la posición
+real del cometa en 2100. Las predicciones dependen de las condiciones
+iniciales, las fuerzas incluidas y las convenciones temporales y
+topocéntricas (en particular, la orientación terrestre y los desfases
+futuros entre UTC y las escalas dinámicas no se conocen de forma exacta).
+Al repetir la comparación se deben usar el mismo observatorio,
+las mismas fechas y las coordenadas astrométricas en ambos servicios.
+
+
+\section{Tabla de resultados observacionales}
+
+Cada fila identifica un objeto y una fecha. Desplace la tabla
+horizontalmente para ver todas las columnas. AR y DE se muestran en
+sexagesimal; al exportar CSV, AR es decimal en horas y DE en grados.
+
+\begin{campos}
+\campo{Objeto; Fecha y hora UTC}{Identificación del asteroide
+y fecha de recepción de la luz.}
+\campo{AR; DE}{Ascensión recta y declinación astrométricas ICRF.
+AR en horas, minutos y segundos; DE en grados, minutos y segundos
+de arco.}
+\campo{Mag V}{Magnitud visual estimada mediante el modelo H-G.
+Falta si no se dispone de parámetros fotométricos válidos.}
+\campo{Mag m1}{Magnitud total estimada para cometas, incluida la coma; no equivale a V.}
+\campo{Delta (UA)}{Distancia entre observador y objeto en la
+emisión, corregida por tiempo de luz.}
+\campo{Mov ($\arcsec$/min)}{Desplazamiento angular durante el
+minuto siguiente a la fecha de la fila.}
+\campo{PA ($^\circ$)}{Ángulo de posición del movimiento desde
+norte celeste hacia este. Indefinido si no hay movimiento.}
+\campo{Alt; Az ($^\circ$)}{Altura geométrica sobre el horizonte
+y azimut desde norte hacia este. Sólo para un sitio terrestre.}
+\campo{El. Luna; Alt. Luna}{Separación objeto--Luna y altura lunar,
+ambas en grados. La altura requiere observatorio.}
+\campo{Ilum. Luna}{Fracción iluminada de la Luna, entre 0 y 1.}
+\campo{El. Sol; Alt. Sol}{Elongación solar y altura solar, en
+grados. Útiles para evaluar la separación del Sol y la oscuridad
+del cielo.}
+\campo{Fase ($^\circ$)}{Ángulo Sol--asteroide--observador.}
+\campo{AH (h)}{Ángulo horario en horas, positivo hacia el oeste;
+sólo para sitio terrestre.}
+\campo{Semiejes 1$\sigma$; PA elipse}{Columnas adicionales del
+cálculo de incertidumbre lineal: semiejes en segundos de arco y
+orientación (norte hacia este, módulo 180 grados).}
+\end{campos}
+
+Las coordenadas son astrométricas, con paralaje topocéntrico y
+tiempo de luz, pero sin aberración ni deflexión gravitatoria. Las
+alturas son geométricas, sin refracción. Los avisos de cálculo
+(ASTROPY/ERFA, escala temporal, orientación terrestre y modelo de
+incertidumbre) se pueden consultar cuando el botón correspondiente
+está disponible. No use los resultados cerca del Sol sin procedimientos
+observacionales de seguridad independientes.
+
+\paragraph{Tiempo de exposición.}
+Con seguimiento sideral y movimiento de $2\arcsec$/min, una traza
+tolerable de $1\arcsec$ corresponde a unos 30 s de exposición.
+Para una cámara de escala $s$ segundos de arco por píxel y una
+traza de $p$ píxeles, la duración máxima aproximada en segundos es
+$60sp/\mathrm{Mov}$. Los criterios fotométricos y de saturación son
+independientes.
+
+\paragraph{Acciones.}
+Pulse \ui{Exportar CSV\ldots} para guardar la tabla.
+Seleccione una fila y pulse \ui{Carta estelar / CCD\ldots} para
+abrir la carta centrada en esa posición y fecha. Cuando se ha
+calculado una incertidumbre aparecen además los botones de visualización
+y exportación descritos en la sección siguiente.
+
+\section{Resultados cartesianos}
+
+Cada marco seleccionado abre una tabla de cuerpos y fechas con
+$X,Y,Z$ y $V_X,V_Y,V_Z$. Las posiciones se expresan en UA y las
+velocidades en UA por día TDB; las fechas se muestran en UTC.
+Son estados geométricos simultáneos, sin tiempo de luz.
+\ui{Exportar CSV\ldots} produce una tabla; \ui{Exportar NPZ\ldots}
+conserva las matrices por época, cuerpo y coordenada, con los
+nombres y las fechas (incluido JD TDB en dos partes).
+
+Por ejemplo, para estudiar un candidato a troyano de la Tierra,
+seleccione el objeto, un intervalo de observación suficientemente
+largo, \ui{Heliocéntrico rotante} y el planeta Tierra. Exporte el
+NPZ y grafique $X,Y$ para estudiar el movimiento relativo. No confunda
+un marco rotante con un marco normalizado a distancia planetaria uno.
+
+\chapter{Incertidumbre orbital y recuperación}
+\label{sec:incertidumbre}
+
+Una buena órbita nominal no describe por sí sola la región que debe
+explorarse. La covarianza orbital resume la incertidumbre local de la
+solución y las correlaciones entre sus parámetros. Para obtener una
+región celeste, hay que propagar esa incertidumbre hasta la fecha y
+el observador elegidos.
+
+\section{Configuración del cálculo}
+
+Desde Efemérides, ajuste fechas, observatorio, modelo e integrador.
+Pulse \ui{Incertidumbre\ldots}. El diálogo utiliza la Small-Body
+Database (SBDB) de JPL, no el catálogo MPCORB, para obtener la
+órbita nominal y la matriz de covarianza de una misma solución.
+La primera consulta requiere Internet: se guarda automáticamente la
+respuesta completa del JPL, incluyendo los elementos nominales, la
+época TDB, la matriz con sus etiquetas y unidades, y el identificador
+de la solución. En consultas posteriores al mismo objeto se utiliza
+esa respuesta sin conexión. Tanto la propagación lineal como el
+muestreo y la integración de clones son cálculos locales de \texttt{orbit\_calc}.
+
+\begin{campos}
+\campo{Asteroide (uno solo)}{Número, nombre o designación de un
+objeto identificable en SBDB.}
+\campo{Proveedor}{JPL SBDB. La covarianza tiene la época publicada
+por JPL (TDB); el usuario no pide una covarianza en una época arbitraria.}
+\campo{Método}{Propagación lineal (elipse), predeterminada, o
+Monte Carlo (clones cartesianos).}
+\campo{Cantidad de clones}{Sólo para Monte Carlo; cantidad de
+órbitas alternativas aleatorias, además del nominal. El valor inicial
+es 1000 si el número de fechas lo permite.}
+\campo{Semilla aleatoria}{Sólo para Monte Carlo. Misma semilla,
+solución y parámetros producen la misma muestra inicial.}
+\campo{Actualizar solución desde JPL}{Desmarcado por defecto. Marque
+esta opción si desea buscar una solución más reciente; requiere
+Internet. Si la consulta falla, se conserva la solución anterior.
+Desmarque la opción para volver a utilizarla. Los resultados indican
+el identificador de la solución, su época y la fecha de descarga UTC.}
+\end{campos}
+
+\section{Elegir e interpretar el método}
+
+\begin{description}
+\item[Propagación lineal.] Apropiada para una distribución local
+suficientemente pequeña y un flujo aproximadamente lineal. La tabla
+muestra la posición nominal y semiejes de la covarianza proyectada
+al cielo ($1\sigma$). No se generan clones aleatorios. El contorno
+gráfico de $3\sigma$ permite estimar la elongación y orientación.
+Límite actual: 4000 fechas.
+\item[Monte Carlo.] Se generan estados cartesianos correlacionados,
+en la época de la covarianza JPL, y se integra cada uno con el flujo no
+lineal. La primera órbita es el nominal; las restantes son muestras.
+Se pueden visualizar formas alargadas, curvadas o asimétricas.
+El número de fechas multiplicado por el número de clones más uno
+no debe superar 100.000.
+\end{description}
+
+La solución JPL puede no estar referida a la misma época que MPCORB.
+No se mezclan el nominal de uno con la covarianza del otro. Cuando el
+arco publicado está disponible se informa su intervalo; una época
+de covarianza alejada del arco es una razón para desconfiar de la
+aproximación gaussiana. El modelo no realiza un nuevo ajuste de
+observaciones ni garantiza cobertura en órbitas de arco muy corto.
+Si se incluyen parámetros dinámicos adicionales en la solución JPL,
+la versión actual propaga sólo la covarianza orbital de seis dimensiones.
+En el apéndice~2 se explican los dos algoritmos.
+
+\section{Visualización y exportación}
+
+En la tabla, seleccione una fecha y abra \ui{Región de incertidumbre\ldots}
+o \ui{Nube de clones\ldots}. Cambie la fecha desde el desplegable del
+gráfico. Los ejes son desplazamientos respecto del nominal hacia el
+este y el norte; este se muestra hacia la izquierda. En Monte Carlo
+se informan mediana, percentil 95 y máximo de las separaciones
+esféricas de las muestras, no garantías de cobertura.
+
+\captura{incertidumbre.png}{.76}{Ejemplo reproducible de propagación
+lineal del objeto 2026 YU2 desde una solución JPL guardada el 29/12/2026,
+para I20 el 2/1/2027 a las 03:00 UTC. La elipse es una aproximación local.}
+
+Las cartas Gaia pueden superponer el contorno o los clones. No se
+simulan los clones como fuentes luminosas adicionales: sólo representan
+posibles posiciones. \ui{Exportar covarianzas NPZ\ldots} conserva
+matrices celestes, época y datos de la solución; \ui{Exportar clones
+NPZ\ldots} conserva también los estados y pesos de las muestras, la
+semilla y la identificación de la solución. En ambos casos se conserva
+el JSON original. El CSV exporta la tabla y la identificación del método.
+
+Una región mayor que el campo de su cámara requiere planificar
+varios apuntados. Consulte una vista panorámica antes de restringirse
+a una carta de tamaño pequeño; el nominal no es necesariamente el
+centro de una distribución no lineal.
+
+\clearpage
+\chapter{Cartas estelares y simulación CCD}
+
+Seleccione una fila observacional en Efemérides y pulse
+\ui{Carta estelar / CCD\ldots}. El centro de la carta es la posición
+astrométrica ICRF de esa fila. La aplicación consulta el catálogo
+Gaia DR3, propaga las estrellas a la fecha y simula una imagen CCD
+con el asteroide (cuando su magnitud está disponible) y un retículo
+de identificación. No es una fotografía real.
+
+\section{Campo y cámara}
+
+\begin{campos}
+\campo{Ancho; Alto (arcmin)}{Dimensiones angulares del campo en
+minutos de arco. Por defecto, $20\arcmin\times20\arcmin$. Ajuste
+el campo al instrumento; amplíelo cuando la región de incertidumbre
+sea extensa.}
+\campo{Píxeles X; Píxeles Y}{Dimensiones del sensor simulado, por
+defecto $1024\times1024$.}
+\campo{PA del eje Y ($^\circ$)}{Orientación del eje vertical de la
+cámara desde norte hacia este. Con 0 grados, norte arriba y este
+a la izquierda.}
+\campo{Reflejar horizontalmente}{Invierte el eje horizontal de
+la imagen para adaptarla a la orientación óptica del equipo.}
+\campo{Gaia G límite}{Magnitud G máxima del catálogo consultado.
+18 por defecto; un valor mayor incluye estrellas más débiles.
+Si el campo supera el límite de 50.000 fuentes, reduzca campo
+o profundidad.}
+\campo{Escala}{Escala horizontal y vertical en segundos de
+arco por píxel, derivada del campo y las dimensiones del sensor.}
+\end{campos}
+
+\section{Movimiento y planificación}
+
+\begin{campos}
+\campo{Flecha de movimiento}{Muestra la dirección prevista a
+partir de la velocidad angular y el PA de la fila seleccionada.}
+\campo{Intervalo (min)}{Tiempo futuro representado por la flecha
+(30 minutos por defecto). Se usa una extrapolación local, válida
+cuando el movimiento cambia poco. Si el tramo sale del campo se
+recorta; para desplazamientos muy pequeños puede mostrarse sólo
+la dirección sin escala.}
+\campo{Radio de alerta ($\arcsec$)}{Separación angular por debajo
+de la cual se destacan estrellas cercanas al tramo visible
+(6 segundos de arco inicialmente). Los rombos señalan posibles
+conflictos; el estado de la ventana informa la aproximación mínima
+y el tiempo estimado.}
+\end{campos}
+
+La proximidad a una estrella puede impedir medir bien la posición o
+la magnitud del asteroide. Para NEO rápidos, conviene calcular
+efemérides con pasos cortos y comprobar varias cartas: una recta
+extrapolada no describe una trayectoria acelerada arbitrariamente.
+
+\section{Representación y parámetros de la CCD}
+
+\begin{campos}
+\campo{Marcador del asteroide}{Tamaño del retículo en puntos de
+pantalla (43 pt por defecto). Es una ayuda gráfica y no modifica
+la matriz FITS.}
+\campo{Otros objetos / posiciones alternativas / elipse}{La
+casilla se adapta a la clase de resultados: objetos de la
+misma fecha, clones o contorno $3\sigma$ de la incertidumbre
+lineal. Está activada inicialmente.}
+\campo{Posiciones del objeto en otras fechas}{Superpone
+posiciones provistas por las demás filas de la efeméride.
+Activada inicialmente.}
+\campo{FWHM (arcsec)}{Anchura a media altura de la PSF gaussiana,
+en segundos de arco. Predeterminado: 5. Controla la extensión
+aparente de las estrellas simuladas.}
+\campo{Electrones de una estrella G=15}{Flujo total de referencia
+para una fuente de magnitud G=15: 100.007 electrones por defecto.
+Representa una exposición idealizada; las restantes magnitudes
+se convierten por la ley logarítmica de flujos.}
+\campo{Fondo (e$^-$/píxel)}{Nivel uniforme del cielo, inicialmente
+80 electrones/píxel.}
+\campo{Lectura RMS (e$^-$)}{Desviación estándar del ruido
+electrónico de lectura, inicialmente 6 electrones/píxel.}
+\campo{Ruido de Poisson y de lectura}{Añade muestreo de Poisson
+del fondo y de las fuentes y ruido de lectura gaussiano.
+Activado inicialmente.}
+\campo{Semilla}{Entero para reproducir el ruido. Valor inicial 1.}
+\campo{Perfil de CCD ruidosa}{Ajuste alternativo de baja señal,
+con FWHM 4 segundos de arco, referencia 600 electrones, fondo
+80 y lectura 15. Todos los parámetros siguen siendo editables.}
+\end{campos}
+
+Si la magnitud V del asteroide no está disponible, se representa el
+retículo pero no se simula un flujo arbitrario. La simulación toma
+V aproximadamente igual a G para el asteroide. No incluye saturación,
+respuesta espectral, corriente oscura, traza durante la exposición
+ni defectos del detector; sus parámetros no son una calibración física
+de su cámara. La carta ayuda a reconocer el campo y no sustituye una
+imagen observada y resuelta astrométricamente.
+
+\section{Catálogo Gaia DR3, generación y exportación}
+
+\begin{itemize}
+\item \ui{Generar / actualizar}: realiza la consulta en segundo plano,
+simula la imagen y dibuja retículos, trayectoria y regiones alternativas.
+Se reutiliza la región descargada cuando cubre íntegramente el cono
+y la magnitud límite requeridos.
+\item Fuentes en línea, en este orden: GAVO DR3 Lite (contiene las columnas
+astrométricas necesarias), VizieR IDIA (Sudáfrica,
+\texttt{I/355/gaiadr3}), Gaia Archive de ESA y ARI Heidelberg. Se intenta cada servidor una sola vez, con un
+presupuesto aproximado de 40 s para la red; una lectura en curso puede
+prolongarlo. Si el campo ampliado supera el límite de fuentes, se
+consulta el campo exacto. Si todos fallan, pruebe más tarde o
+importe un CSV. No se requiere Internet cuando la caché cubre el campo.
+\item \ui{Usar CSV local\ldots}: seleccione un catálogo Gaia
+previamente guardado. \ui{Copiar consulta ADQL} copia una consulta
+para ejecutar en el Gaia Archive de ESA. Se requieren las columnas
+\texttt{source\_id, ra, dec, ref\_epoch, pmra, pmdec, parallax,}
+\texttt{phot\_g\_mean\_mag}. En un CSV importado el programa no
+certifica la cobertura: compruebe que corresponda a toda la región.
+\item Explore el campo con la rueda del ratón y las herramientas de
+zoom, desplazamiento y retorno al campo completo. El zoom no vuelve
+a consultar Gaia.
+\item \ui{Exportar PNG\ldots}: guarda la representación con símbolos,
+flechas y anotaciones. \ui{Exportar FITS\ldots}: guarda la imagen
+sintética en electrones, sin símbolos, con WCS y parámetros de la CCD.
+\end{itemize}
+
+\IfFileExists{figuras/carta_ccd.png}{%
+\captura{carta_ccd.png}{1}{Carta CCD de ejemplo con una región Gaia
+descargada, posición nominal y elipse de incertidumbre de 2026 YU2.
+La imagen es simulada.}}{}
+
+\chapter{Filtro: selección de objetivos de observación}
+\label{sec:filtro}
+
+Filtro permite buscar candidatos en MPCORB por criterios astronómicos,
+dinámicos y observacionales. Puede localizar objetos brillantes y
+bien situados, seleccionar una clase dinámica o identificar asteroides
+de una sola oposición cuya recuperación aportaría un arco más largo.
+El programa realiza una preselección vectorizada por bloques del
+catálogo; sólo para los candidatos calcula, si se solicita, un cielo
+aproximado mediante órbitas keplerianas y DE440/DE440s.
+
+\section{Abrir y configurar la búsqueda}
+
+\begin{verbatim}
+conda activate ciencia
+python gui_filtro.py
+\end{verbatim}
+
+Seleccione el catálogo (NPY, Parquet, DAT o DAT.GZ), el kernel JPL y
+la fecha y hora UTC. \ui{Ahora} toma la hora actual. Con
+\ui{Filtrar posiciones en el cielo (cribado kepleriano)} marcado
+se activan los criterios de cielo y sitio; si se desmarca, sólo se
+aplican los criterios del catálogo y no hace falta el kernel.
+
+Cada rango activable dispone de una casilla y dos límites. Marque
+la casilla para aplicarlo. Un extremo vacío significa sin cota
+en ese sentido; debe indicarse al menos un extremo. Las cotas son
+inclusivas. Los criterios activos se combinan por intersección.
+El cribado kepleriano no integra perturbaciones y puede fallar
+con NEO, encuentros cercanos, objetos perdidos o fechas lejanas.
+Conviene ampliar o desactivar las cotas de cielo y luego refinar
+con Efemérides y una solución orbital adecuada.
+
+\section{Pestaña Cielo y observatorio}
+
+\captura{filtro_cielo.png}{.84}{Filtro de asteroides con los valores
+iniciales de la pestaña Cielo y observatorio.}
+
+\begin{campos}
+\campo{Observador}{Geocentro (500), código MPC o coordenadas
+manuales (latitud, longitud este-positiva y elevación). Inicial:
+I20. Las cotas de altura requieren sitio terrestre.}
+\campo{Ascensión recta (h)}{Intervalo de AR, en horas decimales
+o sexagesimales. Por ejemplo, \texttt{23 00 00} a
+\texttt{02 00 00} cruza las 0 h. Inicial: 0--24 h.}
+\campo{Declinación ($^\circ$)}{Intervalo en grados decimales o
+sexagesimales, inicialmente $-90$ a $+90$ grados.}
+\campo{Mag V máxima}{Límite de magnitud estimada mediante H-G
+(20 por defecto). Vacío: sin límite; si se aplica, quedan
+excluidos los objetos sin magnitud calculable.}
+\campo{Elongación solar mínima}{Separación respecto del Sol,
+inicialmente 60 grados.}
+\campo{Elongación lunar mínima}{Separación respecto de la Luna,
+inicialmente 0 grados.}
+\campo{Altura mínima del objeto}{Cota inferior de altura
+geométrica. Ejemplo: 20 grados; vacío: sin cota.}
+\campo{Altura máxima del Sol}{Cota superior de altura solar,
+por ejemplo $-12$ grados para crepúsculo náutico o $-18$
+para astronómico; vacío: sin cota.}
+\campo{Distancia al observador}{Rango activable en UA.}
+\campo{Movimiento ($\arcsec$/min)}{Rango activable de
+velocidad angular sobre el cielo.}
+\campo{Escala de cámara; Traza máxima}{Escala en segundos
+de arco/píxel (1,2 por defecto) y arrastre tolerado en píxeles
+(1 por defecto). Determinan la exposición máxima aproximada
+sin seguimiento del objeto que muestra el resultado. No son
+un filtro adicional sobre la exposición.}
+\end{campos}
+
+\section{Pestaña Catálogo y recuperación}
+
+\captura{filtro_catalogo.png}{.78}{Pestaña Catálogo y recuperación:
+clasificación e historial astrométrico; sólo se aplican los rangos
+activados.}
+
+\begin{campos}
+\campo{Clase dinámica}{Todas, NEO (clases Atira, Aten, Apollo,
+Amor, o bandera NEO), cinturón principal/sin clasificar (0),
+Atira (1), Aten (2), Apollo (3), Amor (4), cruzadores de Marte (5),
+Hungaria (6), tipo reservado (7), grupo Marte histórico (5--7),
+Hilda (8), troyanos de Júpiter (9) y objetos distantes (10).
+Dentro de la clase 10: Centauros ($5{,}2\le a<30{,}1$ UA)
+y transneptunianos ($a\ge30{,}1$ UA), aproximadamente.}
+\campo{Numeración}{Todos, numerados o sin numerar.}
+\campo{Banderas MPC}{NEO por bandera, NEO de 1 km por bandera,
+objeto de una oposición observado anteriormente, objeto numerado
+crítico y PHA (potencialmente peligroso). Son flags del MPCORB,
+no clasificaciones recalculadas por el programa.}
+\campo{Fila MPCORB}{Rango de filas originales del catálogo,
+contadas desde 1; no equivale al número del asteroide.}
+\campo{Número MPC}{Limitación por número MPC de los objetos
+numerados.}
+\campo{Oposiciones}{Número publicado de oposiciones en que se
+observó el objeto. Para recuperación de una única oposición
+active el rango 1 a 1.}
+\campo{Observaciones}{Número de observaciones asociado a la
+solución orbital.}
+\campo{Desde última observación (años)}{Edad de la última
+observación a la fecha de búsqueda, en años julianos de 365,25
+días. Permite localizar objetos que no se observan desde hace tiempo.}
+\campo{U numérico (0--9)}{Indicador de calidad/variación de
+la órbita del MPC. No expresa segundos de arco de incertidumbre
+en el cielo.}
+\campo{Arco observado (días)}{Duración del arco publicado.
+Cuando sólo se informan años inicial y final, se calcula una
+estimación histórica marcada con \texttt{\textasciitilde} en
+la tabla.}
+\campo{Incremento potencial del arco (\%)}{Cien veces los días
+desde la última observación divididos por la duración del arco.
+Mide la posible extensión del arco, no la reducción de
+incertidumbre que se lograría. Indefinido si no hay datos válidos.}
+\campo{RMS residual ($\arcsec$)}{RMS astrométrico publicado en
+MPCORB. No mide por sí solo la precisión de la posición futura.}
+\campo{U no numérico}{Selecciona sólo los registros con indicador U
+no numérico si no hay rango U activo. Si se activa también un
+rango U, se incluyen ambos grupos.}
+\campo{Sólo arcos expresados en días}{Excluye los arcos
+estimados a partir de intervalos de años.}
+\end{campos}
+
+El valor de clase 0 incluye objetos sin clasificación específica,
+no necesariamente miembros dinámicos del cinturón principal.
+Se usan los seis bits inferiores de los flags MPCORB para las clases;
+el código 1 representa Atira. Las definiciones aproximadas de
+Centauro/TNO son útiles como criterio de búsqueda, no como
+clasificación dinámica exhaustiva.
+
+\section{Pestaña Órbita y tamaño}
+
+\begin{campos}
+\campo{Semieje mayor $a$ (UA)}{Tamaño de la órbita elíptica.}
+\campo{Excentricidad $e$}{Forma de la órbita; 0 circular,
+$0\le e<1$ elíptica.}
+\campo{Inclinación ($^\circ$)}{Inclinación respecto de la
+eclíptica de referencia.}
+\campo{Perihelio $q$; Afelio $Q$ (UA)}{Distancias heliocéntricas
+mínima y máxima de la elipse osculadora.}
+\campo{Magnitud absoluta H}{Magnitud de referencia del objeto
+sin atribuirle una distancia aparente concreta.}
+\campo{Tisserand respecto de Júpiter}{Parámetro aproximado
+de clasificación dinámica, calculado con semieje de Júpiter
+de 5,204267 UA como en el programa original.}
+\campo{Diámetro estimado (km)}{Estimación por magnitud H y albedo
+supuesto, no determinación del tamaño físico.}
+\campo{Albedo supuesto para diámetro}{Fracción geométrica
+de referencia, 0,154 por defecto; cambia la estimación de
+diámetro y el criterio activo asociado.}
+\end{campos}
+
+\clearpage
+\section{Filtrar cometas}
+
+Seleccione Cometas en Tipo de cuerpo. El catálogo cambia a
+\texttt{datos/cometas\_jpl.npy} y puede elegir una clase cometaria.
+Se mantienen los criterios de Cielo y observatorio (magnitud límite,
+altura, elongaciones, movimiento, distancia, etc.). La magnitud se
+interpreta como m1 total. Se deshabilitan las pestañas exclusivamente
+asteroidales; no son aplicables a los cometas. Pulse Buscar objetivos,
+seleccione las filas interesantes y pulse \ui{Abrir selección en
+Efemérides} para integrar sus órbitas con perturbaciones. Un doble clic
+abre la ficha con los elementos, la referencia, la escala temporal
+y, para SBDB, la fecha de última observación y el estado de la ley
+de actividad. Puede exportar CSV. El catálogo JPL contiene órbitas
+históricas y cometas desaparecidos (clase D); sea prudente al
+interpretar un resultado del cribado, y compruebe que la época
+osculadora esté dentro de la cobertura del kernel DE disponible.
+A diferencia de la planificación histórica, que propagaba el lote con
+perturbaciones, este primer cribado sólo aproxima la posición por la
+cónica. Lejos de la época publicada no sustituye una efeméride perturbada.
+
+\section{Pestaña Períodos y fotometría}
+
+MP3C (Observatoire de la Côte d'Azur y University of Leicester) y
+JPL SBDB aportan períodos de rotación; ALCDEF conserva la fotometría
+temporal. Descargue las tres fuentes desde
+\ui{Configuración > Catálogos y efemérides}. Se crean tres índices
+locales NumPy y se conservan las tablas originales. MP3C descarga
+sólo los archivos de períodos y versión cuando se admiten rangos HTTP.
+También se pueden actualizar por terminal:
+\begin{verbatim}
+python actualizar_fotometria.py mp3c
+python actualizar_fotometria.py jpl
+python actualizar_fotometria.py alcdef
+\end{verbatim}
+
+\captura{filtro_fotometria.png}{.88}{Criterios de períodos publicados y cobertura ALCDEF.}
+
+\begin{campos}
+\campo{Estado del período}{Todos, con/sin período en las fuentes activas,
+o comparación de ambas fuentes. Active MP3C y JPL para seleccionar
+presencia en ambas o en sólo una de ellas.}
+\campo{Período MP3C y período JPL (h)}{Los rangos separados permiten
+seleccionar períodos según cada fuente. No se promedian períodos;
+el de JPL es sinódico y MP3C reúne determinaciones sinódicas y sidéreas.}
+\campo{U fotométrico mínimo y máximo}{Calidad del período seleccionado
+por MP3C, en la escala ordinal de 0 a 3 con variantes de signo.
+El criterio es del mismo tipo que el código U de LCDB: 1 indica
+una solución dudosa, 2 una solución probable y 3 una solución
+bien establecida. No es una desviación estándar ni un error
+en horas. Un máximo de 2, por ejemplo, ayuda a buscar períodos
+que necesitan confirmación. Al indicar un límite se excluyen
+los objetos sin U publicado; se requiere activar MP3C.
+La opción Sin requisito no aplica la cota.}
+\campo{Cobertura ALCDEF}{Presencia o ausencia de curvas de luz
+en la copia local.}
+\campo{Año de última sesión}{Año de la sesión más reciente archivada
+en ALCDEF. Permite, por ejemplo, identificar objetos que no se
+observan desde hace varios años.}
+\campo{D (grados)}{Novedad geométrica de la fecha elegida respecto
+a las curvas históricas. Es la distancia angular al PAB archivado más
+próximo. Requiere activar ALCDEF y el cálculo de cielo. Un rango con
+mínimo de 30 grados, por ejemplo, selecciona los objetos cuyo PAB
+previsto difiere al menos 30 grados de todos los registrados.}
+\end{campos}
+
+Los datos más específicos se consultan en la ficha de cada asteroide,
+sin añadir controles a esta pestaña. El número de determinaciones
+MP3C indica cuántas estimaciones individuales figuran en la copia,
+no cuántas curvas de luz independientes se publicaron.
+El U fotométrico es distinto de la incertidumbre orbital MPCORB.
+JPL no informa U en su consulta masiva. En ALCDEF, se presentan en la ficha los
+recuentos de bloques, puntos y fechas distintas de sesión;
+los grupos temporales separados por más de 180 días (no necesariamente
+oposiciones); la suma de las duraciones de los bloques, media de los
+errores positivos informados y porcentaje de puntos con tal error.
+Estos errores no son el RMS de un ajuste. No se deduplican exposiciones.
+También se muestran los extremos históricos de fase y latitud PAB,
+el arco circular de longitudes PAB y el número de bloques con PAB válido.
+
+\clearpage
+\subsubsection{Cómo usar U para elegir un programa de observación}
+
+Una curva de luz mide cómo cambia el brillo del asteroide a lo largo
+del tiempo. Al plegar varias noches según períodos de prueba pueden
+aparecer soluciones rivales: por ejemplo, 6 y 12 horas si se observaron
+sólo porciones de una curva con dos máximos por vuelta. La calidad
+fotométrica U clasifica cuán convincente es la determinación publicada.
+No representa un porcentaje de error ni una incertidumbre en horas;
+tampoco es el U orbital de MPCORB:
+
+\begin{description}
+\item[U = 0:] no se logró determinar un período fiable. La observación
+existente puede ser insuficiente.
+\item[U = 1:] determinación tentativa; el período podría ser incorrecto.
+Una nueva campaña puede cambiar sustancialmente el resultado.
+\item[U = 2:] período probable, pero quedan alternativas o cobertura
+incompleta. Es especialmente interesante intentar confirmarlo.
+\item[U = 3:] período bien establecido, con cobertura suficiente para
+distinguir las soluciones. Todavía puede ser valioso refinarlo o
+observar desde otra geometría para estudiar la forma.
+\end{description}
+Los signos $-$ y $+$ matizan la calidad de la categoría; por
+ejemplo, 2+ es superior a 2 y 2- inferior. No son barras de error.
+Una celda U vacía significa que no se dispone de una calidad
+publicada en el índice MP3C, no que sea U=0.
+
+\paragraph{Ejercicio 1: confirmar períodos dudosos.}
+Suponga que su equipo permite medir objetos hasta magnitud 16.
+Actualice MP3C y active su casilla en \ui{Períodos y fotometría}.
+Seleccione U mínimo 1 y máximo 2+ (o máximo 2 si desea descartar las
+determinaciones más seguras de esa categoría). Deje los rangos de
+período sin activar; si dispone sólo de ventanas cortas, puede
+limitarlos deliberadamente. En Cielo ponga magnitud máxima 16,
+altura mínima 25 grados y altura solar máxima apropiada para
+su cielo oscuro (por ejemplo, $-18$ grados), junto con el código
+MPC de su observatorio y una fecha UTC nocturna. Pulse Buscar objetivos.
+Examine el período y las curvas previas en la ficha de cada candidato
+y compruebe su visibilidad durante toda la sesión con Efemérides.
+Observe otras fases y varias noches separadas, no solamente un
+tramo que reproduzca la curva disponible. Compare soluciones
+alternativas en Periodos antes de anunciar una mejora.
+
+\paragraph{Ejercicio 2: buscar períodos que faltan.}
+Active MP3C y JPL, seleccione \ui{Sin período en las fuentes activas}
+y deje ambos límites de U en \ui{Sin requisito}. Si fijara un límite U,
+excluiría precisamente los objetos cuya calidad no se conoce.
+Puede añadir el criterio de cobertura ALCDEF para distinguir objetos
+con curvas archivadas de aquellos sin ellas en la copia local.
+Un resultado negativo en esas fuentes no demuestra que el objeto
+nunca haya sido estudiado: consulte su ficha y la bibliografía
+antes de iniciar una campaña.
+
+\paragraph{Ejercicio 3: obtener geometrías nuevas.}
+Si el período ya es seguro (U alto), una campaña puede seguir
+siendo muy útil para estudiar la forma y el polo. Active ALCDEF y
+pruebe un D mínimo de 15 o 30 grados, sin imponer necesariamente
+un U bajo. Si no hay candidatos visibles, reduzca el límite o
+explore otras fechas. D y U miden problemas distintos; D requiere
+datos históricos, por lo que no debe activarlo para buscar en
+forma indiscriminada objetos sin curvas previas.
+
+\paragraph{¿Qué es el PAB y por qué es interesante?}
+Imagine el asteroide iluminado por el Sol y observado desde la Tierra.
+El ángulo de fase es el que separa las direcciones hacia el Sol y
+hacia el observador vistas desde el asteroide. El PAB (del inglés
+\emph{phase angle bisector}) representa la dirección intermedia,
+orientada hacia afuera según la convención de Horizons.
+Se expresa mediante longitud y latitud eclípticas. No es la posición
+del asteroide en el cielo ni la orientación de su eje de rotación.
+Si tomamos curvas de luz desde distintas geometrías, las
+variaciones de brillo pueden aportar información complementaria
+sobre la forma y el polo de rotación.
+
+\paragraph{Cómo interpretar la cobertura.}
+La longitud es circular: 350 y 10 grados están separados sólo
+20 grados, aunque los números parezcan muy alejados.
+Supongamos tres sesiones con longitudes 350, 10 y 30 grados,
+todas a latitud cero. El arco circular mínimo que las contiene
+mide 40 grados, no 340. Las latitudes mínima y máxima son ambas
+cero: sólo se exploró una franja de la esfera. Si mañana el PAB
+tiene longitud 90 grados y latitud cero, $D=60$ grados, pues la
+sesión más próxima es la de 30 grados. En cambio, con longitud
+12 grados y latitud cero, $D=2$ grados.
+
+\paragraph{Elegir objetivos.}
+Un D grande indica una dirección poco representada en ALCDEF y
+puede ayudar a elegir objetos para inversión de forma y polo.
+No es una medida de calidad ni una garantía de ganancia
+científica: una geometría casi antipodal puede ser equivalente
+para un cuerpo simétrico, y el ángulo de fase también importa.
+Conviene considerar además brillo, altura, cobertura temporal,
+calidad de los períodos y errores fotométricos. Un D pequeño
+no impide que una nueva curva ayude a resolver el período o a
+refinarlo gracias a un intervalo temporal más extenso.
+Si no existen PAB históricos válidos, D queda vacío, no vale cero
+ni 180 grados. Se compara con los bloques archivados en la copia
+local, no con todas las observaciones que se hayan realizado.
+Si se activa el criterio D, Filtro preselecciona únicamente los objetos
+con al menos un PAB histórico válido, antes de calcular el cielo.
+Se recorre MPCORB para identificar candidatos, pero no se calculan
+posiciones de objetos sin esa información.
+La fase, PABL y PABB actuales se consultan en la ficha del objeto.
+Las fórmulas del arco circular y D se presentan en el apéndice 2.
+
+Si ya dispone de un ZIP ALCDEF anterior a esta función, puede
+reconstruir el índice con los PAB individuales sin descargarlo
+nuevamente:
+\begin{verbatim}
+python actualizar_fotometria.py alcdef --origen datos/alcdef.zip
+\end{verbatim}
+
+El cruce por número MPC o designación provisional exacta normalizada
+se hace por bloques con búsqueda vectorizada, antes del cribado de
+cielo. Los filtros orbitales y fotométricos que no dependen del instante
+se aplican primero. Los criterios de cada fuente se resuelven sobre
+su propio índice, de modo que sólo se cruzan las fuentes restantes
+para los candidatos que pasan los filtros. Las posiciones y los
+criterios dependientes de la fecha (incluyendo D) se calculan después.
+No se resuelven todos los alias. No hallar un objeto no
+demuestra que nunca se haya medido su período. Las versiones de las
+fuentes se incluyen en CSV/HTML. Se retiró LCDB como catálogo independiente.
+Fuentes: \url{https://mp3c.le.ac.uk/},
+\url{https://ssd-api.jpl.nasa.gov/}, \url{https://www.alcdef.org/}.
+La importación de series a Periodos queda pendiente.
+
+\clearpage
+\section{Resultados y paso a Efemérides}
+
+Pulse \ui{Buscar objetivos}. El progreso indica los registros
+leídos, preseleccionados y encontrados. \ui{Cancelar} permite
+interrumpir la búsqueda entre bloques. La ventana de resultados
+informa la fecha, el observador, el número de objetos y, si procede,
+las órbitas no elípticas o inválidas para el cribado.
+
+Las columnas de cielo incluyen AR, DE, V, distancia, movimiento,
+PA, altura, azimut, fase, elongaciones y alturas solar/lunar, e
+iluminación lunar (en porcentaje, a diferencia de la fracción en
+Efemérides). Se añade \ui{Exp. máx. (s)}, la exposición máxima por
+arrastre. Después de la iluminación lunar se muestran únicamente
+el U fotométrico de MP3C, D (en grados) y el porcentaje de ampliación
+potencial del arco astrométrico. Este último indica cuánto crecería
+el intervalo de tiempo entre la primera y la última observación
+si se mide el objeto en la fecha elegida. Por ejemplo, un arco de
+10 días cuya última observación fue hace 30 días crecería un
+300 por ciento, pasando a 40 días. Si el arco original se conoce
+sólo por años, el cálculo es aproximado.
+Los demás datos (incluido U orbital, número de observaciones,
+elementos, fotometría histórica y fila MPCORB) están en la ficha.
+En modo sólo catálogo se omiten las columnas de cielo y D queda vacío.
+El orden inicial del resultado de cielo es AR a partir del Sol;
+pulse un encabezado para ordenar por la columna deseada.
+Valores faltantes se muestran vacíos o indefinidos según el campo.
+
+Seleccione una o varias filas (Ctrl o Mayús).
+\begin{campos}
+\campo{Copiar códigos}{Copia las designaciones compactas MPC.}
+\campo{Abrir selección en Efemérides}{Transfiere los objetos,
+fecha y sitio a Efemérides para calcular posiciones perturbadas.
+Si se requiere un catálogo preparado (por ejemplo, desde DAT/GZ),
+o hay una selección extensa, se pide un NPY con el subconjunto
+y se usa \texttt{*}. Si las épocas son distintas, calcule grupos
+por época.}
+\campo{Exportar sólo filas seleccionadas}{Acota las exportaciones
+a las filas elegidas. Sin marcar, se exporta el resultado completo.}
+\campo{CSV; HTML}{Tabla numérica o informe autónomo legible
+en navegador, con fecha, sitio y modelo. Ambos conservan las
+columnas detalladas, aunque la tabla de pantalla sea resumida.
+AR en horas decimales y DE en grados en CSV.}
+\campo{Catálogo NPY}{Subconjunto de los registros MPCORB, con
+épocas y metadatos; apto para volver a filtrar o calcular
+efemérides.}
+\campo{MPCORB / SkyChart}{Subconjunto en formato MPCORB de
+202 columnas, preparado para importar en Cartes du Ciel
+(SkyChart). Se verificó la relectura de los registros en
+\oc; todavía no la importación en una instalación de SkyChart.}
+\end{campos}
+
+Las exportaciones respetan los registros del resultado mostrado
+o seleccionado y las épocas originales; no reajustan ni
+homogeneizan las órbitas ni sobrescriben el catálogo de origen.
+
+\paragraph{Recuperar un asteroide perdido.}
+Active Oposiciones 1--1, una cota inferior de antigüedad y un
+arco corto; desmarque el filtro de cielo si la posición es incierta.
+Ordene por ampliación potencial del arco; consulte la antigüedad en la ficha. Abra los
+candidatos en Efemérides y calcule su incertidumbre JPL antes de
+planificar los apuntados.
+
+\paragraph{Planificar una noche.} Indique el sitio y la fecha UTC,
+active el cribado con altura mínima de 25 grados, Sol bajo $-18$ grados
+y magnitud límite de su equipo. Elija la clase deseada. Refine las
+posiciones a lo largo de la noche en Efemérides: Filtro sólo evalúa
+una fecha.
+
+\section{Ficha del asteroide}
+
+Haga doble clic en una fila de resultados o seleccione una fila y
+pulse \ui{Ficha del asteroide}. El resumen local conserva todos
+los valores del resultado en tres secciones: órbita y astrometría,
+geometría y condiciones de observación, y fotometría histórica
+y períodos publicados. Una raya indica un dato faltante o no calculado. MP3C muestra las determinaciones individuales,
+calidad, tipo de período, método, autor y referencias enlazadas.
+ALCDEF enumera sesiones, filtro, observatorio, número de puntos,
+duración, error declarado y geometría PAB.
+Las pestañas JPL y SsODNet (IMCCE) consultan a petición las propiedades
+físicas y orbitales del objeto, incertidumbres y referencias, sin
+bloquear la interfaz. Las consultas no alteran los catálogos locales.
+Los enlaces abren las fuentes originales en el navegador; MP3C
+permite explorar otras propiedades de la ficha completa.
+
+\captura{ficha_asteroide.png}{.91}{Determinaciones de períodos de MP3C para (7559) Kirstinemeyer.}
+
+\clearpage
+\chapter{Periodos: análisis de curvas de luz}
+
+Periodos recupera en Python la búsqueda de períodos sinódicos a partir de
+la fotometría de un asteroide. Cada sesión puede tener un offset instrumental
+diferente (un desplazamiento aditivo en magnitud). La ventana permite combinar sesiones, explorar
+distintos períodos y comparar sus curvas plegadas.
+
+\section{Abrir la ventana y cargar sesiones}
+
+Desde la carpeta del proyecto:
+\begin{verbatim}
+conda activate ciencia
+python gui_periodos.py
+\end{verbatim}
+
+El menú \ui{Archivo} reúne las dos formas de carga, la exportación
+del candidato a CSV y el comando \ui{Cerrar}. El menú \ui{Ayuda} abre este manual. La columna izquierda
+contiene las sesiones, las incidencias y los parámetros del barrido. La
+derecha contiene los candidatos, el gráfico de RMS y la curva plegada.
+El divisor permite repartir el ancho de la ventana.
+
+\begin{campos}
+\campo{Abrir sesiones de Periodos}{Carga una selección de archivos con
+la cabecera del programa MATLAB. Por ejemplo, \texttt{I20 1 3} indica
+observatorio I20, día juliano en la columna 1 y magnitud del asteroide en
+la columna 3. La numeración empieza en 1. También lee informes
+fotométricos con tabla \texttt{GJD\_UTC MAG +/-} y pie de observador;
+conserva las incertidumbres, autores y códigos locales. No cargue
+simultáneamente una sesión de noches vinculadas y sus noches individuales.}
+\campo{Importar con columnas}{Agrega una sesión a partir de un archivo de
+fotometría. La vista previa muestra las primeras líneas. Indique las
+columnas de día juliano y magnitud, las líneas iniciales a omitir y los
+separadores de columna y decimal. El código MPC es opcional si
+no se solicitan correcciones geométricas. Con coma decimal, elija punto y coma, tabulador o espacios como
+separador de columnas.}
+\campo{Incidencias de la última carga}{Lista los archivos incompatibles
+y las repeticiones. Los archivos válidos se cargan aunque otros resulten
+incompatibles. Se omiten mediciones con el mismo sitio, fecha y magnitud,
+con tolerancias de 0,05 segundos y 0,0005 mag. Las fechas coincidentes con
+magnitudes distintas se señalan y se conservan para revisión.}
+\end{campos}
+
+Use archivos del mismo asteroide y fechas en una escala temporal
+consistente. Antes de sumar una exportación consolidada, compruebe si
+contiene mediciones de sesiones ya cargadas. Una reducción con tiempos
+corregidos puede tener fechas diferentes a las del archivo original.
+
+\section{Correcciones fotométricas y de tiempo de luz}
+
+Los archivos pueden contener mediciones sin reducir o ya reducidas.
+Para evitar duplicar una corrección, la opción está inicialmente
+desactivada. Marque \ui{Aplicar correcciones fotométricas y de tiempo}
+y pulse \ui{Configurar correcciones\ldots}.
+
+\begin{campos}
+\campo{Asteroide}{Número, código o nombre MPC de un único objeto:
+todas las sesiones deben corresponder a ese asteroide.}
+\campo{Catálogo y kernel JPL}{Catálogo de elementos orbitales (NPY,
+Parquet o MAT histórico) y kernel planetario DE440/DE440s. Se usan
+los mismos algoritmos de Efemérides.}
+\campo{Escala de los JD}{UTC, TT o TDB de las fechas originales
+de recepción. Con las correcciones activadas se trabaja en TDB.}
+\campo{Tiempo de luz}{Resta el tiempo de viaje desde el asteroide
+hasta el sitio observador (JD TDB de emisión).}
+\campo{Magnitud reducida a distancias unitarias}{Resta $5\log_{10}(r\Delta)$
+de la magnitud observada; $r$ es la distancia al Sol y $\Delta$ al
+receptor, en UA.}
+\campo{Magnitud a fase cero}{Reduce mediante el modelo H-G. Use
+el parámetro $G$ del catálogo o indique uno manualmente.}
+\campo{Usar el geocentro para todas las sesiones}{Permite calcular
+geometría geocéntrica aunque los códigos sean identificadores locales
+de los informes fotométricos. Conserva los códigos y autores para la gráfica.}
+\end{campos}
+
+Cada sesión debe tener el código MPC de un observatorio terrestre,
+o 500 para el geocentro explícito. No se reemplaza un sitio
+desconocido por el geocentro salvo selección explícita de geometría
+geocéntrica. La propagación orbital se realiza
+una única vez para todas las épocas, y la geometría se calcula
+para el sitio de cada sesión. Los archivos originales no se
+modifican. Si se repite la búsqueda con otras frecuencias u
+orden de Fourier, se reutilizan las correcciones ya calculadas
+mientras no cambien las sesiones ni la configuración. Para datos
+ya reducidos, desactive las correcciones que correspondan.
+
+\section{Buscar períodos y comparar candidatos}
+
+Ingrese los extremos del intervalo en horas, el orden de Fourier
+(4 por defecto, modificable) y
+pulse \ui{Buscar períodos}. El programa recorre el intervalo con una
+malla uniforme en frecuencia. En cada frecuencia ajusta por mínimos
+cuadrados los coeficientes de Fourier y, por defecto, un offset por
+sesión (casilla \ui{Ajustar offsets por sesión}). Puede desactivar los offsets independientes para datos con
+calibración común.
+
+En \ui{Método de ajuste} puede elegir mínimos cuadrados (por defecto)
+o Huber, que reduce el peso de los residuos grandes sin eliminar puntos.
+El umbral $\delta$ de Huber se expresa en magnitudes; puede fijarse
+manualmente o usar el RMS del mejor ajuste ordinario del intervalo
+completo. En Huber el barrido y la lista se ordenan por la escala robusta
+$\sqrt{2\,\overline{\rho_\delta}}$ (véase el apéndice 2); también se informa
+el RMS ordinario. Se deshabilitan el rechazo y la incertidumbre formal
+ordinaria. El barrido robusto requiere más tiempo. La barra indica el
+porcentaje de la etapa actual (frecuencias, mínimos o candidatos), no el
+tiempo total. Durante la geometría aparece un indicador de actividad.
+
+En mínimos cuadrados, el gráfico muestra el RMS de todo el barrido. Se refinan todos los
+mínimos locales antes de ordenarlos por RMS. El campo \ui{Máx. candidatos}
+limita la lista (30 por defecto). Con rechazo
+de atípicos activado, se seleccionan una sola vez los puntos cuyo residuo
+no supera el múltiplo del RMS indicado y se reajusta cada candidato. El
+barrido y el orden de la lista siguen correspondiendo a todos los puntos. Seleccionar
+un candidato actualiza la marca del RMS y la curva plegada, con los
+offsets correspondientes a ese período. Compare los mínimos, sus
+armónicos y la cobertura en fase antes de adoptar un período. Un RMS
+mínimo por sí solo puede corresponder a un alias o a un armónico.
+Junto a cada mínimo interior se informa, cuando es estimable, una
+incertidumbre formal local de una desviación típica. Supone residuos
+independientes de igual varianza y no mide alias ni errores
+sistemáticos; véase el apéndice 2.
+
+\captura{periodos.png}{.76}{Periodos con las cinco sesiones históricas de Kalinin, correcciones activadas y Fourier de orden 4.}
+
+Los gráficos se presentan en inglés: \textit{Period phase},
+\textit{Reduced magnitude}, leyenda por sesión, barrido e histograma.
+El resumen numérico figura como texto seleccionable sobre la gráfica.
+La leyenda puede arrastrarse con el ratón. El botón \ui{Abrir gráfico\ldots}
+abre la curva, el barrido o el histograma en ventanas independientes
+ampliables; cada una conserva su candidato. El selector de barras permite elegir
+\ui{Barras de residuos} (por defecto), \ui{Incertidumbre informada}
+o \ui{Sin barras}. Como en MATLAB, las barras de residuos son
+segmentos simétricos de semilongitud $|r_i|/2$ centrados en la
+medición: su longitud total es $|r_i|$, donde $r_i$ es la diferencia
+entre magnitud observada y ajustada. No son errores de medida ni
+intervalos de confianza. La segunda opción muestra sólo las
+incertidumbres fotométricas informadas en el archivo; no modifica
+el ajuste. Se aplica la misma selección a la exportación. \ui{Archivo > Exportar gráfico}
+guarda la figura completa con el resumen numérico en PNG o PDF.
+
+Desde \ui{Archivo > Exportar candidato a CSV\ldots} se guarda una fila
+por medición con los JD y magnitudes originales y preparados, el offset
+ajustado, la fase rotacional, la geometría disponible y los
+parámetros del candidato elegido. Incluye las incertidumbres informadas,
+residuos, pesos Huber cuando corresponden y una marca de inclusión cuando se aplica rechazo. Es una tabla de análisis, no un
+archivo ALCDEF listo para publicar.
+
+\paragraph{Ejemplos históricos.}
+Las cinco sesiones de Kalinin se pueden explorar entre 2 y 6 horas
+con Fourier de orden 2 y ajuste de offsets. Con 466 mediciones
+locales (se omitieron duplicados), el período sin corrección fue
+2,928126 h y con las tres correcciones (G=0,15, JD UTC) fue
+2,927982 h, con $\sigma$ formal local de 0,00017 h.
+El resultado publicado en 2011 fue $2{,}9279\pm0{,}0001$ h.
+La muestra local no coincide necesariamente con la publicada. En Konstitutsiya, la carga directa reconoce 13
+sesiones con 1.102 mediciones. El archivo consolidado y varios archivos
+\texttt{julian*.txt} tienen otros formatos. El respaldo
+\texttt{datos\_max\_0404.asv} repite las 74 mediciones del CSV homónimo.
+
+\paragraph{Contraste con fotometría publicada.}
+En los ocho informes públicos de (7559) Kirstinemeyer (V.~Amelotti y
+D.~Scotta, \href{https://aoacm.com.ar/gora/viewtopic.php?t=1629}{informes publicados}),
+se cargaron 357 mediciones. Con orden 2, geometría geocéntrica, las tres
+correcciones y búsqueda acotada entre 21,52 y 21,78 h, se obtuvo
+21,636258 h sin rechazo; con umbral 1,5 RMS, 21,635463 h y 314 puntos.
+El \href{https://aoacm.com.ar/gora/viewtopic.php?t=1723}{resultado publicado}
+es 21,633 h con 312 puntos. No se conoce la selección exacta; en un
+barrido amplio hay otros mínimos competitivos (19,142 h). No basta
+por tanto este ajuste local para resolver la ambigüedad del período.
+Con Huber y umbral automático de 0,02538121 mag, el mejor candidato
+en 2--90 h es 21,633377 h, conservando los 357 puntos. El orden de
+los mínimos es sensible al umbral.
+
+\paragraph{Alcance actual.}
+Quedan pendientes el formato ALCDEF, las incertidumbres robustas
+ante errores correlacionados y la estimación experimental de H y G. La magnitud
+absoluta H necesita una referencia fotométrica calibrada, y la
+estimación de G requiere cobertura en ángulo de fase.
+
+\apendice{1}{Entorno de trabajo y línea de comandos}
+\label{ap:cli}
+\small
+
+Aunque el flujo recomendado es gráfico, la terminal permite
+instalar y actualizar los datos, automatizar efemérides y
+realizar cálculos repetitivos sin una ventana.
+
+\aparte{Instalación y preparación de datos}
+
+Con Conda o Miniforge, cree un entorno si todavía no lo tiene:
+\begin{verbatim}
+conda create -n ciencia -c conda-forge python=3.11 numpy scipy \
+  astropy jplephem matplotlib pyside6
+conda activate ciencia
+\end{verbatim}
+Si ya usa ese entorno, instale sólo los paquetes faltantes. Para
+Parquet, instale \texttt{pyarrow} únicamente en equipos compatibles.
+En la raíz del repositorio:
+\begin{verbatim}
+mkdir -p datos
+wget -P datos \
+  https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp
+wget -P datos \
+  https://www.minorplanetcenter.net/iau/MPCORB/MPCORB.DAT.gz
+python actualizar_mpcorb.py --formato numpy
+python actualizar_observatorios.py
+\end{verbatim}
+Si ya existen los archivos, no es necesario descargarlos otra vez.
+Para renovar MPCORB, descargue una copia nueva con nombre explícito
+(por ejemplo \texttt{wget -O datos/MPCORB.DAT.gz URL}, usando la URL
+anterior), y regenere el catálogo con
+\begin{verbatim}
+python actualizar_mpcorb.py --formato numpy --sobrescribir
+\end{verbatim}
+El conversor admite \texttt{--origen RUTA}, \texttt{--destino RUTA},
+\texttt{--formato numpy} o \texttt{--formato parquet}, y
+\texttt{--bloque N} (50.000 por defecto). Por seguridad, sin
+\texttt{--sobrescribir} no sustituye un catálogo existente.
+\begin{verbatim}
+python gui_orbit_calc.py
+\end{verbatim}
+El lanzador permite elegir el módulo; para abrirlos por separado:
+\begin{verbatim}
+python gui_efemerides.py
+python gui_filtro.py
+python gui_periodos.py
+python gui_configuracion.py
+\end{verbatim}
+Ejecute cada comando gráfico por separado, desde la raíz.
+
+\aparte{Efemérides desde la terminal}
+
+El script \texttt{efemerides\_asteroides.py} calcula tablas
+observacionales e imprime los resultados. Ejemplo topocéntrico
+de Ceres y Apophis desde I20:
+\begin{verbatim}
+python efemerides_asteroides.py \
+  --catalogo datos/mpcorb.npy --jpl datos/de440s.bsp \
+  --numeros 1 99942 --observatorio I20 \
+  --inicio 2027-01-02T03:00:00 --dias 3
+\end{verbatim}
+Las órbitas se agrupan automáticamente por época. Para cometas:
+\begin{verbatim}
+python actualizar_cometas.py
+python efemerides_asteroides.py --cometas 12P 3I/ATLAS \
+  --inicio 2026-12-31T03:00:00 --dias 2
+\end{verbatim}
+El catálogo cometario por defecto es \texttt{datos/cometas\_jpl.npy}.
+El cálculo no requiere Internet. Para obtener el catálogo alternativo
+MPC y usarlo explícitamente:
+\begin{verbatim}
+python actualizar_cometas.py --fuente mpc
+python efemerides_asteroides.py --cometas 12P \
+  --catalogo-cometas datos/cometas.npy --inicio 2027-01-02
+\end{verbatim}
+\texttt{--no-desgasificacion} permite comparar con la misma órbita
+inicial pero sin Marsden. La opción \texttt{--solo-elementos} del
+actualizador JPL no descarga nuevas leyes NG: reutiliza las ya
+verificadas, marca el resto como pendientes y permite preparar una
+base desde un archivo JSON local mediante \texttt{--origen}.
+Para un objeto por designación compacta, si está en el catálogo:
+\begin{verbatim}
+python efemerides_asteroides.py \
+  --catalogo datos/mpcorb.npy --codigos K26Y00N \
+  --inicio 2027-01-02 --dias 1
+\end{verbatim}
+
+\begin{campos}
+\campo{\texttt{--catalogo RUTA}}{NPY, Parquet o MAT histórico.
+Indique explícitamente el catálogo; el valor por defecto del
+script todavía apunta al archivo histórico MATLAB.}
+\campo{\texttt{--numeros N ...}}{Uno o más números MPC.
+Si no hay selección, el script intenta Ceres (1).}
+\campo{\texttt{--codigos MPC ...}}{Designaciones compactas,
+sensibles a mayúsculas/minúsculas. Mutuamente excluyente
+con \texttt{--numeros}.}
+\campo{\texttt{--observatorio MPC}}{Código MPC; si se omite
+el sitio, calcula desde el geocentro.}
+\campo{\texttt{--coordenadas LAT LON ELEV}}{Sitio manual:
+latitud y longitud WGS84 en grados, longitud este-positiva,
+elevación en metros. No combine con \texttt{--observatorio}.}
+\campo{\texttt{--inicio FECHA}}{Fecha UTC y hora opcional,
+formato ISO.}
+\campo{\texttt{--dias N}}{Cantidad de fechas de salida,
+separadas por un día; no es la longitud en días adicionales.}
+\campo{\texttt{--metodo METODO}}{\texttt{colocacion},
+\texttt{dop853} o \texttt{ambos} para comparar los dos.}
+\campo{\texttt{--jpl RUTA}}{Kernel SPK local.}
+\campo{\texttt{--no-j2-tierra}}{Desactiva la corrección
+cuadrupolar terrestre; por defecto activada.}
+\campo{\texttt{--no-relatividad-\allowbreak solar}}{Desactiva la
+corrección solar 1PN; por defecto activada.}
+\campo{\texttt{--help}}{Lista las opciones del script.}
+\end{campos}
+
+La salida de terminal utiliza AR en horas decimales, DE en
+grados decimales y los demás campos descritos en la sección
+de resultados observacionales. Puede redirigir la salida con
+el shell:
+\begin{verbatim}
+python efemerides_asteroides.py \
+  --catalogo datos/mpcorb.npy --numeros 1 \
+  --inicio 2027-01-02 --dias 10 --metodo ambos > ceres.txt
+\end{verbatim}
+La diferencia entre integradores que imprime \texttt{ambos}
+es una diferencia de estados geométricos y no un error frente
+a observaciones independientes.
+
+\aparte{Uso desde Python}
+
+Para scripts personalizados, use los mismos módulos que la
+interfaz, por ejemplo:
+\begin{verbatim}
+from astropy.time import Time
+from orbit_calc import JPL, Observatorio, leer_elementos_mpcorb
+from orbit_calc import calcular_tabla_observacional
+
+elementos = leer_elementos_mpcorb("datos/mpcorb.npy", [1])
+fechas = Time(["2027-01-02T03:00:00", "2027-01-02T04:00:00"],
+              scale="utc")
+sitio = Observatorio.desde_mpc("I20")
+with JPL("datos/de440s.bsp") as jpl:
+    ef, tabla = calcular_tabla_observacional(
+        fechas, elementos, jpl=jpl, observatorio=sitio)
+print(tabla["ar"], tabla["de"])
+\end{verbatim}
+Los arreglos de la tabla observacional tienen dimensiones
+(fecha, asteroide). El núcleo admite además
+\texttt{calcular\_efemerides\_jpl}, selección de marcos mediante
+\texttt{orbit\_calc.marcos}, y \texttt{calcular\_filtro} en
+\texttt{orbit\_calc.filtro}. Las opciones completas de Filtro y de
+incertidumbre se ofrecen en la GUI; no existe un script de terminal
+independiente para todas esas operaciones. El directorio
+\texttt{desarrollo/} conserva ejemplos, validaciones y experimentos
+separados del programa de uso habitual.
+
+\par\normalsize
+\apendice{2}{Algoritmos matemáticos}
+\label{ap:mat}
+
+Se describen los métodos que usa la versión actual. La notación
+es vectorial; los estados de integración tienen unidades UA y UA/día,
+y los tiempos dinámicos se expresan en días TDB.
+
+\aparte{1. Elementos orbitales y estados iniciales}
+
+Para una órbita elíptica osculadora de semieje $a$, excentricidad $e$,
+anomalía media $M$, movimiento medio $n$, inclinación $i$,
+longitud del nodo $\Omega$ y argumento del perihelio $\omega$,
+el núcleo resuelve vectorizadamente la ecuación de Kepler
+\[
+ E-e\sin E=M.
+\]
+La iteración de Newton se protege por bisección. En el plano
+perifocal, usando $n$ en radianes/día,
+\[
+ \mathbf r_p=a\begin{pmatrix}\cos E-e\\
+ \sqrt{1-e^2}\sin E\\0\end{pmatrix},\qquad
+ \mathbf v_p=\frac{an}{1-e\cos E}
+ \begin{pmatrix}-\sin E\\\sqrt{1-e^2}\cos E\\0\end{pmatrix}.
+\]
+Las rotaciones $R_z(\Omega)R_x(i)R_z(\omega)$ llevan el estado a
+eclípticas J2000; la rotación fija por oblicuidad media J2000
+lo transforma a ICRF. Los elementos MPCORB están referidos a TT:
+se convierte su época a TDB. Se suman el estado baricéntrico del
+Sol en esa época y el estado heliocéntrico del asteroide. En
+el caso de covarianza JPL se utilizan elementos y época de la
+solución TDB o directamente estados cartesianos.
+
+\paragraph{Cónicas cometarias, incluso cerca de $e=1$.}
+Se parte de la cónica osculadora, con $\mu=GM_\odot$,
+$q$ distancia de perihelio, $t_p$ instante de perihelio.
+Ambos instantes se convierten de TT a TDB antes de restarlos.
+Sea $\alpha=1-e$ y $\tau=(t-t_p)\sqrt{\mu/q^3}$. La variable
+universal adimensional $u$ satisface
+\[
+  \tau=u+eu^3 S(\alpha u^2),
+\]
+donde $C(z)=\sum_{k\geq0}(-z)^k/(2k+2)!$ y
+$S(z)=\sum_{k\geq0}(-z)^k/(2k+3)!$ son las funciones de Stumpff.
+La derivada es $1+eu^2 C(\alpha u^2)=r/q>0$, por lo que se
+resuelve por bisección vectorizada; se reduce el tiempo módulo
+el período para órbitas elípticas. Con $z=\alpha u^2$,
+$B=1-zS(z)$ y $R=1+eu^2 C(z)$, las componentes perifocales son
+\[
+ \mathbf r_p=q\begin{pmatrix}1-u^2 C(z)\\\sqrt{1+e}\,uB\\0\end{pmatrix},
+ \quad
+ \mathbf v_p=\frac{\sqrt{\mu/q}}{R}
+ \begin{pmatrix}-uB\\\sqrt{1+e}(1-zC(z))\\0\end{pmatrix}.
+\]
+Las mismas rotaciones que se usan para asteroides dan las
+componentes eclípticas. Se obtiene el estado en la propia época
+osculadora del catálogo mediante esta cónica, sin una integración
+numérica desde el perihelio. A continuación se agrupan objetos por
+época y se integran con perturbaciones, conservando el orden de
+selección. El catálogo guarda los elementos, no los estados
+homogeneizados. La magnitud total estimada es
+$m_1=H+5\log_{10}\Delta+2{,}5G\log_{10}r$ (distancias en UA).
+
+\aparte{2. Efemérides planetarias y fuerzas}
+
+Las posiciones $\mathbf R_j(t)$ y velocidades planetarias se
+obtienen del kernel SPK mediante \texttt{jplephem}, que evalúa y
+deriva los polinomios de Chebyshev de los segmentos. Los cuerpos
+menores no se perturban entre sí: cada uno satisface
+\[
+ \ddot{\mathbf r}=\sum_j \mu_j
+ \frac{\mathbf R_j(t)-\mathbf r}
+ {\lVert\mathbf R_j(t)-\mathbf r\rVert^3}
+ +\mathbf a_{J_2}+\mathbf a_{1\mathrm{PN}},\qquad \mu_j=GM_j.
+\]
+Se usan GM de DE440; el Sol, Mercurio, Venus, Tierra y Luna son
+separados, y los baricentros de los sistemas de Marte, Júpiter,
+Saturno, Urano, Neptuno y Plutón incorporan la masa
+correspondiente de sus satélites. No se duplica la masa del
+baricentro Tierra--Luna.
+
+Con $\mathbf x=\mathbf r-\mathbf R_{\rm T}$, $\rho=\|\mathbf x\|$,
+$z=\mathbf x\cdot\mathbf k$, y $\mathbf k$ el eje polar terrestre,
+la corrección de achatamiento es
+\[
+ \mathbf a_{J_2}=\frac{3\mu_{\rm T} J_2 R_{\rm T}^2}{2\rho^5}
+ \left[\left(\frac{5z^2}{\rho^2}-1\right)\mathbf x
+       -2z\mathbf k\right].
+\]
+Aquí $R_{\rm T}=6378{,}1363$ km (convertido a UA),
+$J_2=1082{,}62545\times10^{-6}$, y el eje de figura se
+aproxima con el polo celeste IAU 2006/2000A. No se incluyen
+armónicos de orden superior, mareas ni variación temporal de $J_2$.
+
+Para la corrección solar 1PN de Schwarzschild, sean
+$\mathbf y=\mathbf r-\mathbf R_\odot$, $\mathbf w=\dot{\mathbf r}-
+\dot{\mathbf R}_\odot$, $r=\|\mathbf y\|$ y $c$ la velocidad de la
+luz en UA/día:
+\[
+ \mathbf a_{1\mathrm{PN}}
+ =\frac{\mu_\odot}{c^2 r^3}
+ \left[\left(\frac{4\mu_\odot}{r}-\|\mathbf w\|^2\right)\mathbf y
+       +4(\mathbf y\cdot\mathbf w)\mathbf w\right].
+\]
+Es la contribución dominante del campo solar, no el modelo PPN
+baricéntrico completo. Para asteroides no se incluyen fuerzas no gravitatorias;
+tampoco perturbaciones de asteroides masivos ni todos los satélites
+y multipolos individualmente. Los encuentros cercanos pueden
+amplificar diferencias del estado inicial y de las fuerzas.
+
+\paragraph{Aceleraciones no gravitatorias cometarias.}
+El modelo semiempírico de Marsden, Sekanina y Yeomans (1973)
+representa la reacción a la emisión de gases. En coordenadas
+heliocéntricas instantáneas $\mathbf y,\mathbf w$, sea
+$\hat{\mathbf R}=\mathbf y/r$,
+$\hat{\mathbf N}=(\mathbf y\times\mathbf w)/\|\mathbf y\times\mathbf w\|$,
+$\hat{\mathbf T}=\hat{\mathbf N}\times\hat{\mathbf R}$.
+Se añade a la fuerza perturbada:
+\[
+\begin{split}
+\mathbf a_{\rm NG}&=g(r_\tau)
+(A_1\hat{\mathbf R}+A_2\hat{\mathbf T}+A_3\hat{\mathbf N}),\\
+g(r)&=\alpha(r/r_0)^{-m}
+      [1+(r/r_0)^n]^{-k}.
+\end{split}
+\]
+Los valores clásicos de la sublimación de agua son
+$r_0=2{,}808$ UA, $\alpha=0{,}1112620426$, $m=2{,}15$,
+$n=5{,}093$ y $k=4{,}6142$. Los coeficientes $A_i$ tienen unidades
+UA/día$^2$. Se usan los valores específicos de JPL si los publica
+(R0, ALN, NM, NN, NK). Cuando DT es cero, $r_\tau=r$.
+Para el modelo asimétrico de Yeomans y Chodas (1989), DT=$\tau$,
+se aproxima $r(t-\tau)$ propagando en la cónica heliocéntrica
+osculadora instantánea durante $-\tau$ mediante la ecuación
+universal. Esto evita una ecuación funcional con retardo y conserva
+la dependencia local en posición y velocidad; no representa
+exactamente la historia perturbada, especialmente cerca de
+encuentros planetarios. Todos los cuerpos y nodos se tratan
+vectorizadamente. El término necesita velocidades aun si 1PN
+está desactivado.
+Referencia técnica:
+\url{https://ssd.jpl.nasa.gov/horizons/manual.html}.
+
+\aparte{3. Colocación adaptativa}
+
+La implementación original de \oc, desarrollada a partir del
+tratamiento de los métodos de colocación de Gerhard Beutler
+(\hyperref[ref:beutler]{bibliografía}), aproxima directamente la aceleración,
+en lugar de reducir siempre el problema a un sistema de primer
+orden. Para un paso firmado $h$ desde $t_k$, sea
+$u=(t-t_k)/h$ y $q$ el parámetro de orden. Se toman $q-1$ nodos
+equiespaciados $u_j=j/(q-2)$, $j=0,\ldots,q-2$, y se interpola la
+aceleración vectorial con un polinomio
+\[
+ P(u)=\sum_{m=0}^{q-2}\mathbf c_m u^m.
+\]
+Integrando numéricamente el polinomio de forma analítica una y dos veces,
+\begin{align*}
+ \mathbf v(u)&=\mathbf v_k+h\sum_{m=0}^{q-2}
+                  \frac{\mathbf c_m u^{m+1}}{m+1},\\
+ \mathbf r(u)&=\mathbf r_k+hu\mathbf v_k+h^2\sum_{m=0}^{q-2}
+                  \frac{\mathbf c_m u^{m+2}}{(m+1)(m+2)}.
+\end{align*}
+Las condiciones de colocación
+\[
+ P(u_j)=f(t_k+hu_j,\mathbf r(u_j),\mathbf v(u_j))
+\]
+determinan implícitamente las aceleraciones nodales. Se resuelve
+por iteración de punto fijo: se calcula la fuerza en los nodos
+a partir de un predictor, se interpola por diferencias finitas
+y se actualizan posiciones y velocidades hasta la convergencia.
+La aceleración del paso anterior sirve de predictor por extrapolación.
+La dependencia de la velocidad se incluye cuando se utiliza
+relatividad solar. Las fuentes JPL en los nodos se precalculan una
+vez por intento de paso.
+
+La implementación construye los coeficientes de la interpolación
+mediante la base de Newton; no necesita los archivos MATLAB de
+matrices precomputadas. Si $D_{q-2}$ es la última diferencia finita
+vectorial de las aceleraciones, el controlador utiliza la magnitud
+$d=\max|D_{q-2}|/(q-2)!$ y una constante positiva $K_q$ derivada de
+las matrices de colocación. La estimación heredada del original es,
+para $d>0$,
+\[
+ h_{\mathrm{sug}}=(q-2)
+ \left(\frac{\mathrm{tol}\,|h|^{q-2}}{K_q d}\right)^{1/(q-1)}.
+\]
+Cuando $d=0$, se sugiere el paso máximo. Se limita el crecimiento, se
+rechazan pasos si la estimación local es demasiado pequeña y se reduce
+el paso ante falta de convergencia. La tolerancia es un criterio del
+controlador, no una cota global demostrada. Los valores de referencia
+son $q=12$, paso inicial 0,3 días, paso máximo 5 días,
+$\mathrm{tol}=10^{-21}$ y al menos dos iteraciones.
+
+Mediante el mismo polinomio se evalúan las fechas de salida dentro de
+cada paso. Se trabaja con tiempos relativos a la época inicial para
+reducir cancelaciones. Para fechas a ambos lados de la época se
+propaga en ambos sentidos. Las operaciones sobre objetos, nodos y
+perturbadores se vectorizan; se evitan interacciones $N^2$ entre
+partículas de prueba. El uso de los estados planetarios externos
+distingue la modalidad observacional actual del núcleo histórico
+de $N$ cuerpos.
+
+\aparte{4. DOP853}
+
+La alternativa SciPy DOP853 resuelve el sistema de primer orden
+$\dot{\mathbf y}=(\mathbf v, f(t,\mathbf r,\mathbf v))$,
+con $\mathbf y=(\mathbf r,\mathbf v)$ y método explícito Runge--Kutta
+de orden 8 con control adaptativo. La interfaz permite
+modificar tolerancia relativa, tolerancia absoluta para las componentes
+y paso máximo. Se integra el arreglo de todos los asteroides como un
+estado conjunto, sin fuerza mutual entre ellos. Comparar con colocación
+puede detectar errores numéricos de integración; no valida por sí
+solo el modelo de fuerzas ni la órbita de entrada.
+
+\aparte{5. Coordenadas observacionales y tiempo de luz}
+
+Sea $t$ el tiempo de recepción, $\mathbf R_{\rm obs}(t)$ el receptor
+baricéntrico (centro de la Tierra o Tierra más desplazamiento
+topocéntrico), y $\tau$ el tiempo de luz. La dirección astrométrica
+se obtiene de
+\[
+ \boldsymbol\rho=\mathbf r(t-\tau)-\mathbf R_{\rm obs}(t),
+ \qquad \tau=\frac{\|\boldsymbol\rho\|}{c}.
+\]
+Para asteroides, el programa aproxima $\mathbf r(t-\tau)$ mediante
+Taylor de segundo orden en posición, velocidad y aceleración, e
+itera el tiempo de luz tres veces. Para Sol y Luna consulta
+el kernel en la época retardada. Con
+$\boldsymbol\rho=(x,y,z)$,
+\[
+ \alpha=\operatorname{atan2}(y,x),\quad
+ \delta=\operatorname{atan2}(z,\sqrt{x^2+y^2}),\quad
+ \Delta=\|\boldsymbol\rho\|.
+\]
+AR se normaliza al intervalo 0--24 h. El movimiento se obtiene
+de la separación esférica de las direcciones de la fecha solicitada
+y un minuto después. El PA se mide desde norte hacia este.
+
+La orientación terrestre se calcula mediante Astropy/ERFA e IERS:
+precesión, nutación, rotación terrestre, movimiento polar cuando
+hay datos y transformación de vectores al horizonte. UTC es la
+escala de entrada y presentación; TDB es la variable de integración;
+TT y UT1 intervienen en la orientación terrestre. Si se extrapolan
+tablas temporales u orientación, la precisión topocéntrica puede
+degradarse. No se incluye aberración o deflexión gravitatoria de la
+luz ni refracción atmosférica.
+
+\aparte{6. Magnitud, fase, elongación y exposición}
+
+Para distancia heliocéntrica $r$ y distancia al observador $\Delta$
+en UA, ángulo de fase $\beta$ y parámetros $H,G$,
+\[
+ V=H+5\log_{10}(r\Delta)
+       -2.5\log_{10}\big[(1-G)\Phi_1(\beta)+G\Phi_2(\beta)\big],
+\]
+\[
+ \Phi_1=\exp[-3.33\tan^{0.63}(\beta/2)],\qquad
+ \Phi_2=\exp[-1.87\tan^{1.22}(\beta/2)].
+\]
+La función $H$--$G$ es una estimación de la magnitud visual,
+sin variaciones de rotación del asteroide. Las elongaciones
+se obtienen de productos escalares de las direcciones observadas;
+la iluminación lunar es $(1+\cos\beta_{\rm L})/2$.
+El tiempo máximo por arrastre es
+$t_{\max}=60sp/\mathrm{Mov}$ en segundos (escala $s$ en
+segundos de arco por píxel, traza $p$ en píxeles, movimiento en
+segundos de arco/min). No se controla la detectabilidad real
+mediante relación señal/ruido.
+
+\aparte{7. Marcos de referencia cartesianos}
+
+Se transforman estados geométricos sin repropagar la órbita.
+El cambio heliocéntrico resta la posición y velocidad
+del Sol. Para los marcos eclípticos se usa la rotación fija J2000.
+En el marco rotante, en eclípticas heliocéntricas, se define
+\[
+ \mathbf e_x=\frac{\mathbf r_P}{\|\mathbf r_P\|},\qquad
+ \mathbf e_y=\frac{\mathbf k_{\rm ecl}\times\mathbf e_x}
+ {\|\mathbf k_{\rm ecl}\times\mathbf e_x\|},\qquad
+ \mathbf e_z=\mathbf e_x\times\mathbf e_y .
+\]
+Sea $Q(t)$ la matriz cuyas filas son estos tres versores.
+Entonces
+\[
+ \mathbf r_{\rm rot}=Q\mathbf r_{\rm hel},\qquad
+ \mathbf v_{\rm rot}=Q\mathbf v_{\rm hel}+\dot Q\mathbf r_{\rm hel}.
+\]
+La derivada de los versores se calcula a partir de los estados
+planetarios; por ejemplo, para $\mathbf e=\mathbf r/\|\mathbf r\|$,
+$\dot{\mathbf e}=(\mathbf v-(\mathbf e\cdot\mathbf v)\mathbf e)/\|\mathbf r\|$.
+Así el planeta elegido permanece sobre $+X$, con componentes
+transversales de velocidad nulas, y su coordenada $X$ conserva
+la distancia al Sol.
+
+\aparte{8. Covarianza orbital y propagación lineal}
+
+La solución JPL ofrece el vector de parámetros cometarios
+$\theta=(e,q,t_p,\Omega,\omega,i)$ en la época de la covarianza
+y su matriz $C_\theta$. Para preservar perturbaciones pequeñas,
+$t_p$ se expresa internamente en días relativos a esa época.
+Se usa la covarianza marginal de las seis coordenadas orbitales,
+no una covarianza de parámetros dinámicos adicionales. El código
+valida la simetría y semidefinición positiva; no convierte matrices
+materialmente inválidas en distribuciones artificiales.
+
+Sea $L$ un factor tal que $C_\theta=LL^{\mathsf T}$, obtenido por
+descomposición espectral de la matriz de correlación y reescalado.
+Sea $F_t$ el mapa completo que transforma los parámetros
+en estado, propaga la órbita y proyecta la dirección observada
+sobre coordenadas tangenciales este/norte alrededor del nominal.
+Entonces, en la aproximación de primer orden,
+\[
+ C_{\rm cielo}(t)\simeq DF_t(\theta)C_\theta
+                DF_t(\theta)^{\mathsf T}=BB^{\mathsf T},
+ \qquad B=DF_t(\theta)L.
+\]
+Para aproximar las columnas de $B$ se integran pares de
+perturbaciones centradas
+\[
+ B_j\simeq\frac{F_t(\theta+\varepsilon L_j)-
+                    F_t(\theta-\varepsilon L_j)}{2\varepsilon}.
+\]
+Se usan dos tamaños de perturbación, 0,01 y 0,001, en cada una
+de las seis direcciones de covarianza: 25 estados incluyendo
+el nominal. Se elige el tamaño menor y se advierte si las
+derivadas difieren significativamente (umbral relativo $10^{-3}$).
+No se integra explícitamente una ecuación variacional ni una
+EDP de transporte: se diferencia numéricamente el flujo completo.
+
+Los autovalores $\lambda_1\ge\lambda_2\ge0$ de $C_{\rm cielo}$
+dan los semiejes a $1\sigma$, $a=\sqrt{\lambda_1}$ y
+$b=\sqrt{\lambda_2}$ en segundos de arco. La dirección del
+autovector principal define el PA de la elipse. Para $k=3$ se
+dibuja el contorno
+\[
+ \mathbf u(\varphi)=k Q_\lambda
+ \begin{pmatrix}\sqrt{\lambda_1}\cos\varphi\\
+ \sqrt{\lambda_2}\sin\varphi\end{pmatrix}
+\]
+donde las columnas de $Q_\lambda$ son autovectores ordenados.
+En una normal bivariada exacta no degenerada, una elipse de
+radio de Mahalanobis 3 contiene $1-\exp(-9/2)\approx98{,}9\%$,
+no el 99,7\% de un intervalo unidimensional. Este valor
+teórico no es una garantía de cobertura para el problema orbital.
+
+\aparte{9. Monte Carlo de clones cartesianos}
+
+Se linealiza primero $g:\theta\mapsto(\mathbf r,\mathbf v)$
+heliocéntrico ICRF en la época de la misma solución, mediante
+diferencias centradas análogas:
+\[
+ L_x\simeq Dg(\theta)L,\qquad C_x=L_xL_x^{\mathsf T}.
+\]
+Luego, a diferencia de continuar la propagación lineal, se generan
+estados aleatorios
+\[
+ \mathbf x_i=g(\theta)+L_x\mathbf z_i,\qquad
+ \mathbf z_i\sim\mathcal N(0,I_6),
+\]
+y se integra el modelo no lineal para cada estado. Se conserva el
+nominal por separado y no se contabiliza como muestra. Los clones
+tienen el mismo peso dentro de la muestra probabilística.
+
+La aproximación puede conservar deformaciones del flujo que la elipse
+linealizada no muestra: curvatura, asimetría, extensión desigual.
+Pero tanto la normal inicial como la transformación cartesiana son
+aproximaciones locales a una solución orbital particular. No se hace
+un nuevo ajuste a observaciones simuladas, ni una búsqueda
+de órbitas alternativas por \emph{statistical ranging}. En órbitas
+poco determinadas es posible que ninguno de los dos métodos represente
+adecuadamente toda la región admisible.
+
+\aparte{10. Cribado vectorizado de MPCORB}
+
+Filtro lee registros en bloques y aplica máscaras booleanas sobre
+los campos de catálogo. Para cada candidato de órbita elíptica,
+se aproxima el movimiento por
+\[
+ M(t)=M(t_0)+n(t-t_0),
+\]
+donde cada registro conserva su propia época MPCORB, convertida
+de TT a TDB, y se resuelve Kepler. El cálculo de luz itera la
+posición del asteroide con esta misma órbita aproximada; Sol,
+Tierra y Luna se obtienen de JPL, con corrección topocéntrica
+cuando se indica observatorio. No se integran perturbaciones de
+los objetos candidatos. La lectura por bloques permite limitar la
+memoria, y efectuar la clasificación antes de las operaciones de
+cielo más costosas.
+
+Entre las cantidades derivadas:
+\begin{align*}
+ q&=a(1-e),\qquad Q=a(1+e),\\
+ T_J&=\frac{a_J}{a}+2\cos i\sqrt{\frac{a}{a_J}(1-e^2)},
+ \quad a_J=5{,}204267\ \text{UA},\\
+ d_{\rm diam}\ (\text{km})&=\frac{1329}{\sqrt{p_V}}10^{-H/5},\\
+ I_{\rm arco}\ (\%)&=100\,\frac{t-t_{\rm ult}}{\Delta t_{\rm arco}}.
+\end{align*}
+El diámetro depende del albedo geométrico supuesto $p_V$.
+Si MPCORB sólo da los años inicial y final del arco, se
+estima su duración en días como
+$(\text{año}_{\rm final}-\text{año}_{\rm inicial}+1)365{,}25$;
+se señala esta aproximación en pantalla.
+$I_{\rm arco}$ requiere fecha de última observación válida, arco
+positivo y fecha buscada no anterior a ella. La magnitud y los demás
+criterios de visibilidad son estimaciones nominales, especialmente
+problemáticas para órbitas recuperadas tras largos intervalos.
+
+\paragraph{Cribado de cometas.}
+Se emplean las mismas máscaras de visibilidad, pero el movimiento se
+obtiene de la cónica universal y la magnitud total m1, no H--G de
+asteroides. La evaluación de tiempos de perihelio diferentes se
+realiza de forma vectorizada, incluida la iteración de tiempo de luz.
+Los planetas y el observador se calculan con DE440. No se integran
+perturbaciones durante el cribado.
+
+\paragraph{Geometría fotométrica y novedad D.}
+Sean $\mathbf r$ el vector heliocéntrico y $\boldsymbol\rho$ el
+vector desde el observador hacia el asteroide, calculados con
+la corrección aproximada de tiempo de luz de Filtro. Se usa
+el bisector saliente (convención de Horizons, cantidad 43):
+\[
+ \mathbf p=\frac{\mathbf r/\|\mathbf r\|+
+                 \boldsymbol\rho/\|\boldsymbol\rho\|}
+                {\|\mathbf r/\|\mathbf r\|+
+                 \boldsymbol\rho/\|\boldsymbol\rho\|\|}.
+\]
+Los vectores se expresan en el marco eclíptico J2000 para obtener
+$(\lambda,\beta)$ mediante $\operatorname{atan2}$.
+Se excluyen vectores indefinidos.
+
+Para longitudes históricas ordenadas
+$0\leq\lambda_1\leq\dots\leq\lambda_m<360^\circ$, se define
+$\lambda_{m+1}=\lambda_1+360^\circ$. El arco circular mínimo es
+\[
+ A_\lambda=360^\circ-\max_{1\leq j\leq m}
+               (\lambda_{j+1}-\lambda_j).
+\]
+Si $m=1$, el arco es cero. Si $m=0$, no se define.
+Cada PAB individual se conserva en el índice como versor
+$\mathbf p_j=(\cos\beta_j\cos\lambda_j,
+\cos\beta_j\sin\lambda_j,\sin\beta_j)$.
+La distancia angular al conjunto histórico es
+\[
+ D=\min_{1\leq j\leq m}\arccos(\mathbf p\cdot\mathbf p_j)
+   =2\arcsin\left(\frac{\min_j\|\mathbf p-\mathbf p_j\|}{2}\right).
+\]
+Se evalúa en grados mediante la segunda expresión, acotando
+el argumento numérico de la función arco seno a $[0,1]$.
+D pertenece a $[0,180^\circ]$ y queda indefinido si $m=0$.
+Comparar con los puntos históricos individuales evita confundir
+el arco de longitud con un intervalo continuo ya observado, y
+considera conjuntamente longitud y latitud.
+El índice usa vectores consecutivos y desplazamientos por objeto;
+la búsqueda y reducción se realizan por bloques, sin construir
+una matriz densa de todas las combinaciones entre asteroides y
+observaciones. Para todos los filtros fotométricos, se preparan máscaras
+booleanas por fuente sobre sus índices locales antes de recorrer MPCORB.
+La búsqueda por bloques primero aplica los criterios directos de catálogo;
+luego intersecta las claves de los candidatos con las máscaras de cada
+fuente, evaluando por último las alternativas entre fuentes. Se reutilizan
+las coincidencias y se consultan las fuentes restantes sólo para los
+registros supervivientes. Se calculan las propiedades derivadas y se
+aplican sus cotas antes del cálculo orbital. Con el criterio D activo,
+la restricción previa exige al menos un PAB histórico válido;
+D se calcula y se filtra después del cribado de cielo.
+No se pliega la distancia por simetría antipodal, ni se incorpora
+el ángulo de fase como dimensión adicional.
+El PAB previsto usa Kepler y DE440/DE440s, no elementos perturbados
+ni correcciones completas de aberración de Horizons; los PAB
+históricos son los declarados en ALCDEF, no recalculados.
+Referencias: estándar ALCDEF v2.3.0, sección 1.3, y
+\url{https://ssd.jpl.nasa.gov/horizons/manual.html} (cantidad 43).
+
+\aparte{11. Astrometría Gaia, WCS y simulación CCD}
+
+Los campos Gaia DR3 contienen $(\alpha,\delta)$ ICRS en la época
+de catálogo (J2016.0 para VizieR), movimientos propios
+$\mu_{\alpha*}=\dot\alpha\cos\delta$, $\mu_\delta$, paralaje
+y magnitud G. Definidos el versor de dirección $\mathbf n$ y
+los versores tangentes este $\mathbf e$ y norte $\mathbf n_N$,
+la aproximación rectilínea local es
+\[
+ \mathbf n'\propto\mathbf n+\Delta t(\mu_{\alpha*}\mathbf e+
+             \mu_\delta\mathbf n_N)-\varpi\mathbf R_{\rm obs},
+\]
+con movimientos propios y paralaje convertidos a radianes,
+$\Delta t$ en años julianos TCB y receptor en UA baricéntricas.
+Se usa el centro de la Tierra para el paralaje estelar en las cartas.
+Sin movimiento propio válido se conserva la posición respecto
+de dicho término; si el paralaje falta o no es positivo se omite
+esa corrección. No se modela velocidad radial de las estrellas.
+Se consulta un cono que contiene el campo más un margen para
+movimientos propios; este margen no garantiza recuperar todos
+los casos extremos.
+
+La proyección tangente WCS TAN transforma las direcciones celestes
+en píxeles, con escala, orientación y eventual reflexión
+definidas por el usuario. Cada fuente recibe flujo
+\[
+ F(G)=F_{15}\,10^{-0.4(G-15)}.
+\]
+Se distribuye ese flujo en la rejilla y se usa una PSF gaussiana
+normalizada, equivalente a
+$\sigma_{\rm PSF}=\mathrm{FWHM}/(2\sqrt{2\log 2})$,
+convertida separadamente a píxeles en cada eje. Para señal total
+esperada $S_{ij}$ y fondo $b$, el píxel simulado es, cuando el
+ruido está activado,
+\[
+ I_{ij}=\operatorname{Poisson}(S_{ij}+b)+
+                 \mathcal N(0,\sigma_{\rm lectura}^2).
+\]
+Sin ruido se devuelve la señal esperada más el fondo. El asteroide
+se representa como fuente puntual en el nominal si se conoce V.
+El gráfico usa una escala de visualización no lineal (arcoseno
+hiperbólico) para distinguir fuentes de brillo muy diferente;
+los valores del FITS se mantienen en electrones. Retículos, elipse,
+puntos alternativos y flechas son elementos gráficos separados.
+
+\clearpage
+\aparte{12. Curvas de luz, reducciones fotométricas e incertidumbre formal}
+
+Sea $t$ la fecha de recepción en TDB y sean $r,\Delta$ las distancias
+al Sol y al observador, respectivamente, en UA, con el objeto evaluado
+en emisión. Con tiempo de luz, $t_e=t-\Delta/c$.
+Cuando se activan las tres correcciones, la magnitud reducida es
+\[
+ m_0=m-5\log_{10}(r\Delta)+2{,}5\log_{10}\Phi_G(\alpha),
+ \qquad
+ \Phi_G=(1-G)\Phi_1+G\Phi_2,
+\]
+\[
+ \Phi_1=\exp[-3{,}33\tan^{0{,}63}(\alpha/2)],\qquad
+ \Phi_2=\exp[-1{,}87\tan^{1{,}22}(\alpha/2)].
+\]
+Así se elimina la variación de magnitud debida a las distancias y,
+aproximadamente, a la fase, sin eliminar la modulación rotacional.
+No se requiere $H$. Se emplean las mismas aproximaciones del tiempo
+de luz y la geometría que en Efemérides, incluyendo el sitio terrestre.
+
+Para la frecuencia $f=1/P$ (horas inversas), el ajuste lineal
+que se realiza en cada frecuencia es
+\[
+ m_{ij}=z_i+\sum_{k=1}^{q}
+ \big[a_k\cos(2\pi k f\tau_{ij})+b_k\sin(2\pi k f\tau_{ij})\big]
+ +\varepsilon_{ij},
+\]
+donde $\tau_{ij}$ es el tiempo en horas relativo a la primera época y
+$z_i$ el nivel de magnitud de la sesión $i$. Si no se ajustan offsets, se usa
+un único $z$. Se minimiza la suma de cuadrados en cada frecuencia y
+se refinan los mínimos del barrido uniforme en $f$. Los offsets
+se presentan relativos al nivel promedio (no necesariamente un nivel
+fotométrico absoluto).
+
+\paragraph{Ajuste robusto de Huber.}
+Para los residuos $r=m-X\beta$, se minimiza en cada frecuencia
+$\sum_i\rho_\delta(r_i)$, donde
+\[
+ \rho_\delta(r)=
+ \begin{cases}
+ r^2/2,& |r|\leq\delta,\\
+ \delta(|r|-\delta/2),& |r|>\delta.
+ \end{cases}
+\]
+Se usa regresión por mínimos cuadrados reponderados iterativamente,
+con pesos $w_i=\min(1,\delta/|r_i|)$ (peso uno si $r_i=0$).
+El umbral es común a todas las frecuencias. Se ordenan los mínimos
+por $\sqrt{2\sum_i\rho_\delta(r_i)/N}$, en magnitudes.
+El RMS convencional se informa por separado.
+
+\paragraph{Error formal local (mínimos cuadrados).}
+Sea $X(f)$ la matriz de diseño lineal, $\beta$ su vector de coeficientes
+óptimos y $d=X'(f)\beta$. Eliminando la dependencia lineal mediante la
+proyección $\Pi_X$ sobre el espacio columna de $X$, se obtiene
+\[
+ \widehat{\sigma}_\varepsilon^2=\frac{\|m-X\beta\|^2}{N-p-1},
+ \qquad
+ \sigma_f\simeq\frac{\widehat{\sigma}_\varepsilon}{\|(I-\Pi_X)d\|},
+ \qquad
+ \sigma_P\simeq\frac{\sigma_f}{f^2},
+\]
+donde $p$ es el número de coeficientes lineales y se cuenta además
+la frecuencia. Se usa mínimos cuadrados para efectuar la proyección
+sin formar $\Pi_X$ explícitamente. Si el mínimo cae en una cota del
+intervalo, faltan grados de libertad o la sensibilidad proyectada
+es nula, no se informa $\sigma_P$. Esta estimación supone un modelo
+local correcto y ruido independiente y homocedástico; no cuantifica
+alias, correlaciones entre observaciones ni errores de calibración.
+
+\chapter*{Bibliografía, fuentes y agradecimientos}
+\addcontentsline{toc}{chapter}{Bibliografía, fuentes y agradecimientos}
+
+\section*{Bibliografía}
+\begin{itemize}
+\item \phantomsection\label{ref:aoacm}Ambrosioni, C., Colazo, C.
+y Mazzone, F. (2011). Period Determination for 1996 Adams and 2699
+Kalinin by AOACM. \textit{The Minor Planet Bulletin}, 38(2), 102.
+\href{https://mpbulletin.org/issues/MPB_38-2.pdf\#page=32}{Artículo original (PDF)}.
+\item \phantomsection\label{ref:beutler}Beutler, G. (2005).
+\textit{Methods of Celestial Mechanics. Volume I: Physical, Mathematical,
+and Numerical Principles}. Astronomy and Astrophysics Library,
+Springer, Berlín--Heidelberg. ISBN 3-540-40749-9.
+\href{https://doi.org/10.1007/b138225}{Ficha editorial y DOI}.
+Referencia fundamental para la implementación original del método
+de colocación de \oc.
+\item Meeus, J. (1991). \textit{Astronomical Algorithms}.
+Willmann-Bell. ISBN 0-943396-35-2.
+\href{https://books.google.ca/books?id=1smAQgAACAAJ}{Ficha bibliográfica}.
+Obra de consulta durante el desarrollo inicial; el autor recuerda
+haberla consultado, posiblemente para las conversiones de escalas
+de tiempo, aunque no ha reconstruido aún qué rutinas concretas
+se basaron en ella.
+\item Mazzone, F. (2011). \textit{orbit calc 2.0: manual de usuario}.
+11 de octubre de 2011. Documento histórico del proyecto.
+\item Mazzone, F. \textit{Períodos: una herramienta para reducir
+periodos de rotación de asteroides implementada en Matlab}.
+Manual de la versión 1.0, sin fecha impresa.
+\end{itemize}
+
+\section*{Fuentes de datos y herramientas}
+\begin{itemize}
+\item Minor Planet Center (IAU): MPCORB, formato de elementos y
+códigos de observatorio.
+\url{https://www.minorplanetcenter.net/}
+\item NASA/JPL, NAIF: efemérides planetarias DE440/DE440s y
+constantes GM. \url{https://naif.jpl.nasa.gov/}
+\item NASA/JPL Small-Body Database (SBDB): soluciones y
+covarianzas orbitales. \url{https://ssd-api.jpl.nasa.gov/doc/sbdb.html}
+\item ESA Gaia, Gaia Collaboration: Gaia Data Release 3.
+\url{https://www.cosmos.esa.int/web/gaia/dr3}.
+Servicio VizieR del CDS, catálogo I/355/gaiadr3 (referencia
+2022yCat.1355....0G); réplica de Harvard y archivo ARI Heidelberg.
+\item NumPy, SciPy, Astropy/ERFA, jplephem, PySide6 y Matplotlib:
+bibliotecas abiertas que hacen posible esta migración.
+\end{itemize}
+
+\end{document}

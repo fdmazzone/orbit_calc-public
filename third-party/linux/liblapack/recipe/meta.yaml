@@ -1,0 +1,62 @@
+# This file created by conda-build 26.7.1
+# ------------------------------------------------
+
+package:
+  name: liblapack
+  version: 3.11.0
+source:
+  - url: https://github.com/Reference-LAPACK/lapack/archive/v3.11.0.tar.gz
+    sha256: 4b9ba79bfd4921ca820e83979db76ab3363155709444a787979e81c22285ffa9
+    patches:
+      - patches/0001-Test-BLAS-and-LAPACKE-in-addition-to-LAPACK.patch
+      - patches/0002-read-pipe-as-binary.patch
+      - patches/0003-add-DLL-import-export-machinery-for-RowMajorStrg.patch
+      - patches/0004-fixed-bug-in-array-bounds-in-complex-syl01-test.patch
+      - patches/0005-Use-dynamic-allocation-in-SYL01-tests.patch
+  - url: https://github.com/isuruf/vecLibFort/archive/99af8640e98c829b41c3235e3706760cd5696fe4.tar.gz
+    sha256: 80de7c6e83d1d84d016b4cb299f2c15f5a82b9d36865dd5c16bf221fe9a303ad
+    folder: vecLibFort
+build:
+  string: 10_h47877c9_openblas
+  run_exports:
+    - liblapack >=3.11.0,<3.12.0a0
+  track_features: null
+  number: 10
+requirements:
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - libblas 3.11.0 10_h4a7cf45_openblas
+    - libgcc 16.2.0 ha9f2e26_4
+    - libgfortran 16.2.0 h69a702a_4
+    - libgfortran5 16.2.0 h6b99dfc_4
+    - libgomp 16.2.0 he0feb66_4
+    - libopenblas 0.3.34 pthreads_hcf972fe_1
+  run:
+    - libblas 3.11.0 10_h4a7cf45_openblas
+  run_constrained:
+    - blas 2.310   openblas
+    - libcblas   3.11.0   10*_openblas
+    - liblapacke 3.11.0   10*_openblas
+test:
+  commands:
+    - test -f $PREFIX/lib/liblapack.so.3
+about:
+  home: https://github.com/conda-forge/blas-feedstock
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE.txt
+  summary: Metapackage to select the BLAS variant. Use conda's pinning mechanism in
+    your environment to control which variant you want.
+extra:
+  recipe-maintainers:
+    - h-vetinari
+    - isuruf
+    - jakirkham
+    - ocefpaf
+    - pelson
+  feedstock-name: blas
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_33300439281
+  remote_url: https://github.com/conda-forge/blas-feedstock
+  sha: 3ec39924bcf3d6b7334e1cf6d67370f282a17ea2

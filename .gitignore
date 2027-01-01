@@ -1,0 +1,52 @@
+# Python: cachés, entornos y archivos generados.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.coverage
+
+# Configuración local y credenciales.
+/.agents/
+/.aws/
+/.codex/
+/.vscode/
+/.idea/
+.env
+.env.*
+*.pem
+*.key
+
+# Datos descargados o derivados: no versionar archivos voluminosos.
+# Conservar únicamente las referencias y resultados pequeños que documentan
+# los experimentos de validación.
+/datos/*
+# Resultados voluminosos de Monte Carlo; las referencias pequeñas sí se versionan.
+/desarrollo/resultados/clones/*
+!/desarrollo/resultados/clones/.gitkeep
+*.bsp
+*.mat
+*.npy
+*.npz
+*.parquet
+*.DAT
+*.DAT.gz
+
+# Archivos temporales de editores.
+*~
+*.swp
+
+# Copia histórica del sitio web: conservar local, no versionar.
+/respaldos/
+
+# Fotometría GORA descargada para validación local (sin redistribuir).
+/desarrollo/referencias/gora_7559/
+
+# Informes externos de Tynka (no redistribuir)
+/desarrollo/referencias/gora_1055/

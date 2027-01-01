@@ -1,0 +1,26 @@
+{
+  "arch": "x86_64",
+  "build": "py311he50072f_0",
+  "build_number": 0,
+  "constrains": [
+    "astropy >=7.0.0"
+  ],
+  "depends": [
+    "__glibc >=2.17,<3.0.a0",
+    "astropy-iers-data >=0.2026.10.19.0.52.1",
+    "libgcc >=15",
+    "numpy >=1.23,<3",
+    "numpy >=2.0",
+    "packaging >=25.0",
+    "pyerfa >=2.0.1.3",
+    "python >=3.11,<3.12.0a0",
+    "python_abi 3.11.* *_cp311",
+    "pyyaml >=6.0.0"
+  ],
+  "license": "BSD-3-Clause",
+  "name": "astropy-base",
+  "platform": "linux",
+  "subdir": "linux-64",
+  "timestamp": 1794987594255,
+  "version": "8.0.3"
+}

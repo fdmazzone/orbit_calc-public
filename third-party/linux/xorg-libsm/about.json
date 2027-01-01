@@ -1,0 +1,17 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "extra": {
+    "feedstock-name": "xorg-libsm",
+    "flow_run_id": "github_31607577032",
+    "recipe-maintainers": [
+      "pkgw"
+    ],
+    "remote_url": "https://github.com/conda-forge/xorg-libsm-feedstock",
+    "sha": "78d8a84c62d816276ee5a6dc343730dc099c1226"
+  },
+  "home": "https://www.x.org/",
+  "license": "MIT",
+  "summary": "The X.org core session management library."
+}

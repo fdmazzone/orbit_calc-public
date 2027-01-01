@@ -1,0 +1,162 @@
+schema_version: 1
+
+context:
+  version: 3.14.5
+  # Doesn't reliably run fast enough in CI
+  skip_import_time: ' or test_import_time'
+  # Fails since 270ae9cf6a9e6159b5e29a950deb6ff7600aebc5
+  skip_strict_parser: >-
+    or test_http_response_parser_strict_obs_line_folding
+    or test_http_response_parser_bad_chunked_strict_c[pyloop]
+    or test_http_response_parser_bad_chunked_strict_py[pyloop]
+    or test_http_response_parser_strict_headers[c-parser-pyloop]
+    or test_tcp_connector_raise_connector_ssl_error[pyloop]
+  # flaky tests
+  skip_flaky: ' or test_heartbeat_no_pong[pyloop]'
+  # test failing with python >=3.11 (python_min)
+  skip_py311: ' or test_https_proxy_unsupported_tls_in_tls[pyloop-https]'
+  # async generator cleanup warning becomes RuntimeError via aiohttp pytest
+  # plugin on py3.13+
+  skip_py313: ${{ " or test_read_decode_compressed_exceeds_max_size" if not use_noarch and match(python, ">=3.13") else "" }}
+  # fails to open socket at desired IP/port
+  skip_linux: >-
+    ${{ " or (test_web_server and test_handler_cancellation)"
+    ~ " or (test_web_server and test_no_handler_cancellation)"
+    ~ " or test_run_app_preexisting_inet6_socket[pyloop]" if linux else "" }}
+  # emulation is too slow for expected speed
+  skip_emulated: >-
+    ${{ " or (test_imports and test_import_time)"
+    ~ " or test_regex_performance"
+    ~ " or test_cookie_pattern_performance" if aarch64 or ppc64le else "" }}
+  # failing starting with 3.13.1, likely due to change of behavior in newer
+  # yarl version
+  skip_idna: ' or test_invalid_idna[pyloop]'
+  tests_to_skip: >-
+    ${{ "_not_a_real_test" ~ skip_import_time ~ " " ~ skip_strict_parser
+    ~ skip_flaky ~ skip_py311 ~ skip_py313 ~ skip_linux ~ skip_emulated
+    ~ skip_idna }}
+
+package:
+  name: aiohttp
+  version: ${{ version }}
+
+source:
+  - url: https://files.pythonhosted.org/packages/6c/4c/bdccd81e9ee225b69c60e7766c9a5b05364f118f4d383713b89a682d772d/aiohttp-${{ version }}.tar.gz
+    sha256: 5558a7f5a05af9ecf744af91e5baefc436f93c9333e656c27ec253f9a6bbe178
+  # download sources to have tests, which don't get installed;
+  # installing from source is very painful, beware...
+  - url: https://github.com/aio-libs/aiohttp/archive/refs/tags/v${{ version }}.tar.gz
+    sha256: d9c48765b6349f2f370d7bc459c44329758b17376837b1899a3cf944d9eb9b82
+    target_directory: sources
+
+build:
+  number: 1
+  # Compiled per-platform builds plus one noarch fallback (built on
+  # linux_64, de-prioritized via down_prioritize_variant) per
+  # https://conda-forge.org/blog/2024/10/15/python-noarch-variants/
+  noarch: ${{ "python" if use_noarch }}
+  variant:
+    down_prioritize_variant: ${{ 1 if use_noarch else 0 }}
+  script:
+    - if: use_noarch
+      then: export AIOHTTP_NO_EXTENSIONS=1
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - if: not use_noarch
+      then:
+        - if: build_platform != target_platform
+          then:
+            - python
+            - cross-python_${{ target_platform }}
+            - cython
+        - ${{ compiler("c") }}
+        - ${{ stdlib("c") }}
+  host:
+    - if: use_noarch
+      then: python ${{ python_min }}.*
+      else: python
+    - pip
+    - cython
+    - pkgconfig
+    - setuptools >=67.0
+  run:
+    - if: use_noarch
+      then: python >=${{ python_min }}
+      else: python
+    - aiohappyeyeballs >=2.5.0
+    - aiosignal >=1.4.0
+    - attrs >=17.3.0
+    - frozenlist >=1.1.1
+    - multidict >=4.5,<8.0
+    - propcache >=0.2.0
+    - yarl >=1.25.1,<2.0
+    - typing_extensions >=4.4
+tests:
+  - if: use_noarch
+    then:
+      - python:
+          imports:
+            - aiohttp
+          pip_check: true
+          python_version: ${{ python_min }}.*
+    else:
+      - python:
+          imports:
+            - aiohttp
+          pip_check: true
+  - files:
+      source:
+        - sources/tests/
+        # used by a test
+        - sources/README.rst
+    requirements:
+      run:
+        - if: use_noarch
+          then: python ${{ python_min }}.*
+        - pytest <8
+        - pytest-mock
+        - pytest-codspeed
+        - python-blockbuster
+        - brotli
+        - brotlicffi
+        - freezegun
+        - python-isal
+        - if: unix
+          then:
+            - gunicorn
+            - uvloop
+        - pkgconfig
+        - proxy-py
+        - re-assert
+        - time-machine
+        # requires cryptography, which isn't build for ppc64le anymore
+        - if: not ppc64le
+          then: trustme
+        - python-zlib-ng
+    script:
+      - if: use_noarch
+        then: export AIOHTTP_NO_EXTENSIONS=1
+      # don't want the docker tests in the autobahn subfolder
+      - if: unix
+        then: rm -rf sources/tests/autobahn
+        else: rmdir /s /q sources\tests\autobahn
+      - pytest sources/tests/ -k "not (${{ tests_to_skip }})"
+
+about:
+  homepage: https://github.com/aio-libs/aiohttp
+  license: MIT AND Apache-2.0
+  license_file:
+    - LICENSE.txt
+    - vendor/llhttp/LICENSE
+  summary: Async http client/server framework (asyncio)
+  documentation: http://aiohttp.readthedocs.io/
+  repository: https://github.com/aio-libs/aiohttp
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - xhochy
+    - ocefpaf
+    - xylar

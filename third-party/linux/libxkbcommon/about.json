@@ -1,0 +1,21 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "description": "libxkbcommon is a keyboard keymap compiler and support library which\nprocesses a reduced subset of keymaps as defined by the XKB (X Keyboard\nExtension) specification.",
+  "dev_url": "https://github.com/xkbcommon/libxkbcommon",
+  "doc_url": "https://xkbcommon.org/",
+  "extra": {
+    "flow_run_id": "github_32309255138",
+    "recipe-maintainers": [
+      "scopatz",
+      "hmaarrfk",
+      "ytausch"
+    ],
+    "remote_url": "https://github.com/conda-forge/libxkbcommon-feedstock",
+    "sha": "6e6fc12fe9d726319610212f0108dc1930020035"
+  },
+  "home": "https://github.com/xkbcommon/libxkbcommon",
+  "license": "MIT AND MIT-open-group AND HPND AND HPND-sell-variant AND ISC",
+  "summary": "keymap handling library for toolkits and window systems"
+}

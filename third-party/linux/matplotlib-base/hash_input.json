@@ -1,0 +1,17 @@
+{
+  "qhull": "2020.2",
+  "c_stdlib_version": "2.17",
+  "numpy": "2",
+  "cxx_compiler_version": "14",
+  "c_stdlib": "sysroot",
+  "c_compiler_version": "14",
+  "tk": "8.6",
+  "c_compiler": "gcc",
+  "freetype": "2",
+  "cxx_compiler": "gxx",
+  "libraqm_devel": "0.11",
+  "channel_targets": "conda-forge main",
+  "target_platform": "linux-64",
+  "python": "3.11.* *_cpython",
+  "__glibc": "__glibc >=2.17,<3.0.a0"
+}

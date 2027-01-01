@@ -1,0 +1,17 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "extra": {
+    "feedstock-name": "xorg-libice",
+    "flow_run_id": "github_31524982807",
+    "recipe-maintainers": [
+      "pkgw"
+    ],
+    "remote_url": "https://github.com/conda-forge/xorg-libice-feedstock",
+    "sha": "e93ef724e26dc93f23fe0cecb3c1ca5b6e8cebbe"
+  },
+  "home": "https://www.x.org/",
+  "license": "MIT",
+  "summary": "The X.org Inter-Client Exchange library."
+}

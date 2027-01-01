@@ -1,0 +1,9 @@
+numpy
+scipy
+astropy
+astropy-iers-data
+jplephem
+matplotlib
+PySide6
+pyinstaller>=6
+certifi

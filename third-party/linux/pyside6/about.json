@@ -1,0 +1,17 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "extra": {
+    "flow_run_id": "github_32355840886",
+    "recipe-maintainers": [
+      "jan-janssen",
+      "jschueller"
+    ],
+    "remote_url": "https://github.com/conda-forge/pyside2-feedstock",
+    "sha": "235b088a0522a419d000c905eb999a624876226a"
+  },
+  "home": "https://wiki.qt.io/PySide2",
+  "license": "LGPL-3.0-only",
+  "summary": "Python bindings for Qt"
+}

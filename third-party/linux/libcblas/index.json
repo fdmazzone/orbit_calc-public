@@ -1,0 +1,19 @@
+{
+  "arch": "x86_64",
+  "build": "10_h0358290_openblas",
+  "build_number": 10,
+  "constrains": [
+    "blas 2.310   openblas",
+    "liblapack  3.11.0   10*_openblas",
+    "liblapacke 3.11.0   10*_openblas"
+  ],
+  "depends": [
+    "libblas 3.11.0 10_h4a7cf45_openblas"
+  ],
+  "license": "BSD-3-Clause",
+  "name": "libcblas",
+  "platform": "linux",
+  "subdir": "linux-64",
+  "timestamp": 1788077003985,
+  "version": "3.11.0"
+}

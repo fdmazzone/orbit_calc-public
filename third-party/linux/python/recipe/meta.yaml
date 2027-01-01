@@ -1,0 +1,228 @@
+# This file created by conda-build 26.7.1
+# ------------------------------------------------
+
+package:
+  name: python
+  version: 3.11.16
+source:
+  - url: https://www.python.org/ftp/python/3.11.16/Python-3.11.16.tar.xz
+    sha256: 91bcdebfdde239a003ae93738a7fce0f9230fee5c4bc2b86f6e6e8c6f98aabe8
+    patches:
+      - patches/0001-Win32-Change-FD_SETSIZE-from-512-to-2048.patch
+      - patches/0002-Win32-distutils-Add-support-to-cygwinccompiler-for-V.patch
+      - patches/0003-bpo-45258-search-for-isysroot-in-addition-to-sysroot.patch
+      - patches/0004-runtime_library_dir_option-Use-1st-word-of-CC-as-com.patch
+      - patches/0005-Win32-Do-not-download-externals.patch
+      - patches/0006-Fix-find_library-so-that-it-looks-in-sys.prefix-lib-.patch
+      - patches/0007-bpo-22699-Allow-compiling-on-debian-ubuntu-with-a-di.patch
+      - patches/0008-Disable-registry-lookup-unless-CONDA_PY_ALLOW_REG_PA.patch
+      - patches/0009-Unvendor-openssl.patch
+      - patches/0010-Unvendor-sqlite3.patch
+      - patches/0011-Use-ranlib-from-env-if-env-variable-is-set.patch
+      - patches/0012-Add-CondaEcosystemModifyDllSearchPath.patch
+      - patches/0013-Add-d1trimfile-SRC_DIR-to-make-pdbs-more-relocatable.patch
+      - patches/0014-Doing-d1trimfile.patch
+      - patches/0015-cross-compile-darwin.patch
+      - patches/0016-Fix-TZPATH-on-windows.patch
+      - patches/0017-Make-dyld-search-work-with-SYSTEM_VERSION_COMPAT-1.patch
+      - patches/0018-Fix-LDSHARED-when-CC-is-overriden-on-Linux-too.patch
+      - patches/0019-Unvendor-bzip2.patch
+      - patches/0020-Unvendor-libffi.patch
+      - patches/0021-Unvendor-tcltk.patch
+      - patches/0022-unvendor-xz.patch
+      - patches/0023-unvendor-zlib.patch
+      - patches/0024-Do-not-pass-g-to-GCC-when-not-Py_DEBUG.patch
+      - patches/0025-Unvendor-expat.patch
+      - patches/0026-Do-not-define-pid_t-as-it-might-conflict-with-the-ac.patch
+build:
+  number: 0
+  activate_in_script: true
+  no_link: null
+  ignore_run_exports_from:
+    - gxx_linux-64 14.*
+    - xorg-libx11
+    - xorg-xorgproto
+  detect_binary_files_with_prefix: true
+  skip_compile_pyc: null
+  string: h8ab3286_0_cpython
+  run_exports:
+    noarch:
+      - python
+    weak:
+      - python_abi 3.11.* *_cp311
+  script_env:
+    - CONDA_FORGE=yes
+    - PY_INTERP_DEBUG=no
+    - PY_INTERP_LINKAGE_NATURE=static
+requirements:
+  build:
+    - _openmp_mutex 4.5 20_gnu
+    - binutils_impl_linux-64 2.46.1 default_hfdba357_102
+    - binutils_linux-64 2.46.1 default_h4852527_102
+    - gcc_impl_linux-64 14.4.0 hb54b952_3
+    - gcc_linux-64 14.4.0 hc469d41_1
+    - gxx_impl_linux-64 14.4.0 hc436dd5_3
+    - gxx_linux-64 14.4.0 he93183a_1
+    - kernel-headers_linux-64 3.10.0 he073ed8_18
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_102
+    - libgcc 16.1.0 ha9f2e26_3
+    - libgcc-devel_linux-64 14.4.0 hd9a9cd0_103
+    - libgomp 16.1.0 he0feb66_3
+    - libltdl 2.4.3a h5888daf_0
+    - libsanitizer 14.4.0 hf39dbba_3
+    - libstdcxx 16.1.0 h934c35e_3
+    - libstdcxx-devel_linux-64 14.4.0 ha5b54cb_103
+    - libtool 2.5.4 h5888daf_0
+    - libzlib 1.3.2 h25fd6f3_3
+    - make 4.4.1 hb03c661_3
+    - pkg-config 0.29.2 h7c397b8_1011
+    - sysroot_linux-64 2.17 h0157908_18
+    - tzdata 2026c h151e31d_0
+    - zstd 1.5.7 hb78ec9c_7
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - bzip2 1.0.8 hda65f42_10
+    - ca-certificates 2026.7.22 hbd8a1cb_0
+    - expat 2.8.1 hecca717_1
+    - icu 78.3 py310h44b86e0_2
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_102
+    - libexpat 2.8.1 hecca717_1
+    - libffi 3.7.0 h3435931_0
+    - libgcc 16.1.0 ha9f2e26_3
+    - libgomp 16.1.0 he0feb66_3
+    - liblzma 5.8.3 hb03c661_1
+    - liblzma-devel 5.8.3 hb03c661_1
+    - libnsl 2.0.1 hb9d3cd8_1
+    - libsqlite 3.53.4 h13e7031_1
+    - libstdcxx 16.1.0 h934c35e_3
+    - libuuid 2.42.2 h5347b49_0
+    - libxcb 1.17.0 hb83e432_1
+    - libxcrypt 4.4.38 h280c20c_0
+    - libzlib 1.3.2 h25fd6f3_3
+    - ncurses 6.6 hdb14827_1
+    - openssl 3.5.7 h35e630c_1
+    - pthread-stubs 0.4 hb03c661_1003
+    - readline 8.3 hd6e31c0_1
+    - sqlite 3.53.4 h9ffa6c4_1
+    - tk 8.6.13 noxft_h1df4ec4_4
+    - xorg-libx11 1.8.13 he1eb515_1
+    - xorg-libxau 1.0.12 hb03c661_2
+    - xorg-libxdmcp 1.1.5 hb03c661_2
+    - xorg-xorgproto 2025.1 h280c20c_1
+    - zlib 1.3.2 h25fd6f3_3
+    - zstd 1.5.7 hb78ec9c_7
+  run:
+    - __glibc >=2.17,<3.0.a0
+    - bzip2 >=1.0.8,<2.0a0
+    - ld_impl_linux-64 >=2.36.1
+    - libexpat >=2.8.1,<3.0a0
+    - libffi >=3.7.0,<3.8.0a0
+    - libgcc >=14
+    - liblzma >=5.8.3,<6.0a0
+    - libnsl >=2.0.1,<2.1.0a0
+    - libsqlite >=3.53.4,<4.0a0
+    - libuuid >=2.42.2,<3.0a0
+    - libxcrypt >=4.4.38
+    - libzlib >=1.3.2,<2.0a0
+    - ncurses >=6.6,<7.0a0
+    - openssl >=3.5.7,<4.0a0
+    - readline >=8.3,<9.0a0
+    - tk >=8.6.13,<8.7.0a0
+    - tzdata
+  run_constrained:
+    - python_abi 3.11.* *_cp311
+test:
+  downstreams:
+    - cython
+    - setuptools
+  requires:
+    - cmake
+    - gcc_linux-64 14.*
+    - gxx_linux-64 14.*
+    - ninja
+    - ripgrep
+    - sysroot_linux-64 2.17.*
+    - xorg-libx11
+  files:
+    - run_test.py
+    - tests/cmake/*
+    - tests/cython/*
+    - tests/distutils/*
+    - tests/prefix-replacement/*
+  commands:
+    - python -V
+    - python3 -V
+    - 2to3 -h
+    - pydoc -h
+    - python3-config --help
+    - python -c "from zoneinfo import ZoneInfo; from datetime import datetime; dt
+      = datetime(2020, 10, 31, 12, tzinfo=ZoneInfo('America/Los_Angeles')); print(dt.tzname())"
+    - python -m venv test-venv
+    - test-venv/bin/python -c "import ctypes"
+    - python -c "import sysconfig; print(sysconfig.get_config_var('CC'))"
+    - _CONDA_PYTHON_SYSCONFIGDATA_NAME=_sysconfigdata_x86_64_conda_linux_gnu python
+      -c "import sysconfig; print(sysconfig.get_config_var('CC'))"
+    - for f in ${CONDA_PREFIX}/lib/python*/_sysconfig*.py; do echo "Checking $f:";
+      if [[ `rg @ $f` ]]; then echo "FAILED ON $f"; cat $f; exit 1; fi; done
+    - test ! -f ${PREFIX}/lib/libpython${PKG_VERSION%.*}.a
+    - test ! -f ${PREFIX}/lib/libpython${PKG_VERSION%.*}.nolto.a
+    - pushd tests
+    - pushd distutils
+    - python setup.py install -v -v
+    - python -c "import foobar"
+    - popd
+    - pushd prefix-replacement
+    - bash build-and-test.sh
+    - popd
+    - pushd cmake
+    - cmake -GNinja -DPY_VER=3.11.16
+    - popd
+    - popd
+    - python run_test.py
+    - test -d "$PREFIX/lib/python3.1/site-packages"
+    - python3.1 --version
+    - python -c "from ctypes import CFUNCTYPE; CFUNCTYPE(None)(id)"
+    - TERM=xterm >/dev/null python -c "import curses; scr = curses.initscr(); curses.unget_wch('x');
+      assert 'x' ==  scr.get_wch()"
+    - python -c "import crypt"
+about:
+  home: https://www.python.org/
+  license: Python-2.0
+  license_file: LICENSE
+  summary: General purpose programming language
+  description: 'Python is a widely used high-level, general-purpose, interpreted,
+    dynamic
+
+    programming language. Its design philosophy emphasizes code
+
+    readability, and its syntax allows programmers to express concepts in
+
+    fewer lines of code than would be possible in languages such as C++ or
+
+    Java. The language provides constructs intended to enable clear programs
+
+    on both a small and large scale.
+
+    '
+  doc_url: https://www.python.org/doc/versions/
+  doc_source_url: https://github.com/python/pythondotorg/blob/master/docs/source/index.rst
+  dev_url: https://docs.python.org/devguide/
+extra:
+  feedstock-name: python
+  recipe-maintainers:
+    - chrisburr
+    - isuruf
+    - jakirkham
+    - katietz
+    - mbargull
+    - mingwandroid
+    - msarahan
+    - ocefpaf
+    - pelson
+    - scopatz
+    - xhochy
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_32533359116
+  remote_url: https://github.com/conda-forge/python-feedstock
+  sha: f6ad6347b4229ed84dc00e461d47daba4ff0efe8

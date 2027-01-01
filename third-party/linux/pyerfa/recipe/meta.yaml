@@ -1,0 +1,148 @@
+# This file created by conda-build 26.9.1
+# meta.yaml template originally from:
+# /home/conda/recipe_root, last modified Wed Nov 11 13:30:57 2026
+# ------------------------------------------------
+
+package:
+  name: pyerfa
+  version: 2.0.1.5
+source:
+  url: https://pypi.org/packages/source/p/pyerfa/pyerfa-2.0.1.5.tar.gz
+  sha256: 17d6b24fe4846c65d5e7d8c362dcb08199dc63b30a236aedd73875cc83e1f6c0
+build:
+  number: '3'
+  python_version_independent: true
+  script: /home/conda/feedstock_root/build_artifacts/pyerfa_1794403906696/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_plac/bin/python
+    -m pip install . -vv
+  string: py311h09e2849_3
+requirements:
+  build:
+    - _openmp_mutex 4.5 20_gnu
+    - _python_abi3_support 1.0 hd8ed1ab_3
+    - binutils_impl_linux-64 2.46.1 default_hfdba357_103
+    - binutils_linux-64 2.46.1 default_h4852527_103
+    - bzip2 1.0.8 hda65f42_10
+    - ca-certificates 2026.10.23 hbd8a1cb_0
+    - cpython 3.15.2 py315hd8ed1ab_100
+    - gcc_impl_linux-64 15.3.0 h6ad849d_7
+    - gcc_linux-64 15.3.0 h7df7c86_2
+    - kernel-headers_linux-64 3.10.0 he073ed8_18
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_103
+    - libedit 3.1.20260512 pl5321h373387f_0
+    - libexpat 2.9.0 hd2095e1_0
+    - libffi 3.7.0 h81df57d_1
+    - libgcc 16.2.0 ha9f2e26_7
+    - libgcc-devel_linux-64 15.3.0 h2b852eb_107
+    - libgomp 16.2.0 he0feb66_7
+    - liblzma 5.8.3 hb03c661_1
+    - libmpdec 4.0.0 hb03c661_2
+    - libsanitizer 15.3.0 h54950a5_7
+    - libsqlite 3.54.1 h0737f62_101
+    - libstdcxx 16.2.0 h934c35e_7
+    - libstdcxx-devel_linux-64 15.3.0 hb2c5482_107
+    - libuuid 2.42.4 hcfc3c73_1
+    - libzlib 1.3.2 h25fd6f3_3
+    - ncurses 6.6 hdb14827_1
+    - openssl 3.6.5 h781a0a9_0
+    - python 3.15.2 h6e52b48_100_cp315
+    - python-abi3 3.15 h97fd899_3
+    - python-gil 3.15.2 h4df99d1_100
+    - python_abi 3.15 9_cp315
+    - sysroot_linux-64 2.17 h0157908_18
+    - tk 8.6.13 noxft_h1df4ec4_4
+    - tzdata 2026e h5d301ff_0
+    - zstd 1.5.7 hb78ec9c_7
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - bzip2 1.0.8 hda65f42_10
+    - ca-certificates 2026.10.23 hbd8a1cb_0
+    - jinja2 3.1.6 pyhcf101f3_1
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_103
+    - libblas 3.11.0 12_h4a7cf45_openblas
+    - libcblas 3.11.0 12_h0358290_openblas
+    - libexpat 2.9.0 hd2095e1_0
+    - libffi 3.7.0 h81df57d_1
+    - libgcc 16.2.0 ha9f2e26_7
+    - libgfortran 16.2.0 h69a702a_7
+    - libgfortran5 16.2.0 h6b99dfc_7
+    - libgomp 16.2.0 he0feb66_7
+    - liblapack 3.11.0 12_h47877c9_openblas
+    - liblzma 5.8.3 hb03c661_1
+    - libnsl 2.0.1 hb9d3cd8_1
+    - libopenblas 0.3.34 pthreads_hf13c14d_2
+    - libpython 3.11.18 ha57cdbe_0_cpython
+    - libsqlite 3.54.1 h0737f62_101
+    - libstdcxx 16.2.0 h934c35e_7
+    - libuuid 2.42.4 hcfc3c73_1
+    - libxcrypt 4.4.38 h280c20c_0
+    - libzlib 1.3.2 h25fd6f3_3
+    - markupsafe 3.0.4 py311h364832d_4
+    - ncurses 6.6 hdb14827_1
+    - numpy 2.4.6 py311h2e04523_0
+    - openssl 3.6.5 h781a0a9_0
+    - packaging 26.3 pyhc364b38_0
+    - pip 26.2.2 pyh8b19718_2
+    - python 3.11.18 h5f976f7_0_cpython
+    - python_abi 3.11 9_cp311
+    - readline 8.3 hd6e31c0_1
+    - setuptools 84.2.1 pyhe730653_0
+    - setuptools-scm 10.3.4 pyh5ded981_0
+    - setuptools_scm 10.3.4 hc3fbee1_0
+    - tk 8.6.13 noxft_h1df4ec4_4
+    - tomli 2.5.0 pyh5ded981_0
+    - typing_extensions 4.16.0 pyhcf101f3_0
+    - tzdata 2026e h5d301ff_0
+    - vcs_versioning 2.6.0 pyh5ded981_0
+    - wheel 0.48.0 pyhd8ed1ab_0
+    - zstd 1.5.7 hb78ec9c_7
+  run:
+    - __glibc >=2.17,<3.0.a0
+    - libgcc >=15
+    - numpy >=1.23,<3
+    - python
+test:
+  requires:
+    - abi3audit
+  imports:
+    - erfa
+  commands:
+    - abi3audit $SP_DIR/erfa/ufunc.abi3.so -s -v --assume-minimum-abi3 3.11
+about:
+  home: https://pyerfa.readthedocs.io/
+  license: BSD-3-Clause
+  license_family: BSD
+  license_file: LICENSE.rst
+  summary: Python bindings for ERFA routines
+  description: 'PyERFA is the Python wrapper for the ERFA library (Essential Routines
+    for
+
+    Fundamental Astronomy), a C library containing key algorithms for astronomy,
+
+    which is based on the SOFA library published by the International
+
+    Astronomical Union (IAU). All C routines are wrapped as Numpy universal
+
+    functions, so that they can be called with scalar or array inputs.
+
+
+    The project is a split of astropy._erfa module, developed in the context of
+
+    Astropy project, into a standalone package. It contains the ERFA C source
+
+    code as a git submodule. The wrapping is done with help of the Jinja2
+
+    template engine.
+
+    '
+  doc_url: https://pyerfa.readthedocs.io/
+  dev_url: https://github.com/liberfa/pyerfa
+extra:
+  recipe-maintainers:
+    - astrofrog
+    - avalentino
+    - mwcraig
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_43029738178
+  remote_url: https://github.com/conda-forge/pyerfa-feedstock
+  sha: 7c879d9541fd956c7aad41afb3112959a6916623

@@ -1,0 +1,15 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "dev_url": "https://github.com/numpy/numpy",
+  "doc_url": "https://numpy.org/doc/stable/",
+  "extra": {
+    "flow_run_id": "azure_20251222.1.1",
+    "remote_url": "https://github.com/conda-forge/numpy-feedstock",
+    "sha": "8e9f92758934604f34cadead6c64f43876fb1394"
+  },
+  "home": "http://numpy.org/",
+  "license": "BSD-3-Clause",
+  "summary": "The fundamental package for scientific computing with Python."
+}

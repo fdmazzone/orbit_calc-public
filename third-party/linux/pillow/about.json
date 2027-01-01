@@ -1,0 +1,22 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "dev_url": "https://github.com/python-pillow/Pillow/",
+  "extra": {
+    "feedstock-name": "pillow",
+    "flow_run_id": "github_28520599519",
+    "recipe-maintainers": [
+      "jakirkham",
+      "patricksnape",
+      "pelson",
+      "ocefpaf",
+      "h-vetinari"
+    ],
+    "remote_url": "https://github.com/conda-forge/pillow-feedstock",
+    "sha": "e6a8d7eafffb12e911bcd76f09badf98e05e0b4d"
+  },
+  "home": "https://pillow.readthedocs.io/",
+  "license": "HPND",
+  "summary": "Pillow is the friendly PIL fork by Alex Clark and Contributors"
+}

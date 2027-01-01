@@ -1,0 +1,219 @@
+# This file created by conda-build 26.5.0
+# ------------------------------------------------
+
+package:
+  name: scipy
+  version: 1.17.1
+source:
+  url: https://pypi.org/packages/source/s/scipy/scipy-1.17.1.tar.gz
+  sha256: 95d8e012d8cb8816c226aef832200b1d45109ed4464303e997c5b13122b297c0
+build:
+  number: 1
+  string: py311hbe70eeb_1
+requirements:
+  build:
+    - _openmp_mutex 4.5 20_gnu
+    - binutils_impl_linux-64 2.45.1 default_hfdba357_102
+    - binutils_linux-64 2.45.1 default_h4852527_102
+    - gcc_impl_linux-64 14.3.0 h235f0fe_19
+    - gcc_linux-64 14.3.0 h50e9bb6_25
+    - gfortran_impl_linux-64 14.3.0 h1a219da_19
+    - gfortran_linux-64 14.3.0 h8bb2d51_25
+    - gxx_impl_linux-64 14.3.0 h2185e75_19
+    - gxx_linux-64 14.3.0 h72ca5df_25
+    - kernel-headers_linux-64 3.10.0 he073ed8_18
+    - ld_impl_linux-64 2.45.1 default_hbd61a6d_102
+    - libgcc 15.2.0 he0feb66_19
+    - libgcc-devel_linux-64 14.3.0 hf649bbc_119
+    - libgfortran5 15.2.0 h68bc16d_19
+    - libgomp 15.2.0 he0feb66_19
+    - libsanitizer 14.3.0 h8f1669f_19
+    - libstdcxx 15.2.0 h934c35e_19
+    - libstdcxx-devel_linux-64 14.3.0 h9f08a49_119
+    - libzlib 1.3.2 h25fd6f3_2
+    - sysroot_linux-64 2.17 h0157908_18
+    - tzdata 2025c hc9c84f9_1
+    - zstd 1.5.7 hb78ec9c_6
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - beniget 0.4.2.post1 pyhd8ed1ab_1
+    - binutils_impl_linux-64 2.45.1 default_hfdba357_102
+    - bzip2 1.0.8 hda65f42_9
+    - ca-certificates 2026.5.20 hbd8a1cb_0
+    - colorama 0.4.6 pyhd8ed1ab_1
+    - colorlog 6.10.1 pyh707e725_0
+    - conda-gcc-specs 15.2.0 h53410ce_19
+    - cython 3.2.5 py311h0daaf2c_0
+    - decorator 5.3.1 pyhd8ed1ab_0
+    - gast 0.6.0 pyhd8ed1ab_0
+    - gcc 15.2.0 h0dff253_19
+    - gcc_impl_linux-64 15.2.0 he0086c7_19
+    - gxx 15.2.0 h76987e4_19
+    - gxx_impl_linux-64 15.2.0 hda75c37_19
+    - importlib-metadata 9.0.0 pyhcf101f3_0
+    - kernel-headers_linux-64 5.14.0 he073ed8_3
+    - ld_impl_linux-64 2.45.1 default_hbd61a6d_102
+    - libblas 3.9.0 14_hc00574d_netlib
+    - libcblas 3.9.0 14_h8e06fc2_netlib
+    - libexpat 2.8.1 hecca717_0
+    - libffi 3.5.2 h3435931_0
+    - libgcc 15.2.0 he0feb66_19
+    - libgcc-devel_linux-64 15.2.0 hcc6f6b0_119
+    - libgcc-ng 15.2.0 h69a702a_19
+    - libgfortran 15.2.0 h69a702a_19
+    - libgfortran5 15.2.0 h68bc16d_19
+    - libgomp 15.2.0 he0feb66_19
+    - liblapack 3.9.0 14_h8876d29_netlib
+    - liblzma 5.8.3 hb03c661_0
+    - libnsl 2.0.1 hb9d3cd8_1
+    - libsanitizer 15.2.0 h90f66d4_19
+    - libsqlite 3.53.1 h0c1763c_0
+    - libstdcxx 15.2.0 h934c35e_19
+    - libstdcxx-devel_linux-64 15.2.0 hd446a21_119
+    - libuuid 2.42.1 h5347b49_0
+    - libxcrypt 4.4.36 hd590300_1
+    - libzlib 1.3.2 h25fd6f3_2
+    - meson 1.11.1 pyhcf101f3_0
+    - meson-python 0.19.0 pyh7e86bf3_2
+    - ncurses 6.6 hdb14827_0
+    - ninja 1.13.2 h171cf75_0
+    - numpy 2.4.6 py311h2e04523_0
+    - openssl 3.6.2 h35e630c_0
+    - packaging 26.2 pyhc364b38_0
+    - pip 26.1.1 pyh8b19718_0
+    - pkg-config 0.29.2 h4bc722e_1009
+    - ply 3.11 pyhd8ed1ab_3
+    - pybind11 3.0.3 pyhfe8187e_0
+    - pybind11-global 3.0.3 pyh648e204_0
+    - pyproject-metadata 0.11.0 pyhd8ed1ab_0
+    - pyproject_hooks 1.2.0 pyhd8ed1ab_1
+    - python 3.11.15 hd63d673_0_cpython
+    - python-build 1.5.0 pyhc364b38_0
+    - python_abi 3.11 8_cp311
+    - pythran 0.18.1 pyha804496_0
+    - readline 8.3 h853b02a_0
+    - setuptools 82.0.1 pyh332efcf_0
+    - sysroot_linux-64 2.34 h087de78_3
+    - tk 8.6.13 noxft_h366c992_103
+    - tomli 2.4.1 pyhcf101f3_0
+    - tzdata 2025c hc9c84f9_1
+    - wheel 0.47.0 pyhd8ed1ab_0
+    - zipp 4.1.0 pyhcf101f3_0
+    - zstd 1.5.7 hb78ec9c_6
+  run:
+    - __glibc >=2.17,<3.0.a0
+    - libblas >=3.9.0,<4.0a0
+    - libcblas >=3.9.0,<4.0a0
+    - libgcc >=14
+    - libgfortran
+    - libgfortran5 >=14.3.0
+    - liblapack >=3.9.0,<4.0a0
+    - libstdcxx >=14
+    - numpy <2.7
+    - numpy >=1.23,<3
+    - numpy >=1.25.2
+    - python >=3.11,<3.12.0a0
+    - python_abi 3.11.* *_cp311
+test:
+  requires:
+    - hypothesis
+    - pytest
+  imports:
+    - scipy
+    - scipy.cluster
+    - scipy.cluster.hierarchy
+    - scipy.cluster.vq
+    - scipy.constants
+    - scipy.datasets
+    - scipy.fft
+    - scipy.fftpack
+    - scipy.integrate
+    - scipy.interpolate
+    - scipy.io
+    - scipy.io.arff
+    - scipy.io.matlab
+    - scipy.io.wavfile
+    - scipy.linalg
+    - scipy.linalg.blas
+    - scipy.linalg.cython_blas
+    - scipy.linalg.cython_lapack
+    - scipy.linalg.interpolative
+    - scipy.linalg.lapack
+    - scipy.misc
+    - scipy.ndimage
+    - scipy.odr
+    - scipy.optimize
+    - scipy.signal
+    - scipy.signal.windows
+    - scipy.sparse
+    - scipy.sparse.csgraph
+    - scipy.sparse.linalg
+    - scipy.spatial
+    - scipy.spatial.distance
+    - scipy.spatial.transform
+    - scipy.special
+    - scipy.stats
+    - scipy.stats.contingency
+    - scipy.stats.distributions
+    - scipy.stats.mstats
+    - scipy.stats.qmc
+    - scipy.stats.sampling
+  commands:
+    - test ! -d $SP_DIR/scipy/_lib/tests
+    - test ! -d $SP_DIR/scipy/cluster/tests
+    - test ! -d $SP_DIR/scipy/constants/tests
+    - test ! -d $SP_DIR/scipy/datasets/tests
+    - test ! -d $SP_DIR/scipy/fftpack/tests
+    - test ! -d $SP_DIR/scipy/fft/tests
+    - test ! -d $SP_DIR/scipy/integrate/tests
+    - test ! -d $SP_DIR/scipy/interpolate/tests
+    - test ! -d $SP_DIR/scipy/io/tests
+    - test ! -d $SP_DIR/scipy/linalg/tests
+    - test ! -d $SP_DIR/scipy/misc/tests
+    - test ! -d $SP_DIR/scipy/ndimage/tests
+    - test ! -d $SP_DIR/scipy/odr/tests
+    - test ! -d $SP_DIR/scipy/optimize/tests
+    - test ! -d $SP_DIR/scipy/signal/tests
+    - test ! -d $SP_DIR/scipy/sparse/tests
+    - test ! -d $SP_DIR/scipy/spatial/tests
+    - test ! -d $SP_DIR/scipy/special/tests
+    - test ! -d $SP_DIR/scipy/stats/tests
+    - test ! -f $SP_DIR/scipy/_lib/_test_ccallback.cpython-311-x86_64-linux-gnu.so
+    - test ! -f $SP_DIR/scipy/integrate/_test_multivariate.cpython-311-x86_64-linux-gnu.so
+    - test ! -f $SP_DIR/scipy/io/_test_fortran.cpython-311-x86_64-linux-gnu.so
+    - test ! -f $SP_DIR/scipy/ndimage/_ctest.cpython-311-x86_64-linux-gnu.so
+    - test ! -f $SP_DIR/scipy/ndimage/_cytest.cpython-311-x86_64-linux-gnu.so
+    - test ! -f $SP_DIR/scipy/special/_test_internal.cpython-311-x86_64-linux-gnu.so
+    - python -c "import scipy; throw_away_the_return_value = scipy.test()" > testlog
+    - python -c "import sys; lines=open('testlog').readlines(); sys.exit(0 if any('conda-forge
+      builds of' in x for x in lines) else 1)"
+    - (pytest --pyargs scipy || echo "failure was expected") > testlog
+    - python -c "import sys; lines=open('testlog').readlines(); sys.exit(0 if any('conda-forge
+      builds of' in x for x in lines) else 1)"
+    - python -c "import sys; lines=open('testlog').readlines(); sys.exit(0 if any('========
+      1 failed' in x for x in lines) else 1)"
+about:
+  home: http://www.scipy.org/
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Scientific Library for Python
+  description: 'SciPy is a Python-based ecosystem of open-source software for mathematics,
+
+    science, and engineering.
+
+    '
+  doc_url: http://www.scipy.org/docs.html
+  dev_url: https://github.com/scipy/scipy
+extra:
+  recipe-maintainers:
+    - h-vetinari
+    - jakirkham
+    - msarahan
+    - ocefpaf
+    - rgommers
+  feedstock-name: scipy
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_26502769124
+  remote_url: https://github.com/conda-forge/scipy-feedstock
+  sha: 19a36400b7f57ebed3115fe408c64e05d7b1d11d

@@ -1,0 +1,37 @@
+Metadata-Version: 2.4
+Name: py2vega
+Version: 0.7.0
+Summary: A Python to Vega-expression transpiler.
+Home-page: https://github.com/QuantStack/py2vega
+Author: QuantStack dev team
+Maintainer: QuantStack dev team
+License: BSD 3-Clause
+Keywords: python vega vega-expression
+Platform: any
+Classifier: Intended Audience :: Developers
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Programming Language :: Python :: 3.14
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
+Requires-Python: >=3.10
+License-File: LICENSE
+Requires-Dist: gast<0.8,>=0.7.0
+Provides-Extra: testing
+Requires-Dist: pytest; extra == "testing"
+Requires-Dist: flake8; extra == "testing"
+Dynamic: author
+Dynamic: classifier
+Dynamic: home-page
+Dynamic: keywords
+Dynamic: license
+Dynamic: license-file
+Dynamic: maintainer
+Dynamic: platform
+Dynamic: provides-extra
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary

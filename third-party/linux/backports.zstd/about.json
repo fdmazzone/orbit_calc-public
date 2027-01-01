@@ -1,0 +1,18 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "extra": {
+    "feedstock-name": "backports.zstd",
+    "flow_run_id": "github_31931260587",
+    "recipe-maintainers": [
+      "rogdham",
+      "bollwyvl"
+    ],
+    "remote_url": "https://github.com/conda-forge/backports.zstd-feedstock",
+    "sha": "c112886eeb2cac0b05742ae51526f8f51d5c541b"
+  },
+  "home": "https://github.com/rogdham/backports.zstd",
+  "license": "BSD-3-Clause AND MIT AND EPL-2.0",
+  "summary": "Backport of compression.zstd"
+}

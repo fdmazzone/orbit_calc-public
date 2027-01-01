@@ -1,0 +1,15 @@
+{
+  "arch": "x86_64",
+  "build": "h39a168f_3",
+  "build_number": 3,
+  "depends": [
+    "__glibc >=2.17,<3.0.a0",
+    "libgcc >=15"
+  ],
+  "license": "MIT",
+  "name": "libbrotlicommon",
+  "platform": "linux",
+  "subdir": "linux-64",
+  "timestamp": 1786622773969,
+  "version": "1.2.0"
+}

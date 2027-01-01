@@ -1,0 +1,9 @@
+{
+  "blas_impl": "openblas",
+  "lapack_impl_lib": "libopenblas.so.0",
+  "blas_impl_lib": "libopenblas.so.0",
+  "libblas": "3.9.* *netlib",
+  "blas_default_impl": "openblas",
+  "target_platform": "linux-64",
+  "channel_targets": "conda-forge main"
+}

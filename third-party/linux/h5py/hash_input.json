@@ -1,0 +1,13 @@
+{
+  "numpy": "2",
+  "python": "3.11.* *_cpython",
+  "channel_targets": "conda-forge main",
+  "c_compiler": "gcc",
+  "c_stdlib_version": "2.17",
+  "hdf5": "1.14.6",
+  "c_stdlib": "sysroot",
+  "target_platform": "linux-64",
+  "c_compiler_version": "15",
+  "mpi": "nompi",
+  "__glibc": "__glibc >=2.17,<3.0.a0"
+}

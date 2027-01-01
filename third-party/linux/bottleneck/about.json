@@ -1,0 +1,23 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "description": "Bottleneck is a collection of fast NumPy array functions written in\nCython.",
+  "dev_url": "https://github.com/pydata/bottleneck",
+  "doc_url": "https://bottleneck.readthedocs.io/",
+  "extra": {
+    "flow_run_id": "github_43409754133",
+    "recipe-maintainers": [
+      "jakirkham",
+      "msarahan",
+      "wesm",
+      "ocefpaf",
+      "qwhelan"
+    ],
+    "remote_url": "https://github.com/conda-forge/bottleneck-feedstock",
+    "sha": "0b5c5a98b925731fba294420eaa6612ca99d8112"
+  },
+  "home": "https://github.com/pydata/bottleneck",
+  "license": "BSD-2-Clause",
+  "summary": "Fast NumPy array functions written in Cython."
+}

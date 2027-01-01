@@ -1,0 +1,19 @@
+{
+  "arch": "x86_64",
+  "build": "py311hcbe55da_0",
+  "build_number": 0,
+  "depends": [
+    "python",
+    "libstdcxx >=15",
+    "libgcc >=15",
+    "__glibc >=2.17,<3.0.a0",
+    "python_abi 3.11.* *_cp311",
+    "zeromq >=4.3.5,<4.4.0a0"
+  ],
+  "license": "BSD-3-Clause",
+  "name": "pyzmq",
+  "platform": "linux",
+  "subdir": "linux-64",
+  "timestamp": 1787300895614,
+  "version": "27.2.0"
+}

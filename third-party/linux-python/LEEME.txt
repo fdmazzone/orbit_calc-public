@@ -1,0 +1,3 @@
+Third-party notices collected from the Linux build environment. Some packages
+in this environment are not present in the standalone application. See
+THIRD-PARTY.md for the corresponding source offer and details.

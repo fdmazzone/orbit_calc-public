@@ -1,0 +1,26 @@
+{
+  "channels": [
+    "https://conda.anaconda.org/conda-forge/"
+  ],
+  "description": "YAML is a human friendly data serialization standard for all programming\nlanguages.",
+  "dev_url": "https://github.com/yaml",
+  "doc_url": "http://www.yaml.org/spec/1.2/spec.html",
+  "extra": {
+    "flow_run_id": "github_32368238059",
+    "recipe-maintainers": [
+      "jakirkham",
+      "msarahan",
+      "pelson",
+      "mingwandroid",
+      "ocefpaf",
+      "seanyen",
+      "baszalmstra",
+      "luhenry"
+    ],
+    "remote_url": "https://github.com/conda-forge/yaml-feedstock",
+    "sha": "8732d24529358bcf7c1e16b18dec3ab7267cd111"
+  },
+  "home": "http://pyyaml.org/wiki/LibYAML",
+  "license": "MIT",
+  "summary": "A C library for parsing and emitting YAML"
+}
